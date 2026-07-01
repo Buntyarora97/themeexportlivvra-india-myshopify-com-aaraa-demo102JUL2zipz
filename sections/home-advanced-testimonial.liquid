@@ -1,0 +1,908 @@
+{% if section.blocks.size > 0 %}
+{% if section.settings.enable_overlay %}
+{% assign section_overlay = 'dt-sc-overlay' %}
+{% endif %} 
+
+{% if section.settings.show_background_image %}
+{% assign lazyScript = "lazyload" %}
+{% endif %}
+<div class="dt-sc-section-wrapper {{lazyScript}} {{ section_overlay }} {% if section.settings.background_style == 'parallax' %} parallax-initiated{% endif %}" {% if section.settings.background_style == 'parallax' %} data-speed="2" data-style="parallax"{% endif %} style="{% render 'bg-color-image-padding' %} background-size: {{- section.settings.background_size -}}; {% if section.settings.background_style == 'fixed' %}background-attachment: fixed;{% endif %} background-repeat:{% if section.settings.background_size == 'repeat' %}repeat{% else %}no-repeat;{% endif %}" {% include 'bg_image' %}>  
+  <div class="{% render 'container-settings' %}"> 
+    <div class="row {{ section.settings.custom_class_name }}">
+      {% render 'section-heading', class: section.id %}         
+      <div class="wow fadeIn advanced-testimonials-section">
+        <div class="advanced-testimonial-gallery">          
+          {% for block in section.blocks %}              
+          <div class="wow fadeIn dt-sc-testimonial-image">                      
+            <img class="lazyload"
+                 data-src="{{ block.settings.icon | img_url: '400x400' }}"                                          
+                 data-aspectratio="{{ block.settings.icon.aspect_ratio }}"
+                 data-sizes="auto"            
+                 alt="{{ block.settings.title }}">            
+            <noscript>
+              {{ block.settings.icon_image | img_url: '480x480', scale: 2 | img_tag: block.settings.icon.alt, 'dt-sc-noscript-image' }}
+            </noscript>
+          </div>             
+          {% endfor %}          
+        </div>
+      <div class="dt-sc-testimonial-section advanced-testimonial-content">
+          {% for block in section.blocks %}  
+          <div class="dt-sc-testimonial style_1">
+            
+            <div class="dt-sc-testimonial-image">                      
+                <img class="lazyload"
+                     data-src="{{ block.settings.icon | img_url: '400x400' }}"                                          
+                     data-aspectratio="{{ block.settings.icon.aspect_ratio }}"
+                     data-sizes="auto"            
+                     alt="{{ block.settings.title }}">            
+                <noscript>
+                  {{ block.settings.icon_image | img_url: '480x480', scale: 2 | img_tag: block.settings.icon.alt, 'dt-sc-noscript-image' }}
+                </noscript>
+              </div> 
+            
+            <div class="dt-sc-testimonial-content {{section.settings.text_position}}">
+              
+              <div class="dt-sc-testimonial-content-inner">
+                <div class="dt-sc-testimonial-quote">{% if block.settings.quote != blank %}{{ block.settings.quote }}{% endif %}</div>
+                {% unless block.settings.star == '0' %}
+                <div class="dt-sc-author-rating">
+                  {% case block.settings.star %}
+                  {% when '0' %}
+                  <div class="no-star-rating"></div>
+                  {% when '0.5' %}
+                  <div class="half-star-rating"></div>
+                  {% when '1' %}
+                  <div class="one-star-rating"></div>
+                  {% when '1.5' %}
+                  <div class="one-half-star-rating"></div>
+                  {% when '2' %}
+                  <div class="two-star-rating"></div>
+                  {% when '2.5' %}
+                  <div class="two-half-star-rating"></div>
+                  {% when '3' %}
+                  <div class="three-star-rating"></div>
+                  {% when '3.5' %}
+                  <div class="three-half-star-rating"></div>
+                  {% when '4' %}
+                  <div class="four-star-rating"></div>
+                  {% when '4.5' %}
+                  <div class="four-half-star-rating"></div>
+                  {% when '5' %}
+                  <div class="five-star-rating"></div>
+                  {% endcase %}
+                </div>
+                  {% endunless %}
+                {% if block.settings.author != blank  or  block.settings.job != blank %}
+                <div class="dt-sc-author-info {{ section.settings.author_info_style }}">
+                  <cite><p>{{block.settings.author}}</p><span>{{block.settings.job}}</span></cite>
+                </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          {% endfor %}       
+        </div>        
+      
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+<style>
+  
+  {% assign margin = section.settings.margin | split: ',' %}
+  {% assign margin_top = margin[0] %}
+  {% assign margin_bottom = margin[1] %} 
+  {% assign padding = section.settings.padding | split: ',' %}
+  {% assign padding_top = padding[0] %}
+  {% assign padding_bottom = padding[1] %} 
+  
+   @media only screen and (min-width: 1200px) {
+    #shopify-section-{{section.id}}.home-advanced-testimonial .dt-sc-section-wrapper { margin-top:{{margin_top}}px; margin-bottom:{{margin_bottom}}px;padding-top:{{padding_top}}px; padding-bottom:{{padding_bottom}}px; }
+  }
+
+  @media only screen and (max-width: 1199px) {
+    #shopify-section-{{section.id}}.home-advanced-testimonial .dt-sc-section-wrapper { margin-top:{{margin_top | divided_by: 1 }}px; margin-bottom:{{margin_bottom | divided_by: 1}}px;padding-top:{{padding_top | divided_by: 2}}px; padding-bottom:{{padding_bottom | divided_by: 2}}px;}
+  }
+
+  #shopify-section-{{section.id}}.home-advanced-testimonial .dt-sc-heading .dt-sc-main-heading { color: var(--DTColor_Heading); color:{{ section.settings.section_heading_color }}; } 
+  #shopify-section-{{section.id}}.home-advanced-testimonial .dt-sc-heading .dt-sc-sub-heading { color: var(--DTColor_Heading); color:{{ section.settings.section_sub_heading_color }}; } 
+  #shopify-section-{{section.id}}.home-advanced-testimonial .dt-sc-heading .dt-sc-heading-description { color: var(--DTColor_Body); color:{{ section.settings.section_description_color }}; } 
+  #shopify-section-{{section.id}}.home-advanced-testimonial .dt-sc-heading .dt-sc-btn { 
+    background: var(--DT_Button_BG_Color); background:{{ section.settings.section_button_bg_color }}; 
+      color: var(--DT_Button_Text_Color); color:{{ section.settings.section_button_text_color }}; }
+  #shopify-section-{{section.id}}.home-advanced-testimonial .dt-sc-heading .dt-sc-btn:hover { 
+    background: var(--DT_Button_BG_Hover_Color);  background:{{ section.settings.section_button_hover_bg_color }}; 
+      color: var(--DT_Button_Text_Hover_Color); color:{{ section.settings.section_button_hover_text_color }}; }
+
+  #shopify-section-{{section.id}}.home-advanced-testimonial .dt-sc-overlay:before { 
+    color: var(--DTTertiaryColor); 
+      color: {{ section.settings.background_color }};    
+      background: currentcolor; 
+      opacity: {{ section.settings.overlay_transparency }}; }
+
+/*   #shopify-section-{{section.id}}.home-advanced-testimonial .dt-sc-testimonial-image.slick-slide  {opacity:0.3; transform: scale(.85); }
+  #shopify-section-{{section.id}}.home-advanced-testimonial .dt-sc-testimonial-image.slick-slide.slick-current.slick-active.slick-center {opacity:1;
+    transform: scale(1); } */
+
+
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial-image img { margin: auto; width: 160px; height: auto;
+    border-radius: var(--DTRadius); border-radius: {{section.settings.border_radius }}; opacity: .3; padding: 10px; background-color: var(--DTTertiaryColor);   
+      }
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content { 
+    width: {{section.settings.testimonial_content_width}}%; margin: auto;
+    padding: 3rem 5rem; 
+    background: var(--DTTertiaryColor); background: {{section.settings.testimonial_content_bg_color}}; 
+      color: var(--DTColor_Body); color: {{section.settings.testimonial_content_color}};
+        border-radius: var(--DTRadius); border-radius: {{section.settings.boxed_border_radius }}px; 
+          {% if section.settings.enable_box_shadow %} box-shadow: var(--DTboxShadow_light); {% endif %}
+            }
+
+
+  {% if section.settings.quote_icon != blank %}
+
+
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content:before { 
+    content: ""; position: relative; width: 60px; height: 60px; display: flex; align-items: flex-start; justify-content: flex-start; top: 25px;  
+    background-color: var(--DTPrimaryColor);
+      background-color: {{ section.settings.testimonial_quote_icon_color }}; 
+      mask-image: url({{ section.settings.quote_icon | img_url: 'master' }}); 
+      -webkit-mask-image: url({{ section.settings.quote_icon | img_url: 'master' }});
+      mask-size: 100%; mask-repeat: no-repeat; mask-position: center;
+      -webkit-mask-size: 100%; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; margin-left: -50px; z-index: -1;
+      }
+
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content.text-center:before { 
+    margin: auto;  
+  }
+
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content.text-end:before { 
+    margin-left: auto;
+  }
+
+  {% endif %}
+
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content div[class*="no-star-rating"] { 
+    display: none !important; }
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content .dt-sc-author-rating { width: 100%; 
+    float: left; margin: 10px 0; letter-spacing: 5px; display: flex; justify-content: flex-start; 
+    color: var(--DTColor_Body);
+      color: {{section.settings.testimonial_ratings_color}}; }
+
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content.text-center .dt-sc-author-rating { 
+    justify-content: center; }
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content.text-end .dt-sc-author-rating { 
+    justify-content: flex-end; }
+
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content .dt-sc-author-rating div[class*="star-rating"] { position: relative; width: 100%; }  
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content .dt-sc-author-rating div[class*="star-rating"]:after { 
+    content: "\f005" "\f005" "\f005" "\f005" "\f005"; display: block; position: relative; font-family: FontAwesome; }
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content .dt-sc-author-rating div[class*="half-star-rating"]:after { 
+    content: "\f123" "\f006" "\f006" "\f006" "\f006"; }
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content .dt-sc-author-rating div[class*="one-star-rating"]:after { 
+    content: "\f005" "\f006" "\f006" "\f006" "\f006"; }
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content .dt-sc-author-rating div[class*="one-half-star-rating"]:after { 
+    content: "\f005" "\f123" "\f006" "\f006" "\f006"; }
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content .dt-sc-author-rating div[class*="two-star-rating"]:after { 
+    content: "\f005" "\f005" "\f006" "\f006" "\f006"; }
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content .dt-sc-author-rating div[class*="two-half-star-rating"]:after { 
+    content: "\f005" "\f005" "\f123" "\f006" "\f006"; }
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content .dt-sc-author-rating div[class*="three-star-rating"]:after { 
+    content: "\f005" "\f005" "\f005" "\f006" "\f006"; }
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content .dt-sc-author-rating div[class*="three-half-star-rating"]:after { 
+    content: "\f005" "\f005" "\f005" "\f123" "\f006"; }
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content .dt-sc-author-rating div[class*="four-star-rating"]:after { 
+    content: "\f005" "\f005" "\f005" "\f005" "\f006"; }
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content .dt-sc-author-rating div[class*="four-half-star-rating"]:after { 
+    content: "\f005" "\f005" "\f005" "\f005" "\f123"; }
+
+
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section {
+   width: 100%; display: flex; align-items: center; padding: 10rem 0; justify-content: space-between; flex-wrap: wrap;
+  }
+  
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery {
+    width: 50%; height: 100%; position: relative; padding: 0 0 0 2.5rem;
+  }  
+   
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .slick-track {
+    padding: 5rem 0;
+  }
+  
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image {
+    height: auto; float: right; height: auto; position: absolute; width: 160px !important; height: 160px !important;
+  }
+  
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image img {
+    transition: all cubic-bezier(.47,1.21,.47,1.21) .3s; -webkit-transition: all cubic-bezier(.47,1.21,.47,1.21) .3s;
+    width: 100% !important; height: 100% !important; object-position: center; object-fit: cover; filter: grayscale(0);
+  }
+  
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image:nth-child(1):not(:last-child) {
+    left: 125px; bottom: calc(100% + 50px);
+  }
+  
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image:nth-child(3):not(:last-child) {
+    left: 30px; top: 50%; transform: translateY(-50%); -webkit-transform: translateY(-50%);
+  }
+  
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image:nth-child(2):not(:last-child) {
+    left: 125px; top: calc(100% + 50px);
+  }
+  
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image:last-child {
+     width: 280px !important; height: 280px !important; left: 60%; top: 50%; transform: translateY(-50%); -webkit-transform: translateY(-50%);
+  }
+  
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image:last-child img {
+  width: 100% !important; height: 100% !important;
+  }
+  
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image:hover img,
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image.slick-current img {
+      box-shadow: 0 0 15px rgba(0,0,0,.25); opacity: 1; padding: 0;
+  }
+  
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-content {
+   width: 50%; 
+  }  
+  
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content cite { font-style: normal; 
+    display: flex; flex-wrap: wrap; align-items: center; margin-top: 20px; width: 100%; justify-content: center; color: var(--DTColor_Body);
+      color: {{section.settings.testimonial_author_color}};
+      }
+  
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content cite span { font-style: normal; 
+    display: flex; flex-wrap: wrap; align-items: center; font-weight: normal;  color: var(--DTColor_Body);
+      color: {{section.settings.testimonial_author_designation_color}}; }
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content cite span:before { display: block; 
+    content: "-"; position: relative; margin: 0 5px; color: var(--DTPrimaryColor); color: {{section.settings.testimonial_author_separator_color }}; }
+
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content.text-start cite { 
+    justify-content: flex-start; 
+  }
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content.text-end cite { 
+    justify-content: flex-end; 
+  }
+  
+  /*   Fullwidth Style */
+
+  #shopify-section-{{section.id}}.home-advanced-testimonial .container-fluid .advanced-testimonials-section {
+    padding: 10rem 3rem;
+  }
+
+  #shopify-section-{{section.id}}.home-advanced-testimonial .container-fluid .advanced-testimonials-section .advanced-testimonial-gallery {
+    width: 35%;
+  }
+
+  #shopify-section-{{section.id}}.home-advanced-testimonial .container-fluid .advanced-testimonials-section .advanced-testimonial-content {
+    width: 55%; 
+  }
+  
+
+  @media (max-width: 1580px) {
+
+    #shopify-section-{{section.id}}.home-advanced-testimonial .container-fluid .advanced-testimonials-section { padding: 10rem 0rem; }
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .container-fluid .advanced-testimonials-section .advanced-testimonial-gallery,
+    #shopify-section-{{section.id}}.home-advanced-testimonial .container .advanced-testimonials-section .advanced-testimonial-gallery {
+      padding: 0;
+    }
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .container .advanced-testimonials-section .advanced-testimonial-gallery 
+    .dt-sc-testimonial-image:last-child { left: 40%; }
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .container .advanced-testimonials-section .advanced-testimonial-gallery 
+    .dt-sc-testimonial-image:nth-child(1):not(:last-child),
+    #shopify-section-{{section.id}}.home-advanced-testimonial .container .advanced-testimonials-section .advanced-testimonial-gallery 
+    .dt-sc-testimonial-image:nth-child(2):not(:last-child) {
+      left: 75px; 
+    }
+
+    #shopify-section-{{section.id}}.home-advanced-testimonial .container .advanced-testimonials-section .advanced-testimonial-gallery 
+    .dt-sc-testimonial-image:nth-child(3):not(:last-child) {
+      left: 0px; 
+    }
+
+  }
+  
+  @media (max-width: 1200px) {    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery 
+    .dt-sc-testimonial-image {
+      width: 135px !important; height: 135px !important;
+    }
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery 
+    .dt-sc-testimonial-image:last-child {
+      width: 225px !important; height: 225px !important;
+    }
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content {
+      padding: 3rem 3rem;
+    }  
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content:before {
+     top: 35px; margin-left: -35px; 
+    }
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image:nth-child(1):not(:last-child),
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image:nth-child(2):not(:last-child) {
+    left: 75px;
+  }
+  
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image:nth-child(3):not(:last-child) {
+    left: 0px; 
+  }
+  
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image:last-child {
+     left: 50%; 
+  }
+    
+  }
+  
+  @media (min-width: 991px) {  
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .slick-list,
+  #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .slick-track { position: static; overflow: visible; }
+
+  }
+  
+  @media (max-width: 991px) { 
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section,
+    #shopify-section-{{section.id}}.home-advanced-testimonial .container-fluid .advanced-testimonials-section {
+      padding: 2rem 0rem;
+    }
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image {
+     position: relative; 
+    }   
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content {
+      padding: 0 3rem 3rem;
+    }
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .container .advanced-testimonials-section .advanced-testimonial-gallery,
+    #shopify-section-{{section.id}}.home-advanced-testimonial .container .advanced-testimonials-section .advanced-testimonial-content,
+    #shopify-section-{{section.id}}.home-advanced-testimonial .container-fluid .advanced-testimonials-section .advanced-testimonial-gallery,
+    #shopify-section-{{section.id}}.home-advanced-testimonial .container-fluid .advanced-testimonials-section .advanced-testimonial-content {
+      width: 100%; 
+    }
+    
+	#shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image,
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image:last-child,
+    #shopify-section-{{section.id}}.home-advanced-testimonial .container-fluid .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image {
+     position: static;  width: 135px !important; height: 135px !important; margin: 0 10px;
+    } 
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .slick-track {
+      padding: 1.5rem 0;
+    }
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image:last-child,
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image:nth-child(3):not(:last-child) {
+      transform: none;
+    }
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image:first-child img {
+      border-radius: 50% 50% 50% 0;
+    }
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image:nth-child(2) img {
+      border-radius: 0 50% 50%;
+    }
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image:nth-child(4) img {
+      border-radius: 50% 0 50% 50%;
+    }
+    
+  }
+  
+  
+  @media (max-width: 767px) { 
+
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image img {
+      padding: 5px;
+    }
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image,
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image:last-child,
+    #shopify-section-{{section.id}}.home-advanced-testimonial .container-fluid .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image {
+      margin: 0 5px; width: 100px !important; height: 100px !important;
+    }
+
+  }
+  
+  @media (min-width: 577px) and (max-width: 991px) {
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .slick-track {
+      display: flex; justify-content: center;
+    }
+/*     #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image,
+    #shopify-section-{{section.id}}.home-advanced-testimonial .container-fluid .advanced-testimonials-section .advanced-testimonial-gallery .dt-sc-testimonial-image {
+      width: 100% !important; height: auto !important;
+    } */
+  }
+  
+  @media (min-width: 577px) {
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery .slick-track {
+      transform: none !important;
+    }
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-content .dt-sc-testimonial-image {
+      display: none;
+    }
+  }
+  
+  @media (max-width: 576px) {
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-content .slick-list {
+      padding: 15px 0;
+    }
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .advanced-testimonial-gallery {
+      display: none;
+    }
+
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial-image img {
+      width: 300px; box-shadow: 0 0 15px rgba(0,0,0,.25); padding: 0; opacity: 1;
+    }
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content {
+      padding: 1rem 1rem 1rem;
+    }
+    
+    #shopify-section-{{section.id}}.home-advanced-testimonial .advanced-testimonials-section .dt-sc-testimonial .dt-sc-testimonial-content::before {
+      top: 0; margin-left: 0; width: 50px; height: 50px;
+    }
+    
+  }
+  
+  
+  
+</style>
+
+<script type="text/javascript">
+  $(document).ready(function() {  
+
+    $('#shopify-section-{{section.id}} .advanced-testimonial-content').slick({
+      slidesToShow: 1,
+      slidesToScroll: 1,
+      arrows: false,
+      fade: true,
+      fadeSpeed: 1000,
+      autoplay: true,
+      autoplaySpeed: 2000,
+      asNavFor: '#shopify-section-{{section.id}} .advanced-testimonial-gallery'
+      });
+
+    $('#shopify-section-{{section.id}} .advanced-testimonial-gallery').slick({
+      slidesToShow: 4,
+      slidesToScroll: 1,      
+      autoplay: true,
+      autoplaySpeed: 2000,
+      loop: false,
+      asNavFor: '#shopify-section-{{section.id}} .advanced-testimonial-content',
+      {%- if section.settings.dots -%}
+      dots: false,
+      {%- endif -%}
+      {%- unless section.settings.arrows -%}
+      arrows: false,
+      {%- endunless -%}
+      centerMode: false,
+      focusOnSelect: true,
+      fadeSpeed: 1000,
+      responsive: [
+      {
+      breakpoint: 992,
+      settings: {
+      slidesToShow: 4,
+      slidesToScroll: 1,    
+      autoplay: false,
+      dots: false,
+      }},
+      {
+      breakpoint: 767,
+      settings: {
+      slidesToShow: 4,
+      slidesToScroll: 1
+      }},
+      {
+      breakpoint: 576,
+      settings: {
+      slidesToShow: 1,
+      slidesToScroll: 1,
+      arrows: false,
+      fade: true,
+      fadeSpeed: 1000,
+      autoplay: false,
+      autoplaySpeed: 2000,
+      }}
+      ]
+      });
+  });
+
+</script>
+
+{% schema %}
+{
+"name": "Advanced Testimonial",
+"class": "index-section home-advanced-testimonial",
+"max_blocks":4,
+"settings": [
+{
+"type": "checkbox",
+"id": "full",
+"label": "Show Full width"
+},
+{
+"type": "checkbox",
+"id": "spacing_both_ends",
+"label": "Enable Right & Left Spacing (Works only on Fullwidth)",
+"default": false
+},
+{
+"type": "text",
+"id": "padding",
+"label": "Style value (Padding)",
+"default":"0,0",
+"info":"Top(px),Bottom(px)"
+},
+{
+"type": "text",
+"id": "margin",
+"label": "Style value (Margin)",
+"default":"0,0",
+"info":"Top(px),Bottom(px)"
+},
+{
+"type": "checkbox",
+"id": "show_background_image",
+"label": "Enable Background image"
+},
+{
+"type": "image_picker",
+"id": "background_image",
+"label": "Background image",
+"info": "Size: 1920x1280"
+},
+{
+"type": "select",
+"id": "background_style",
+"label": "Background Style",
+"default": "none",
+"options": [
+{
+"value": "fixed",
+"label": "Fixed"
+},
+{
+"value": "parallax",
+"label": "Parallax"
+},
+{
+"value": "none",
+"label": "None"
+}
+]
+},
+{
+"type": "select",
+"id": "background_size",
+"label": "Background Size",
+"info": "This will not apply for parallax",
+"default": "auto",
+"options": [
+{
+"value": "auto",
+"label": "Auto"
+},
+{
+"value": "cover",
+"label": "Cover"
+},
+{
+"value": "contain",
+"label": "Contain"
+},
+{
+"value": "repeat",
+"label": "Repeat"
+}
+]
+},
+{
+"type": "checkbox",
+"id": "enable_overlay",
+"label": "Enable Background Color (Used as Background Image Overlay Color too)"
+},
+{
+"type": "color",
+"id": "background_color",
+"label":"Background color"
+},
+{
+"type": "text",
+"id": "overlay_transparency",
+"label": "Overlay Transparency (0.01 to 1)",
+"default": "0.5"
+},
+{
+"type": "text",
+"id": "section_heading",
+"label": "Main Heading",
+"default": "Testimonials"
+},  
+{
+"type": "text",
+"id": "section_sub_heading",
+"label": "Sub Heading",
+"default": "Sub Heading"
+},  
+{
+"type": "text",
+"id": "section_description",
+"label": "Description",
+"default": "Use this text to share the information which you like!."
+},  
+{
+"type": "text",
+"id": "section_button_text",
+"label": "Link text"
+},
+{
+"type": "url",
+"id": "section_button_link",
+"label": "Link URL"
+},
+{
+"type": "header",
+"content": "Section Color settings"
+},
+{
+"type": "color",
+"id": "section_heading_color",
+"label": "Heading color"
+},    
+{
+"type": "color",
+"id": "section_sub_heading_color",
+"label": "Sub heading color"
+},   
+{
+"type": "color",
+"id": "section_description_color",
+"label": "Description color"
+},  
+{
+"type": "color",
+"id": "section_button_bg_color",
+"label": "Button bg color"
+},   
+{
+"type": "color",
+"id": "section_button_text_color",
+"label": "Button text color"
+},   
+{
+"type": "color",
+"id": "section_button_hover_bg_color",
+"label": "Button hover bg color"
+},   
+{
+"type": "color",
+"id": "section_button_hover_text_color",
+"label": "Button hover text color"
+},
+{
+"type": "select",
+"id": "heading_position",
+"label": "Heading Position",
+"options": [
+{
+"value": "text-center",
+"label": "Center"
+},
+{
+"value": "text-start",
+"label": "Left"
+},
+{
+"value": "text-end",
+"label": "Right"
+}
+]
+},
+{
+"type": "header",
+"content": "Testimonial Settings"
+},
+{
+"type": "select",
+"id": "text_position",
+"label": "Testimonial Text alignment",
+"options": [
+{
+"value": "text-center",
+"label": "Center"
+},
+{
+"value": "text-start",
+"label": "Left"
+},
+{
+"value": "text-end",
+"label": "Right"
+}
+],
+"default": "text-start"
+},
+{
+"type": "image_picker",
+"id": "quote_icon",
+"label": "Quote Icon"      
+},
+{
+"type": "text",
+"id": "border_radius",
+"label": "Author Image Radius (in px) - Set 50% for Rounded Image",
+"default":"0px"
+},
+{
+"type": "text",
+"id": "boxed_border_radius",
+"label": "Content Border Radius - Leave empty for Theme Default Border Radius",
+"default":"0",
+"info": "Unit not Needed"
+},
+{
+"type": "checkbox",
+"id": "enable_box_shadow",
+"label": "Enable Box Shadow",
+"default": false
+},
+{
+"type": "header",
+"content": "Testimonial Color settings"
+},
+{
+"type": "color",
+"id": "testimonial_content_color",
+"label": "Content Color"
+}, 
+{
+"type": "color",
+"id": "testimonial_content_bg_color",
+"label": "Content Bg Color"
+},
+{
+"type": "color",
+"id": "testimonial_ratings_color",
+"label": "Ratings Color"
+},
+{
+"type": "color",
+"id": "testimonial_author_color",
+"label": "Author Color"
+},
+{
+"type": "color",
+"id": "testimonial_author_designation_color",
+"label": "Author Designation Color"
+},
+{
+"type": "color",
+"id": "testimonial_author_separator_color",
+"label": "Testimonial Author Separator Color"
+},
+{
+"type": "color",
+"id": "testimonial_quote_icon_color",
+"label": "Quote Icon Color"
+}
+],
+"blocks": [
+{
+"type": "content",
+"name": "Content",        
+"settings": [
+{
+"type": "richtext",
+"id": "quote",
+"label": "Text",
+"default": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type.</p>"
+},
+{
+"type": "image_picker",
+"id": "icon",
+"label": "Author Image"          
+},
+{
+"type": "text",
+"id": "author",
+"label": "Author",
+"default": "Author Name"
+},
+{
+"type": "text",
+"id": "job",
+"label": "Designation",
+"default": "Author Designation"
+},
+{
+"type": "select",
+"id": "star",
+"label": "rating",
+"default": "3",
+"options": [
+{
+"value": "0",
+"label": "0"
+},
+{
+"value": "0.5",
+"label": "0.5"
+},
+{
+"value": "1",
+"label": "1"
+},
+{
+"value": "1.5",
+"label": "1.5"
+},
+{
+"value": "2",
+"label": "2"
+},
+{
+"value": "2.5",
+"label": "2.5"
+},
+{
+"value": "3",
+"label": "3"
+},
+{
+"value": "3.5",
+"label": "3.5"
+},
+{
+"value": "4",
+"label": "4"
+},
+{
+"value": "4.5",
+"label": "4.5"
+},
+{
+"value": "5",
+"label": "5"
+}
+]
+}
+]
+}
+],
+"presets": [
+{
+"name": "Advanced Testimonial",
+"category": "Client sections",
+"blocks": [
+{
+"type": "content"
+},
+{
+"type": "content"
+},
+{
+"type": "content"
+},
+{
+"type": "content"
+}
+]
+}
+]
+}
+{% endschema %}

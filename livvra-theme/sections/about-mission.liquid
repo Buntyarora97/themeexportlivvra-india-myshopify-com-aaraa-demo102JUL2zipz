@@ -1,0 +1,163 @@
+<section class="about-mission-section section section-white">
+  <div class="container">
+    <div class="section-header" data-animate="fade-up">
+      <span class="section-label">Our Purpose</span>
+      <h2 class="section-title">Mission & <span>Vision</span></h2>
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-icon">🎯</span>
+        <div class="divider-line"></div>
+      </div>
+    </div>
+
+    <div class="mission-vision-grid">
+      <div class="mv-card mission-card" data-animate="fade-left">
+        <div class="mv-icon">🎯</div>
+        <h3>Our Mission</h3>
+        <p>To democratize authentic Ayurvedic wellness by making premium-quality, scientifically validated, natural products accessible and affordable to every Indian household. We bridge 5000 years of Ayurvedic wisdom with modern manufacturing standards to deliver real, measurable health benefits.</p>
+        <ul class="mv-list">
+          <li>✓ Make Ayurveda accessible to all</li>
+          <li>✓ Deliver products with proven efficacy</li>
+          <li>✓ Maintain uncompromising quality standards</li>
+          <li>✓ Educate people about Ayurvedic wellness</li>
+        </ul>
+      </div>
+
+      <div class="mv-divider-vertical"></div>
+
+      <div class="mv-card vision-card" data-animate="fade-right">
+        <div class="mv-icon">🔭</div>
+        <h3>Our Vision</h3>
+        <p>To become India's most trusted Ayurvedic wellness brand — a brand that future generations will associate with authentic natural healing. We envision a world where every home has LIVVRA as their wellness partner, where Ayurveda isn't just alternative medicine but the first choice.</p>
+        <ul class="mv-list">
+          <li>✓ India's #1 Ayurvedic wellness brand</li>
+          <li>✓ 10 million lives transformed by 2027</li>
+          <li>✓ Global presence for Indian Ayurveda</li>
+          <li>✓ Sustainable, eco-friendly practices</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Core Values Quick View -->
+    <div class="core-values-strip" data-animate="fade-up">
+      <div class="cv-item">
+        <span>🌿</span>
+        <span>Purity</span>
+      </div>
+      <div class="cv-item">
+        <span>🔬</span>
+        <span>Science</span>
+      </div>
+      <div class="cv-item">
+        <span>❤️</span>
+        <span>Care</span>
+      </div>
+      <div class="cv-item">
+        <span>🤝</span>
+        <span>Trust</span>
+      </div>
+      <div class="cv-item">
+        <span>🌍</span>
+        <span>Sustainability</span>
+      </div>
+      <div class="cv-item">
+        <span>💡</span>
+        <span>Innovation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mission-vision-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  align-items: stretch;
+  margin-bottom: 60px;
+}
+.mv-card {
+  padding: 48px 40px;
+  border-radius: 24px;
+  position: relative;
+}
+.mission-card {
+  background: linear-gradient(135deg, #f8fdf9, #e8f5ee);
+  border: 1px solid #c3dece;
+}
+.vision-card {
+  background: linear-gradient(135deg, #fffbf0, #f5e9c8);
+  border: 1px solid rgba(201,168,76,0.3);
+}
+.mv-divider-vertical {
+  width: 1px;
+  background: var(--border);
+  margin: 0 40px;
+  position: relative;
+}
+.mv-divider-vertical::before {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  padding: 10px 0;
+  color: var(--gold);
+  font-size: 18px;
+}
+.mv-icon { font-size: 48px; margin-bottom: 16px; display: block; }
+.mv-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  color: var(--green-dark);
+  margin: 0 0 16px;
+}
+.mv-card p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin: 0 0 20px;
+  font-family: 'Poppins', sans-serif;
+}
+.mv-list { list-style: none; padding: 0; margin: 0; }
+.mv-list li {
+  font-size: 13.5px;
+  color: var(--green-dark);
+  font-weight: 600;
+  padding: 6px 0;
+  font-family: 'Poppins', sans-serif;
+}
+.core-values-strip {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  background: var(--green-dark);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.cv-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 16px;
+  color: rgba(255,255,255,0.85);
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  transition: background 0.3s;
+  cursor: default;
+}
+.cv-item:last-child { border-right: none; }
+.cv-item:hover { background: rgba(255,255,255,0.08); }
+.cv-item > span:first-child { font-size: 28px; }
+@media (max-width: 900px) {
+  .mission-vision-grid { grid-template-columns: 1fr; }
+  .mv-divider-vertical { display: none; }
+  .core-values-strip { flex-wrap: wrap; }
+  .cv-item { flex: 0 0 33%; }
+}
+</style>

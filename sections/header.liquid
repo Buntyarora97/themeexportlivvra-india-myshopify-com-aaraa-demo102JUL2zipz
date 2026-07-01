@@ -1,0 +1,825 @@
+{% comment %}
+  ============================================
+  LIVVRA STYLE HEADER - Complete Working Code
+  ============================================
+{% endcomment %}
+
+{% comment %} ===== ANNOUNCEMENT BAR ===== {% endcomment %}
+{%- if section.settings.show_announcement -%}
+  <div class="lv-announcement-bar" style="background-color: {{ section.settings.announcement_bg }}; color: {{ section.settings.announcement_text_color }};">
+    <div class="lv-announcement-track">
+      <div class="lv-announcement-content">
+        {%- for i in (1..10) -%}
+          <span class="lv-announcement-item">
+            <span class="lv-announcement-star">✦</span>
+            {{ section.settings.announcement_text }}
+          </span>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% comment %} ===== MAIN HEADER ===== {% endcomment %}
+<header class="lv-header" style="background-color: {{ section.settings.header_bg }};">
+  <div class="lv-header-container">
+    
+    {% comment %} LEFT SECTION {% endcomment %}
+    <div class="lv-header-left">
+      {%- if section.settings.show_products_dropdown -%}
+        <div class="lv-products-dropdown">
+          <button class="lv-products-btn" id="lvProductsBtn" style="background-color: {{ section.settings.products_btn_bg }}; color: {{ section.settings.products_btn_color }};">
+            <svg class="lv-icon-grid" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <rect x="1" y="1" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="9" y="1" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="1" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="9" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span>{{ section.settings.products_btn_text }}</span>
+            <svg class="lv-icon-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          
+          {% comment %} DROPDOWN MENU {% endcomment %}
+          <div class="lv-products-menu" id="lvProductsMenu">
+            <div class="lv-products-menu-inner">
+              {%- for link in linklists[section.settings.products_menu].links -%}
+                <a href="{{ link.url }}" class="lv-products-menu-item">
+                  <span>{{ link.title }}</span>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_our_story -%}
+        <a href="{{ section.settings.our_story_link }}" class="lv-our-story-link" style="color: {{ section.settings.menu_color }};">
+          <svg class="lv-icon-user" width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="6" r="4" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M3 17C3 13.686 5.686 11 9 11H11C14.314 11 17 13.686 17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          {{ section.settings.our_story_text }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {% comment %} CENTER - LOGO {% endcomment %}
+    <div class="lv-header-center">
+      <a href="{{ routes.root_url }}" class="lv-logo">
+        {%- if section.settings.logo != blank -%}
+          <img 
+            src="{{ section.settings.logo | img_url: 'master' }}" 
+            alt="{{ shop.name }}" 
+            width="{{ section.settings.logo_width }}"
+            style="max-width: {{ section.settings.logo_width }}px;"
+            loading="eager"
+          >
+        {%- else -%}
+          <span class="lv-logo-text" style="color: {{ section.settings.logo_color }};">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    {% comment %} RIGHT SECTION {% endcomment %}
+    <div class="lv-header-right">
+      {%- if section.settings.show_search -%}
+        <div class="lv-search">
+          <form action="{{ routes.search_url }}" method="get" class="lv-search-form" role="search">
+            <input 
+              type="search" 
+              name="q" 
+              placeholder="{{ section.settings.search_placeholder }}"
+              class="lv-search-input"
+              style="border-bottom-color: {{ section.settings.search_border_color }}; color: {{ section.settings.search_color }};"
+            >
+            <button type="submit" class="lv-search-btn" style="color: {{ section.settings.search_color }};">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M14.5 14.5L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_cart -%}
+        <a href="{{ routes.cart_url }}" class="lv-cart" style="background-color: {{ section.settings.cart_bg }}; color: {{ section.settings.cart_color }};">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M4 1L2 5H18L16 1H4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M2 5H18L17 13H3L2 5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="7" cy="17" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="13" cy="17" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          {%- if cart.item_count > 0 -%}
+            <span class="lv-cart-count">{{ cart.item_count }}</span>
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+    </div>
+
+  </div>
+</header>
+
+{% comment %} ===== MOBILE MENU OVERLAY ===== {% endcomment %}
+<div class="lv-mobile-overlay" id="lvMobileOverlay"></div>
+
+{% comment %} ===== MOBILE MENU ===== {% endcomment %}
+<div class="lv-mobile-menu" id="lvMobileMenu">
+  <div class="lv-mobile-menu-header">
+    <span class="lv-mobile-menu-title">Menu</span>
+    <button class="lv-mobile-menu-close" id="lvMobileClose">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <div class="lv-mobile-menu-body">
+    {%- for link in linklists[section.settings.products_menu].links -%}
+      <a href="{{ link.url }}" class="lv-mobile-menu-item">
+        {{ link.title }}
+      </a>
+    {%- endfor -%}
+    <a href="{{ section.settings.our_story_link }}" class="lv-mobile-menu-item">
+      {{ section.settings.our_story_text }}
+    </a>
+  </div>
+</div>
+
+{% comment %} ===== MOBILE MENU TRIGGER ===== {% endcomment %}
+<div class="lv-mobile-trigger" id="lvMobileTrigger">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+    <path d="M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M3 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<style>
+/* ============================================
+   LIVVRA HEADER STYLES
+   ============================================ */
+
+/* ----- RESET ----- */
+.lv-header * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ----- ANNOUNCEMENT BAR ----- */
+.lv-announcement-bar {
+  width: 100%;
+  padding: 10px 0;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lv-announcement-track {
+  display: flex;
+  animation: lv-scroll 20s linear infinite;
+}
+
+.lv-announcement-content {
+  display: flex;
+  gap: 40px;
+}
+
+.lv-announcement-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lv-announcement-star {
+  color: inherit;
+  opacity: 0.8;
+}
+
+@keyframes lv-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ----- MAIN HEADER ----- */
+.lv-header {
+  width: 100%;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  position: relative;
+  z-index: 1000;
+}
+
+.lv-header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  position: relative;
+}
+
+/* ----- LEFT SECTION ----- */
+.lv-header-left {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex: 1;
+}
+
+/* Products Dropdown */
+.lv-products-dropdown {
+  position: relative;
+}
+
+.lv-products-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lv-products-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.lv-icon-chevron {
+  transition: transform 0.3s ease;
+}
+
+.lv-products-dropdown.active .lv-icon-chevron {
+  transform: rotate(180deg);
+}
+
+/* Products Menu */
+.lv-products-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  min-width: 280px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  z-index: 1001;
+  overflow: hidden;
+}
+
+.lv-products-dropdown.active .lv-products-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.lv-products-menu-inner {
+  padding: 8px;
+}
+
+.lv-products-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.lv-products-menu-item:hover {
+  background-color: #f5f5f5;
+  color: #2d5a27;
+}
+
+/* Our Story Link */
+.lv-our-story-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: opacity 0.3s ease;
+}
+
+.lv-our-story-link:hover {
+  opacity: 0.7;
+}
+
+/* ----- CENTER - LOGO ----- */
+.lv-header-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.lv-logo {
+  display: block;
+  text-decoration: none;
+}
+
+.lv-logo img {
+  height: auto;
+  display: block;
+}
+
+.lv-logo-text {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* ----- RIGHT SECTION ----- */
+.lv-header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+/* Search */
+.lv-search-form {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.lv-search-input {
+  width: 220px;
+  padding: 8px 35px 8px 0;
+  border: none;
+  border-bottom: 1.5px solid;
+  background: transparent;
+  font-size: 14px;
+  outline: none;
+  transition: width 0.3s ease;
+}
+
+.lv-search-input:focus {
+  width: 260px;
+}
+
+.lv-search-input::placeholder {
+  color: #999;
+  font-size: 14px;
+}
+
+.lv-search-btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Cart */
+.lv-cart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  text-decoration: none;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.lv-cart:hover {
+  transform: scale(1.05);
+}
+
+.lv-cart-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #e74c3c;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ----- MOBILE MENU ----- */
+.lv-mobile-trigger {
+  display: none;
+  cursor: pointer;
+  padding: 8px;
+  color: #333;
+}
+
+.lv-mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 998;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.lv-mobile-overlay.active {
+  opacity: 1;
+}
+
+.lv-mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 320px;
+  max-width: 85vw;
+  height: 100vh;
+  background: #fff;
+  z-index: 999;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+}
+
+.lv-mobile-menu.active {
+  transform: translateX(0);
+}
+
+.lv-mobile-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.lv-mobile-menu-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.lv-mobile-menu-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: #333;
+}
+
+.lv-mobile-menu-body {
+  padding: 10px;
+}
+
+.lv-mobile-menu-item {
+  display: block;
+  padding: 14px 16px;
+  color: #333;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.lv-mobile-menu-item:hover {
+  background: #f5f5f5;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .lv-header-container {
+    padding: 0 20px;
+    height: 70px;
+  }
+  
+  .lv-search-input {
+    width: 160px;
+  }
+  
+  .lv-search-input:focus {
+    width: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .lv-header-left {
+    display: none;
+  }
+  
+  .lv-search {
+    display: none;
+  }
+  
+  .lv-header-center {
+    position: static;
+    transform: none;
+    margin-right: auto;
+  }
+  
+  .lv-header-right {
+    gap: 15px;
+  }
+  
+  .lv-mobile-trigger {
+    display: flex;
+    align-items: center;
+  }
+  
+  .lv-mobile-overlay.active,
+  .lv-mobile-menu.active {
+    display: block;
+  }
+  
+  .lv-logo img {
+    max-width: 120px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .lv-header-container {
+    padding: 0 15px;
+    height: 60px;
+  }
+  
+  .lv-cart {
+    width: 38px;
+    height: 38px;
+  }
+  
+  .lv-logo img {
+    max-width: 100px !important;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Products Dropdown Toggle
+  const productsBtn = document.getElementById('lvProductsBtn');
+  const productsDropdown = document.querySelector('.lv-products-dropdown');
+  
+  if (productsBtn && productsDropdown) {
+    productsBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      productsDropdown.classList.toggle('active');
+    });
+    
+    document.addEventListener('click', function() {
+      productsDropdown.classList.remove('active');
+    });
+    
+    productsDropdown.addEventListener('click', function(e) {
+      e.stopPropagation();
+    });
+  }
+  
+  // Mobile Menu
+  const mobileTrigger = document.getElementById('lvMobileTrigger');
+  const mobileMenu = document.getElementById('lvMobileMenu');
+  const mobileOverlay = document.getElementById('lvMobileOverlay');
+  const mobileClose = document.getElementById('lvMobileClose');
+  
+  function openMobileMenu() {
+    mobileMenu.classList.add('active');
+    mobileOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('active');
+    mobileOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  
+  if (mobileTrigger) mobileTrigger.addEventListener('click', openMobileMenu);
+  if (mobileClose) mobileClose.addEventListener('click', closeMobileMenu);
+  if (mobileOverlay) mobileOverlay.addEventListener('click', closeMobileMenu);
+});
+</script>
+
+{% schema %}
+{
+  "name": "Livvra Header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Announcement Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show Announcement Bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement Text",
+      "default": "SHOP NOW AND SAVE UP TO 30%"
+    },
+    {
+      "type": "color",
+      "id": "announcement_bg",
+      "label": "Announcement Background",
+      "default": "#4a7c59"
+    },
+    {
+      "type": "color",
+      "id": "announcement_text_color",
+      "label": "Announcement Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Header Background"
+    },
+    {
+      "type": "color",
+      "id": "header_bg",
+      "label": "Header Background",
+      "default": "#f5f0e6"
+    },
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo Width",
+      "min": 50,
+      "max": 300,
+      "step": 5,
+      "default": 150,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "logo_color",
+      "label": "Logo Text Color (if no image)",
+      "default": "#2d5a27"
+    },
+    {
+      "type": "header",
+      "content": "Products Dropdown"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_products_dropdown",
+      "label": "Show Products Dropdown",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "products_btn_text",
+      "label": "Button Text",
+      "default": "Products"
+    },
+    {
+      "type": "color",
+      "id": "products_btn_bg",
+      "label": "Button Background",
+      "default": "#2d5a27"
+    },
+    {
+      "type": "color",
+      "id": "products_btn_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "link_list",
+      "id": "products_menu",
+      "label": "Products Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "Our Story Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_our_story",
+      "label": "Show Our Story",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "our_story_text",
+      "label": "Link Text",
+      "default": "Our story"
+    },
+    {
+      "type": "url",
+      "id": "our_story_link",
+      "label": "Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Search"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show Search",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search Placeholder",
+      "default": "Search products..."
+    },
+    {
+      "type": "color",
+      "id": "search_color",
+      "label": "Search Icon & Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "search_border_color",
+      "label": "Search Border Color",
+      "default": "#cccccc"
+    },
+    {
+      "type": "header",
+      "content": "Cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show Cart",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "cart_bg",
+      "label": "Cart Background",
+      "default": "#2d5a27"
+    },
+    {
+      "type": "color",
+      "id": "cart_color",
+      "label": "Cart Icon Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Menu Colors"
+    },
+    {
+      "type": "color",
+      "id": "menu_color",
+      "label": "Menu Text Color",
+      "default": "#333333"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Livvra Header",
+      "category": "Header"
+    }
+  ]
+}
+{% endschema %}

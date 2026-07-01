@@ -1,0 +1,26 @@
+<section class="page-hero" style="background: linear-gradient(135deg, #0D4A2D 0%, #1a6b42 100%); padding: 60px 0 50px;">
+  <div class="container" style="text-align: center; color: #fff;">
+    <h1 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 5vw, 56px); font-weight: 700; color: #fff; margin: 0;">{{ page.title }}</h1>
+  </div>
+</section>
+
+<section class="page-content section section-white">
+  <div class="container-sm">
+    <div class="page-body" data-animate="fade-up">
+      {{ page.content }}
+    </div>
+  </div>
+</section>
+
+<style>
+.page-body { font-family: 'Poppins', sans-serif; font-size: 15px; line-height: 1.85; color: var(--text-secondary); }
+.page-body h2 { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: var(--green-dark); margin: 28px 0 14px; }
+.page-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--text-primary); margin: 20px 0 10px; }
+.page-body p { margin-bottom: 16px; }
+.page-body ul, .page-body ol { padding-left: 24px; margin-bottom: 16px; }
+.page-body a { color: var(--green-dark); }
+.page-body table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.page-body table th { background: var(--green-dark); color: #fff; padding: 12px 16px; text-align: left; font-size: 13px; }
+.page-body table td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+.page-body table tr:nth-child(even) { background: var(--cream); }
+</style>

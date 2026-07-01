@@ -1,0 +1,185 @@
+<section class="categories-section section section-cream">
+  <div class="container">
+    <div class="section-header" data-animate="fade-up">
+      <span class="section-label">Shop By Category</span>
+      <h2 class="section-title">Find Your <span>Wellness</span> Path</h2>
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-icon">🌿</span>
+        <div class="divider-line"></div>
+      </div>
+      <p class="section-subtitle">Explore our curated Ayurvedic collections for every wellness need</p>
+    </div>
+
+    <div class="categories-grid stagger-children">
+
+      <a href="/collections/beauty-skincare" class="category-card cat-beauty" data-animate="scale" data-delay="100">
+        <div class="cat-overlay"></div>
+        <div class="cat-img">
+          <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=600&q=85" alt="Beauty & Skincare" loading="lazy">
+        </div>
+        <div class="cat-content">
+          <div class="cat-icon">✨</div>
+          <h3 class="cat-title">Beauty & Skincare</h3>
+          <p class="cat-desc">Ancient secrets for radiant, glowing skin</p>
+          <div class="cat-products">2 Products</div>
+          <span class="cat-cta">Explore →</span>
+        </div>
+      </a>
+
+      <a href="/collections/wellness" class="category-card cat-wellness" data-animate="scale" data-delay="200">
+        <div class="cat-overlay"></div>
+        <div class="cat-img">
+          <img src="https://images.unsplash.com/photo-1509909756405-be0199881695?w=600&q=85" alt="Wellness & Vitality" loading="lazy">
+        </div>
+        <div class="cat-content">
+          <div class="cat-icon">🌿</div>
+          <h3 class="cat-title">Wellness & Vitality</h3>
+          <p class="cat-desc">Holistic solutions for energy and wellbeing</p>
+          <div class="cat-products">3 Products</div>
+          <span class="cat-cta">Explore →</span>
+        </div>
+      </a>
+
+      <a href="/collections/protein-supplements" class="category-card cat-protein" data-animate="scale" data-delay="300">
+        <div class="cat-overlay"></div>
+        <div class="cat-img">
+          <img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=600&q=85" alt="Protein & Fitness" loading="lazy">
+        </div>
+        <div class="cat-content">
+          <div class="cat-icon">💪</div>
+          <h3 class="cat-title">Protein & Fitness</h3>
+          <p class="cat-desc">Clean yeast-based protein with adaptogens</p>
+          <div class="cat-products">4 Products</div>
+          <span class="cat-cta">Explore →</span>
+        </div>
+      </a>
+
+      <a href="/collections/blood-sugar" class="category-card cat-blood" data-animate="scale" data-delay="400">
+        <div class="cat-overlay"></div>
+        <div class="cat-img">
+          <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=85" alt="Blood Sugar Support" loading="lazy">
+        </div>
+        <div class="cat-content">
+          <div class="cat-icon">🍃</div>
+          <h3 class="cat-title">Blood Sugar Support</h3>
+          <p class="cat-desc">18 herbs for balanced blood sugar naturally</p>
+          <div class="cat-products">2 Products</div>
+          <span class="cat-cta">Explore →</span>
+        </div>
+      </a>
+
+      <a href="/collections/combo-packs" class="category-card cat-combo" data-animate="scale" data-delay="500">
+        <div class="cat-overlay"></div>
+        <div class="cat-img">
+          <img src="https://images.unsplash.com/photo-1549049950-48d5887197a0?w=600&q=85" alt="Combo Packs" loading="lazy">
+        </div>
+        <div class="cat-content">
+          <div class="cat-icon">🎁</div>
+          <h3 class="cat-title">Combo Packs</h3>
+          <p class="cat-desc">Save more with curated wellness bundles</p>
+          <div class="cat-products">3 Products</div>
+          <span class="cat-cta">Explore →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+.category-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  text-decoration: none;
+  display: block;
+  cursor: pointer;
+}
+.cat-img {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s ease;
+}
+.cat-img img { width: 100%; height: 100%; object-fit: cover; }
+.category-card:hover .cat-img { transform: scale(1.1); }
+.cat-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+  z-index: 1;
+  transition: all 0.3s;
+}
+.category-card:hover .cat-overlay {
+  background: linear-gradient(to top, rgba(13,74,45,0.9) 0%, rgba(13,74,45,0.3) 60%, transparent 100%);
+}
+.cat-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 20px;
+  z-index: 2;
+  color: #fff;
+}
+.cat-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+  transform: translateY(0);
+  transition: transform 0.3s ease;
+}
+.category-card:hover .cat-icon { transform: translateY(-4px); }
+.cat-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 6px;
+}
+.cat-desc {
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.8);
+  margin: 0 0 10px;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.4;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.3s;
+  opacity: 0;
+}
+.category-card:hover .cat-desc { max-height: 50px; opacity: 1; }
+.cat-products {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 12px;
+}
+.cat-cta {
+  display: inline-flex;
+  align-items: center;
+  background: var(--gold);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  transform: translateY(10px);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+.category-card:hover .cat-cta { transform: translateY(0); opacity: 1; }
+@media (max-width: 1100px) { .categories-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px) { .categories-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .categories-grid { grid-template-columns: 1fr; } }
+</style>

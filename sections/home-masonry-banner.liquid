@@ -1,0 +1,1904 @@
+{% assign margin = section.settings.margin | split: ',' %}
+{% assign margin_top = margin[0] %}
+{% assign margin_bottom = margin[1] %} 
+{% assign padding = section.settings.padding | split: ',' %}
+{% assign padding_top = padding[0] %}
+{% assign padding_bottom = padding[1] %} 
+
+{% assign listWidth = section.settings.content_width | split: '/' %}
+{%- assign leftColumn = listWidth[0] -%}
+{%- assign rightColumn = listWidth[1] -%}  
+
+{% assign listWidth = section.settings.lap_content_width | split: '/' %}
+{% assign lap_leftColumn = listWidth[0] %}
+{% assign lap_rightColumn = listWidth[1] %}
+
+{% assign listWidth = section.settings.tab_content_width | split: '/' %}
+{% assign tab_leftColumn = listWidth[0] %}
+{% assign tab_rightColumn = listWidth[1] %}
+
+{% if section.settings.block_banner_style == 'grid' %}
+{% assign grid_style = 'grid-style' %}
+{% elsif section.settings.block_banner_style == 'list' %}
+{% assign list_style = 'list-style' %}
+{% elsif section.settings.block_banner_style == 'overlay' %}
+{% assign overlay_style = 'overlay-style' %}
+{% endif %}
+
+{% if section.settings.main_banner_style == 'grid' %}
+{% assign main_grid_style = 'grid-style' %}
+{% elsif section.settings.main_banner_style == 'overlay' %}
+{% assign main_overlay_style = 'overlay-style' %}
+{% endif %}
+
+{% if section.settings.overlay_style == 'use_overlay' %}
+{% assign main_overlay_class = 'with-overlay' %}    
+{% elsif section.settings.overlay_style == 'use_gradient_overlay' %}
+{% assign main_overlay_class = 'with-gradient-overlay' %}
+{% endif %}
+{% for block in section.blocks %}  
+{% assign block_style = section.settings.block_style %}
+{% endfor %}
+
+{% if section.settings.enable_overlay %}
+{% assign section_overlay = 'dt-sc-overlay' %}
+{% endif %}
+
+{% if section.settings.show_background_image %}
+{% assign lazyScript = "lazyload" %}
+{% endif %} 
+<div class="dt-sc-section-wrapper  {{lazyScript}} {{ section_overlay }} {% if section.settings.background_style == 'parallax' %} parallax-initiated{% endif %}" {% if section.settings.background_style == 'parallax' %} data-speed="2" data-style="parallax"{% endif %} style="{% render 'bg-color-image-padding' %} background-size: {{- section.settings.background_size -}}; {% if section.settings.background_style == 'fixed' %}background-attachment: fixed;{% endif %} background-repeat:{% if section.settings.background_size == 'repeat' %}repeat{% else %}no-repeat;{% endif %}" {% include 'bg_image' %}>  
+  <div class="{% render 'container-settings' %}"> 
+    <div class="row {{ section.settings.custom_class_name }}">      
+      {% render 'section-heading', class: section.id %}      
+      <div class="dt-sc-grid-banner-section dt-sc-masonry-grid-banner {% if section.settings.reverse_column %}dt-sc-reverse-columns{% endif %}">
+        {% if section.settings.primary_image != blank or section.settings.primary_title != blank or  section.settings.primary_sub_title != blank or  section.settings.primary_description != blank or  section.settings.primary_button_link != blank %}
+        <div class="dt-sc-main-grid">
+          <!-- Card -->
+          <div class="dt-sc-grid-banner {{ main_grid_style}} {{main_overlay_style}} {% if section.settings.enable_box_shadow %}dt-sc-box-shadow{% endif %} ">
+            {% if section.settings.enable_main_img %}
+            <div class="dt-sc-grid-banner-image {{ main_overlay_class}}">
+              {% if section.settings.primary_image != blank %}
+              {%- assign img_url = section.settings.primary_image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+              <img class="wow fadeInLeft lazyload"
+                   src="{{ 'loading.gif' | asset_url }}"
+                   data-src="{{ img_url }}"
+                   data-widths="[180, 360, 470, 600, 770, 970, 1060, 1280, 1512, 1728, 2048]"
+                   data-aspectratio="{{ section.settings.primary_image.aspect_ratio }}"
+                   data-sizes="auto"            
+                   alt="{{ section.settings.primary_title }}">            
+              <noscript>
+                {{ section.settings.primary_image | img_url: '480x480', scale: 2 | img_tag: section.settings.primary_image.alt, 'dt-sc-noscript-image' }}
+              </noscript>
+              {% else %}
+              {{ 'image' | placeholder_svg_tag: 'placeholder_svg' }}
+              {% endif%}  
+            </div>
+            {% endif%}  
+            {% if section.settings.primary_title != blank or  section.settings.primary_sub_title != blank or  section.settings.primary_description != blank or  section.settings.primary_button_link != blank %}
+            <div class="wow fadeInRight dt-sc-grid-banner-content 
+                        {% unless section.settings.main_banner_style == 'grid' %} {{ section.settings.primary_position }}{% endunless%}
+                        {% if section.settings.main_banner_style == 'grid' %}{{ section.settings.primary_text_align}}{% endif %}">
+              {% unless section.settings.main_banner_style == 'grid' %}
+              <div class="dt-sc-grid-banner-inner {{ section.settings.primary_text_align}}">
+                {% endunless %}
+                {% if section.settings.primary_sub_title != blank %}
+                <h5 class="dt-sc-sub-title">{{section.settings.primary_sub_title}}</h5>
+                {% endif %}
+                {% if section.settings.set_heading_link %}
+                {% if section.settings.primary_title != blank  and  section.settings.primary_button_link != blank %}
+
+                <a href="{{ section.settings.primary_button_link }}" class="dt-sc-btn dt-sc-main-title"> <h2 class="dt-sc-main-title"> <span> {{section.settings.primary_title}} </span> </h2></a>
+                {% endif %}
+                {% else %}
+                <h2 class="dt-sc-main-title">{{section.settings.primary_title}}</h2>
+                {% endif %}
+                {% if section.settings.primary_description != blank %}
+                <p class="dt-sc-description">{{section.settings.primary_description}}</p>
+                {% endif %}
+                {% if section.settings.primary_button_link != blank %}
+                <a href="{{section.settings.primary_button_link}}" class="dt-sc-btn custom_button">{{section.settings.primary_button_text}}</a>
+                {% endif %}
+                {% unless section.settings.main_banner_style == 'grid' %}</div>{% endunless %}
+            </div>
+            {% endif%}  
+          </div>
+          <!-- end Card -->
+        </div>
+        {% endif %}
+        {% if section.blocks.size > 0 %}
+        {% case section.blocks.size %}
+        {% when 1 %}
+        {% when 2 %}
+        {%- assign blockSize = 'two-items' -%}
+        {% when 3 %}
+        {%- assign blockSize = 'three-items' -%}              
+        {% when 4 %}
+        {%- assign blockSize = 'four-items' -%}     
+        {% when 5 %}
+        {%- assign blockSize = 'five-items' -%}     
+        {% endcase %} 
+        <div class="dt-sc-additional-grids {{blockSize}} {{block_style}} {% if section.settings.enable_box_shadow %}dt-sc-box-shadow{% endif %}">
+          <!-- Card -->
+          {% for block in section.blocks %}  
+          {% if block.settings.overlay_style == 'use_overlay' %}
+          {% assign overlay_class = 'with-overlay' %}    
+          {% elsif block.settings.overlay_style == 'use_gradient_overlay' %}
+          {% assign overlay_class = 'with-gradient-overlay' %}
+          {% endif %}
+          {% if block.settings.block_title != blank or block.settings.block_sub_title != blank or   block.settings.block_description != blank or block.settings.block_button_link != blank %}
+          <!-- Card -->
+          {% render 'grid-block-content', block: block, grid_style: grid_style, list_style: list_style, overlay_style: overlay_style, overlay_class: overlay_class %}
+          <!-- .end Card -->
+          {% endif %}
+          {% endfor %}  
+          <!-- end Card -->
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+<style type="text/css">
+
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-heading .dt-sc-main-heading { color: var(--DTColor_Heading); color:{{ section.settings.section_heading_color }}; } 
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-heading .dt-sc-sub-heading { color: var(--DTColor_Heading); color:{{ section.settings.section_sub_heading_color }}; } 
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-heading .dt-sc-heading-description { color: var(--DTColor_Body); color:{{ section.settings.section_description_color }}; } 
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-heading .dt-sc-btn { 
+    background: var(--DT_Button_BG_Color);  background:{{ section.settings.section_button_bg_color }}; 
+      color: var(--DT_Button_Text_Color); color:{{ section.settings.section_button_text_color }}; }
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-heading .dt-sc-btn:hover { 
+    background: var(--DT_Button_BG_Hover_Color); background:{{ section.settings.section_button_hover_bg_color }}; 
+      color: var(--DT_Button_Text_Hover_Color); color:{{ section.settings.section_button_hover_text_color }};
+        }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-additional-grids {  
+    grid-gap: {{ section.settings.column_gap }};
+  } 
+
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-grid-banner-image img { 
+    object-position: {{ section.settings.image_position }}; 
+  }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner,
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-grid-banner-content .dt-sc-grid-banner-inner { 
+    background-color: var(--DTTertiaryColor); background-color: {{ section.settings.primary_banner_bg }}; 
+      }
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-main-title { color: var(--DTColor_Heading); color:{{ section.settings.primary_heading_color }}; } 
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-sub-title { color: var(--DTColor_Heading); color:{{ section.settings.primary_sub_heading_color }}; } 
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-description { color: var(--DTColor_Body); color:{{ section.settings.primary_description_color }}; } 
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-btn { 
+    background: var(--DT_Button_BG_Color); color: var(--DT_Button_Text_Color);
+      background:{{ section.settings.primary_button_bg_color }};
+      color:{{ section.settings.primary_button_text_color }}; }
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-btn:hover { 
+    background: var(--DT_Button_BG_Hover_Color); color: var(--DT_Button_Text_Hover_Color);
+      background:{{ section.settings.primary_button_hover_bg_color }};
+      color:{{ section.settings.primary_button_hover_text_color }}; 
+      }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner .with-overlay:before { 
+    background: var(--DTTertiaryColor); background:{{ section.settings.overlay_color }}; z-index: 1; }
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner .with-gradient-overlay:before {
+    background-image: linear-gradient({{ section.settings.rotation_degree}}deg, {{ settings.tertiary_color | color_modify: 'alpha', 0 }}, 
+      {{ settings.tertiary_color }});
+    background-image: linear-gradient({{ section.settings.rotation_degree}}deg, {{ section.settings.overlay_color | color_modify: 'alpha', 0 }}, 
+      {{ section.settings.overlay_color }}); z-index: 1;
+  }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner:hover .with-overlay:before,
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner:hover .with-gradient-overlay:before {
+    opacity: {{ section.settings.overlay_opacity }};
+  }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-overlay:before  { 
+    color: var(--DTTertiaryColor); 
+      color: {{ section.settings.background_color }};    
+      background: currentcolor; 
+      opacity: {{ section.settings.overlay_transparency }}; }
+
+
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner,
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-box-shadow.dt-sc-grid-banner .dt-sc-grid-banner-inner { 
+    border-radius: var(--DTRadius); border-radius: {{ section.settings.border_radius }}px; 
+      }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-box-shadow.dt-sc-grid-banner {
+    box-shadow: var(--DTboxShadow); 
+      }
+
+
+  {% for block in section.blocks %} 
+
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} { 
+    border-radius: var(--DTRadius);  border-radius: {{ section.settings.border_radius }}px; 
+      }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-box-shadow .dt-sc-grid-banner.{{block.type}}-{{block.id}} {
+    box-shadow: var(--DTboxShadow); 
+      }
+
+
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}},
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-grid-banner-content .dt-sc-grid-banner-inner { 
+    background-color: var(--DTTertiaryColor); background-color: {{ block.settings.block_banner_bg }};
+      }
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-main-title { color: var(--DTColor_Heading); color:{{ block.settings.block_heading_color }}; } 
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-sub-title { color: var(--DTColor_Heading); color:{{ block.settings.block_sub_heading_color }}; } 
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-description { color: var(--DTColor_Body); color:{{ block.settings.block_description_color }}; } 
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-btn { 
+    background: var(--DT_Button_BG_Color);
+      background:{{ block.settings.block_button_bg_color }};
+      color: var(--DT_Button_Text_Color); color:{{ block.settings.block_button_text_color }}; }
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-btn:hover { 
+    background: var(--DT_Button_BG_Hover_Color); 
+      background:{{ block.settings.block_button_hover_bg_color }};
+      color: var(--DT_Button_Text_Hover_Color); color:{{ block.settings.block_button_hover_text_color }}; }
+
+
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.{{block.type}}-{{block.id}} .with-overlay:before { 
+    background: var(--DTTertiaryColor); background:{{ block.settings.overlay_color }}; z-index: 1; }
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.{{block.type}}-{{block.id}} .with-gradient-overlay:before {
+    background-image: linear-gradient({{ section.settings.rotation_degree}}deg, {{ settings.tertiary_color | color_modify: 'alpha', 0 }}, {{ settings.tertiary_color }});
+    background-image: linear-gradient({{ block.settings.rotation_degree}}deg, {{ block.settings.overlay_color | color_modify: 'alpha', 0 }}, {{ block.settings.overlay_color }});
+    z-index: 1;
+  }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.{{block.type}}-{{block.id}}:hover .with-overlay:before,
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.{{block.type}}-{{block.id}}:hover .with-gradient-overlay:before {
+    opacity: {{ block.settings.overlay_opacity }};
+
+  }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.{{block.type}}-{{block.id}}.overlay-style {
+    min-height: {{ section.settings.overlay_style_height }}px;
+  }
+
+
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-grid-banner-image img { 
+    object-position: {{ block.settings.image_position }}; 
+  }
+
+
+
+  {% endfor %}  
+
+  @media (min-width: 1541px) {
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid {    
+      width: calc({{leftColumn}}% - (calc({{section.settings.column_gap}})/2));    
+    }
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-additional-grids {    
+      width: calc({{rightColumn}}% - (calc({{section.settings.column_gap}})/2));    
+    }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-grid-banner.overlay-style,
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner 
+    .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content {
+      min-height: {{ section.settings.overlay_style_height }}px;
+    }
+
+  }
+
+  @media (max-width: 1540px) {
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid { 
+      width: calc({{lap_leftColumn}}% - (calc({{section.settings.column_gap}})/2));    
+    }
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-additional-grids { 
+      width: calc({{lap_rightColumn}}% - (calc({{section.settings.column_gap}})/2));    
+    }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-grid-banner.overlay-style,
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner 
+    .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content  {
+      min-height: {{ section.settings.overlay_style_height_laptop }}px;
+    }
+  }
+
+  @media only screen and (min-width: 1200px) {
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-section-wrapper { margin-top:{{margin_top}}px; margin-bottom:{{margin_bottom}}px;padding-top:{{padding_top}}px; padding-bottom:{{padding_bottom}}px; }
+  }
+
+  @media only screen and (max-width: 1199px) {
+
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid { 
+      width: calc({{tab_leftColumn}}% - (calc({{section.settings.column_gap}})/2));    
+    }
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-additional-grids { 
+      width: calc({{tab_rightColumn}}% - (calc({{section.settings.column_gap}})/2));    
+    }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-section-wrapper { margin-top:{{margin_top | divided_by: 1 }}px; margin-bottom:{{margin_bottom | divided_by: 1}}px;padding-top:{{padding_top | divided_by: 1}}px; padding-bottom:{{padding_bottom | divided_by: 1}}px;}
+
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-grid-banner.overlay-style,
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner 
+    .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content  {
+      min-height: {{ section.settings.overlay_style_height_tab }}px;
+    }
+
+  }
+
+  @media (min-width: 768px) and (max-width: 991px) {
+
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner {
+      flex-wrap: wrap;
+    }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid { 
+      width: 100%;
+      margin-bottom: {{section.settings.column_gap}};    
+    }
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-additional-grids { 
+      width: 100%;
+    }
+  }
+
+
+  @media (max-width: 767px) {
+
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner {
+      display: grid; width: 100%; grid-template-columns: 1fr; gap: {{section.settings.column_gap}};
+    }
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid,
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-additional-grids { 
+      width: 100%; height: auto; }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-grid-banner.overlay-style,
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner 
+    .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content  {
+      min-height: {{ section.settings.overlay_style_height_mobile }}px;
+    }
+  }
+
+
+  /* Custom Styles */ 
+    #shopify-section-{{section.id}}.home-masonry-banner  .row.custom-masonry-banner    .dt-sc-grid-banner-section .dt-sc-grid-banner .dt-sc-grid-banner-content  .dt-sc-description { 
+    margin-bottom: 40px ;
+}
+  {% for block in section.blocks %} 
+
+  #shopify-section-{{section.id}}.home-masonry-banner .row.more .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-btn,
+  #shopify-section-{{section.id}}.home-masonry-banner .row.more .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-btn { position: absolute; bottom: 40px; left: 50px; border: none;}
+
+  {% endfor %}
+
+  @media (max-width: 1541px) {
+    #shopify-section-{{section.id}}.home-masonry-banner .row.more .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-additional-grids { grid-template-columns: repeat(1,1fr); }
+  }
+
+  @media (max-width: 991px) {
+
+    {% for block in section.blocks %} 
+
+    #shopify-section-{{section.id}}.home-masonry-banner .row.more .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-btn,
+    #shopify-section-{{section.id}}.home-masonry-banner .row.more .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-btn { left: 35px; }
+
+    {% endfor %}
+    #shopify-section-{{section.id}}.home-masonry-banner  .row.custom-masonry-banner  .dt-sc-grid-banner-content.center-left.animated {
+      justify-content: flex-start;
+      padding: 0;
+      margin-top:30px;
+    }
+
+  }
+
+
+
+  #shopify-section-{{section.id}}.home-masonry-banner .custom_masonry_banner { background: {{ settings.tertiary_color | color_modify: 'alpha', 0.5 }}; }  
+  #shopify-section-{{section.id}}.home-masonry-banner .custom_masonry_banner .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom {
+    justify-content: flex-end;
+  }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid { padding: 4rem; 
+    background: {{ section.settings.primary_banner_bg }};
+  }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-additional-grids .dt-sc-grid-banner.overlay-style 
+  .dt-sc-grid-banner-content.custom_2 { padding: 5rem; }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner.overlay-style 
+  .dt-sc-grid-banner-content.custom .dt-sc-grid-banner-inner,
+  #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-additional-grids .dt-sc-grid-banner.overlay-style 
+  .dt-sc-grid-banner-content.custom_2 .dt-sc-grid-banner-inner {
+    width: 100%; padding: 0 8.5rem 0 0; margin-top: auto; position: relative;
+  }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner.overlay-style 
+  .dt-sc-grid-banner-content.custom .dt-sc-grid-banner-inner > *:not(:last-child),
+  #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-additional-grids .dt-sc-grid-banner.overlay-style 
+  .dt-sc-grid-banner-content.custom_2 .dt-sc-grid-banner-inner > *:not(:last-child) {
+    margin-bottom: 0;
+  }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-additional-grids .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom .dt-sc-grid-banner-inner,
+  #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom_2 .dt-sc-grid-banner-inner {
+    padding: 0; position: relative;
+  }
+
+  @media (min-width: 1541px) {
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-additional-grids .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom .dt-sc-grid-banner-inner,
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom_2 .dt-sc-grid-banner-inner {
+      min-height: {{ section.settings.overlay_style_height }}px;
+    }
+
+  }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom {
+    padding: 50px; 
+  }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom .dt-sc-grid-banner-inner {
+    position: relative; 
+  }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom .dt-sc-grid-banner-inner .dt-sc-btn,
+  #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-additional-grids .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom_2 .dt-sc-grid-banner-inner .dt-sc-btn,
+  #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom_2 .dt-sc-grid-banner-inner .dt-sc-btn {
+    position: absolute; right: 0; bottom: 0; 
+  }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner_2"] .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid {
+    transform: translateY(75px); -webkit-transform: translateY(75px); padding: 5rem 6rem 5rem 5rem;
+  }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .container-fluid .custom_masonry_banner_2 .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid
+  .dt-sc-grid-banner-content.custom_2 {
+    padding: 0;
+  }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .custom_masonry_banner_2 .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid
+  .dt-sc-grid-banner.overlay-style { overflow: visible; }
+
+
+  #shopify-section-{{section.id}}.home-masonry-banner .custom_masonry_banner_2 .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid
+  .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-image { top: 50%; height: 80%; width: calc(100% + 150px); transform: translateY(-50%) translateX(0); 
+    -webkit-transform: translateY(-50%) translateX(0); z-index: 2; right: 0; }
+
+
+  #shopify-section-{{section.id}}.home-masonry-banner .container-fluid .custom_masonry_banner_2 .dt-sc-grid-banner-section.dt-sc-reverse-columns {
+    padding-right: calc(var(--DT_Container_Spacing)/2);
+      }
+
+
+  #shopify-section-{{section.id}}.home-masonry-banner .container-fluid .custom_masonry_banner_2 .dt-sc-grid-banner-section:not(.dt-sc-reverse-columns) {
+    padding-left: calc(var(--DT_Container_Spacing)/2);
+      }
+
+  {% if section.settings.enable_badge %}
+
+  #shopify-section-{{section.id}}.home-masonry-banner .container-fluid .custom_masonry_banner_2 .dt-sc-grid-banner-section .dt-sc-additional-grids.style-2 {
+    position: relative; 
+  }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .container-fluid .custom_masonry_banner_2 .dt-sc-grid-banner-section .dt-sc-additional-grids.style-2:before {
+    content: ""; display: block; position: absolute; left: calc(100% - 100px); top: calc(100% - 100px); width: 200px; height: 200px;
+    background-image: url({{ section.settings.badge_image | img_url: 'master' }}); 
+    background-position: center center; background-repeat: no-repeat;  background-size: contain;
+    -webkit-animation: badge_animation 7.5s infinite;						
+    animation: badge_animation 7.5s infinite;
+  }
+  
+  
+ #shopify-section-{{section.id}}.home-masonry-banner  a.dt-sc-btn.dt-sc-main-title:after, #shopify-section-{{section.id}}.home-masonry-banner  a.dt-sc-btn.dt-sc-main-title:before {
+    content: unset;
+}
+/*   a.dt-sc-btn.dt-sc-main-title:hover h2 {
+    text-decoration-thickness: 6px;
+} */
+#shopify-section-{{section.id}}.home-masonry-banner .custom-masonry-banner .dt-sc-grid-banner-content .dt-sc-grid-banner-inner{width:100%}
+
+#shopify-section-{{section.id}}.home-masonry-banner  a.dt-sc-btn.dt-sc-main-title {text-decoration: none;display: block;padding: 0;}
+  .home-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-grid-banner-content .dt-sc-grid-banner-inner
+  {background:transparent !important;}
+    .custom-masonry-banner .dt-sc-grid-banner-inner
+      {
+      position: relative;}
+  
+  
+  @keyframes badge_animation {
+    50%{ 
+      -ms-transform: rotate(20deg);
+      transform: rotate(20deg)
+    }
+    0%, 100%{ 
+      -ms-transform: rotate(-20deg);
+      transform: rotate(-20deg)
+    }
+  }
+
+  {% endif %}
+
+  @media (max-width: 1540px) {
+
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid {
+      padding: 3rem;
+    }
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom {
+      padding: 30px;
+    }
+    #shopify-section-{{section.id}}.home-masonry-banner .custom_masonry_banner_2 .dt-sc-grid-banner-section .dt-sc-additional-grids.style-2:before {
+      left: calc(100% - 75px); top: calc(100% - 75px); width: 150px; height: 150px;
+    }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner_2"] .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid {
+      padding: 3rem 4.5rem 3rem 3rem; transform: translateY(50px); -webkit-transform: translateY(50px);
+    }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-additional-grids .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom .dt-sc-grid-banner-inner,
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom_2 .dt-sc-grid-banner-inner {
+      min-height: {{ section.settings.overlay_style_height_laptop }}px;
+    }
+
+  }
+
+  @media only screen and (max-width: 1199px) {
+
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-section-wrapper { padding-bottom:{{padding_top | divided_by: 1}}px;}
+
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid {
+      padding: 1.75rem;
+    }
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom {
+      padding: 20px;
+    }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .custom_masonry_banner_2 .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid { 
+      width: calc({{tab_leftColumn}}% - (calc({{section.settings.column_gap}})/3));    
+    }
+    #shopify-section-{{section.id}}.home-masonry-banner .custom_masonry_banner_2 .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-additional-grids { 
+      width: calc({{tab_rightColumn}}% - (calc({{section.settings.column_gap}})/3));    
+    }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner_2"] .dt-sc-grid-banner-section .dt-sc-main-grid,
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-additional-grids .dt-sc-grid-banner.overlay-style 
+    .dt-sc-grid-banner-content.custom_2 { padding: 2.5rem; }
+
+
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner_2"] .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid { 
+      transform: translateY(0); -webkit-transform: translateY(0); padding: 2rem 2rem 2rem 2rem; }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner_2"] .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid
+    .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-image { width: calc(100% + 100px); }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .container-fluid .custom_masonry_banner_2 .dt-sc-grid-banner-section .dt-sc-additional-grids.style-2:before {
+      content: ""; display: block; position: absolute; left: calc(100% - 50px); top: calc(100% - 50px); width: 100px; height: 100px;
+    }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-additional-grids .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom .dt-sc-grid-banner-inner,
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom_2 .dt-sc-grid-banner-inner {
+      min-height: {{ section.settings.overlay_style_height_tab }}px;
+    }
+
+  }
+
+  @media (max-width: 991px) {
+    #shopify-section-{{section.id}}.home-masonry-banner .container-fluid .custom_masonry_banner_2 .dt-sc-grid-banner-section.dt-sc-reverse-columns {
+      padding-right: 0;
+    }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-grid-banner .dt-sc-grid-banner-content .dt-sc-main-title {
+      font-size: var(--DTFontSize_H3);
+        }
+
+  }
+
+  @media (max-width: 767px) {
+
+
+    #shopify-section-{{section.id}}.home-masonry-banner .container-fluid:not(.spacing_enabled) .row[class*="custom_masonry_banner_2"] {
+      padding-left: 1rem; padding-right: 1rem;
+    }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .custom_masonry_banner_2 .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner {
+      gap: 1rem;  
+    }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .custom_masonry_banner_2 .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid,
+    #shopify-section-{{section.id}}.home-masonry-banner .custom_masonry_banner_2 .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-additional-grids,
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner_2"] .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid 
+    .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-image {
+      width: 100%;
+    }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom {
+      padding: 30px;
+    }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .custom_masonry_banner_2 .dt-sc-grid-banner-section .dt-sc-additional-grids.style-2:before {
+      display: none;
+    }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .container .custom_masonry_banner_2 .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid 
+    .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-image { height: 65%; }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-additional-grids .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom .dt-sc-grid-banner-inner,
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom_2 .dt-sc-grid-banner-inner {
+      min-height: {{ section.settings.overlay_style_height_mobile }}px;
+    }
+
+  }
+
+  @media (max-width: 576px) {    
+
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner_2"] .dt-sc-grid-banner-section .dt-sc-main-grid, 
+    #shopify-section-{{section.id}}.home-masonry-banner .row[class*="custom_masonry_banner"] .dt-sc-grid-banner-section .dt-sc-additional-grids .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom_2 {
+      padding: 1.5rem;
+    }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .custom_grid_banner .dt-sc-grid-banner-section .dt-sc-grid-banner .with-overlay:before,
+    #shopify-section-{{section.id}}.home-masonry-banner .custom_grid_banner .dt-sc-grid-banner-section .dt-sc-grid-banner .with-gradient-overlay:before,
+    #shopify-section-{{section.id}}.home-masonry-banner .custom_grid_banner .dt-sc-grid-banner-section .dt-sc-grid-banner:hover .with-overlay:before,
+    #shopify-section-{{section.id}}.home-masonry-banner .custom_grid_banner .dt-sc-grid-banner-section .dt-sc-grid-banner:hover .with-gradient-overlay:before {
+      opacity: 1;
+    }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .custom_grid_banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner .with-gradient-overlay:before {
+      background-image: linear-gradient({{ section.settings.rotation_degree}}deg, {{ settings.tertiary_color | color_modify: 'alpha', 0.5 }}, 
+        {{ settings.tertiary_color }});
+      background-image: linear-gradient({{ section.settings.rotation_degree}}deg, {{ section.settings.overlay_color | color_modify: 'alpha', 0.5 }}, 
+        {{ section.settings.overlay_color }}); z-index: 1;
+    }
+    
+  }
+
+
+  /*   Custom Style */
+
+  
+  #shopify-section-{{section.id}}.home-masonry-banner .custom_masonry_banner_2.fill .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid
+  .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-image { top: 50%; height: 80%; width: calc(100% + 150px); transform: translateY(-52%) translateX(0); 
+    -webkit-transform: translateY(-52%) translateX(0); z-index: 2; right: 0; }
+
+
+  #shopify-section-{{section.id}}.home-masonry-banner .custom_masonry_banner_2.fill .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid
+  .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content .dt-sc-grid-banner-inner .dt-sc-btn { bottom: -10px;}
+
+  @media (max-width: 1200px) {
+
+    #shopify-section-{{section.id}}.home-masonry-banner .custom_masonry_banner_2.fill .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid
+    .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-image {
+      width: calc(100% + 100px);
+    }
+
+  }
+  
+  
+  @media (max-width: 991px) {
+
+    #shopify-section-{{section.id}}.home-masonry-banner .custom_masonry_banner_2.fill .dt-sc-grid-banner-section .dt-sc-additional-grids 
+    .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom_2 .dt-sc-grid-banner-inner { padding: 0;}
+    #shopify-section-{{section.id}}.home-masonry-banner .custom_masonry_banner_2.fill .dt-sc-grid-banner-section .dt-sc-additional-grids 
+    .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content.custom_2 .dt-sc-grid-banner-inner .dt-sc-btn { position: relative; margin: 20px 0 0;}
+
+  }
+  
+  @media (max-width: 767px) {    
+    #shopify-section-{{section.id}}.home-masonry-banner .custom_masonry_banner_2.fill .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid
+    .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-image { width: 100%; }    
+  }
+  .custom-masonry-banner .dt-sc-additional-grids h2.dt-sc-main-title {font-size: calc(var(--DTFontSize_H5) + 5px);font-weight: 500;}
+  .custom-masonry-banner .dt-sc-main-grid h2.dt-sc-main-title:hover {    
+    text-decoration-color:transparent;
+  }
+
+ #shopify-section-{{section.id}}.home-masonry-banner .custom-masonry-banner .dt-sc-main-grid a.dt-sc-btn.dt-sc-main-title h2.dt-sc-main-title span { 
+/*     content:"";
+    width:100%;
+    height:10px;
+    position:absolute;
+    bottom:5px;
+    opacity:1;
+    left:0;
+    z-index:-1;
+    background:{{ section.settings.underline_color | color_modify: 'alpha', 0.6 }}; */
+    transition:all cubic-bezier(.47,1.21,.47,1.21) .3s;
+   
+     background: linear-gradient(to bottom, {{section.settings.underline_color}} 0%, {{section.settings.underline_color}} 98%);
+      background-size: 100% 8px;
+      background-repeat: no-repeat;
+      background-position: left 80%;
+  }
+  #shopify-section-{{section.id}}.home-masonry-banner .custom-masonry-banner .dt-sc-main-grid a.dt-sc-btn.dt-sc-main-title:hover h2.dt-sc-main-title span {
+     background-size: 100% 5px;
+/*     bottom:15px;  */
+  }
+  .custom-masonry-banner .dt-sc-additional-grids .dt-sc-sub-title {font-family: var(--DTFontTypo_Custom);font-size: calc(var(--DTFontSize_H1) + 10px);}
+  .custom-masonry-banner .dt-sc-additional-grids.dt-sc-description{max-width: 345px;}
+/*   .custom-masonry-banner .dt-sc-main-grid .dt-sc-main-title{font-size: var(--DTFontSize_H2);font-weight: 500;text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-thickness: 10px;
+    text-underline-offset: -6px;
+    text-decoration-color:{{section.settings.underline_color | color_modify: 'alpha', 0.6}};
+    text-decoration-skip-ink: none;
+    transition: all cubic-bezier(.47,1.21,.47,1.21) .3s; } */
+  .custom-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content .dt-sc-grid-banner-inner{padding:50px;}
+  .custom-masonry-banner .dt-sc-grid-banner-inner .dt-sc-btn{display:inline-block;}
+  
+  #shopify-section-{{section.id}}.home-masonry-banner .custom-masonry-banner .dt-sc-main-grid .dt-sc-grid-banner-inner:after
+  {
+    content: '';
+    background-image: linear-gradient(180deg, rgba(255,255,255, 0)   0%, {{ section.settings.primary_banner_bg}} 54% 10%);
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+  }
+  
+  @media(max-width:576px){
+  .custom-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content .dt-sc-grid-banner-inner{padding:20px;}
+    .custom-masonry-banner .dt-sc-additional-grids .dt-sc-sub-title{font-size: calc(var(--DTFontSize_H1) - 10px);}
+  }
+  
+/*  Custom Aaraa Demo Css */
+  
+  #shopify-section-{{section.id}}.home-masonry-banner  .row.demo-2-custom-masonry-one.demo-2-custom-masonry-two {
+    margin-top: 50px;
+  }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-btn.custom_button:before { 
+    background: var(--DT_Button_BG_Color); background:{{ section.settings.primary_button_bg_color }}; }
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-btn.custom_button:hover:before { 
+    background: var(--DT_Button_BG_Hover_Color); background:{{ section.settings.primary_button_hover_bg_color }}; }
+  
+  
+   #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-grid-banner-content h5.dt-sc-sub-title {
+    font-family: var(--DTFontTypo_Custom);
+      font-size: calc(var(--DTFontSize_H2) - 2px);
+      }
+
+  #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-grid-banner-content .dt-sc-main-title {
+    font-size: var(--DTFontSize_H1);
+  }
+
+ 
+  #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one  .dt-sc-grid-banner-section .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-description{line-height:30px; margin-bottom:50px;}
+  #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one  .dt-sc-grid-banner-section a.dt-sc-btn.dt-sc-main-title{
+    position: absolute;
+    bottom: 70px; 
+    left: 0;
+    display: block;
+    margin: 0 auto;
+    right: 0;
+    margin-bottom: 0;
+    width: max-content;
+    width: -moz-max-content;
+  }
+  #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one  .dt-sc-grid-banner-section .dt-sc-grid-banner.dt-sc-reverse-columns a.dt-sc-btn.dt-sc-main-title{
+    top: -30px; 
+    bottom:unset !important;   
+  }
+  
+  #shopify-section-{{section.id}}.home-masonry-banner  .row.demo-2-custom-masonry-one  .dt-sc-reverse-columns .dt-sc-additional-grids.two-items > *:first-child  a.dt-sc-btn.dt-sc-main-title{ top: 60px; }
+  #shopify-section-{{section.id}}.home-masonry-banner  .row.demo-2-custom-masonry-one   .dt-sc-additional-grids.two-items > *:last-child  a.dt-sc-btn.dt-sc-main-title{bottom:-30px}
+  #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-grid-banner{overflow:visible}
+  
+   #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content{width:100%}
+  
+  
+  
+  {% for block in section.blocks %} 
+  #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-grid-banner-inner a.dt-sc-btn.dt-sc-main-title h2.dt-sc-main-title {position:relative}
+  #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-grid-banner.{{block.type}}-{{block.id}}  a h2.dt-sc-main-title {
+    font-family:var(--DTFontTypo_Custom);
+      font-size:var(--DTFontSize_H2);
+        font-weight:400;
+        position:relative; 
+        color:  {{ block.settings.block_heading_color }};
+        }
+  
+  #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-grid-banner-inner a.dt-sc-btn.dt-sc-main-title {background:transparent}
+  #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-grid-banner-inner a.dt-sc-btn.dt-sc-main-title h2.dt-sc-main-title span:before {
+    content: attr(data-letters);
+    position: absolute;
+    z-index: 2;
+    overflow: hidden;
+    color: {{ block.settings.block_heading_color | color_modify : 'alpha', 0.85  }};
+    white-space: nowrap;
+    width: 0%;
+    transition:  0.4s;
+  }
+  #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-grid-banner-inner a.dt-sc-btn.dt-sc-main-title:hover h2.dt-sc-main-title  span:before {
+    width: 100%; 
+  }
+
+  
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-btn.custom_button:before { 
+    background: var(--DT_Button_BG_Color); background:{{ block.settings.block_button_bg_color }}; }
+  #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section  .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-btn.custom_button:hover:before { 
+    background: var(--DT_Button_BG_Hover_Color); background:{{ block.settings.block_button_hover_bg_color }}; }
+  {% endfor %}
+   #shopify-section-{{section.id}}.home-masonry-banner  .row.demo-2-custom-masonry-one .dt-sc-additional-grids.two-items > *:last-child {
+    -webkit-animation: dtFloatBanner 5s ease-in-out infinite alternate;
+    animation: dtFloatBanner 5s ease-in-out infinite alternate;
+  }
+  
+   #shopify-section-{{section.id}}.home-masonry-banner   .row.demo-2-custom-masonry-one .dt-sc-additional-grids.two-items > *:first-child {
+    -webkit-animation: dtFloatBannerAlternate 5s ease-in-out infinite alternate;
+    animation: dtFloatBannerAlternate 5s ease-in-out infinite alternate;
+         
+   }
+  #shopify-section-{{section.id}}.home-masonry-banner   .row.demo-2-custom-masonry-one .dt-sc-additional-grids.two-items > *:first-child .dt-sc-grid-banner-inner{margin-top: -25%;}
+  #shopify-section-{{section.id}}.home-masonry-banner   .row.demo-2-custom-masonry-one .dt-sc-additional-grids.two-items > *:first-child   .dt-sc-grid-banner-image,
+  #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-additional-grids.two-items > *:first-child .dt-sc-grid-banner-image .dt-sc-grid-banner-content{
+    height: calc({{ section.settings.overlay_style_height }}px - 100px  );
+  }
+  #shopify-section-{{section.id}}.home-masonry-banner   .row.demo-2-custom-masonry-one.demo-2-custom-masonry-two .dt-sc-additional-grids.two-items > *:first-child   .dt-sc-grid-banner-image{
+    height: 510px;
+   }
+  #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-grid-banner-section .dt-sc-additional-grids .dt-sc-grid-banner-inner a.dt-sc-btn:not(.dt-sc-main-title) {
+    left: -150px;
+    position: relative;
+    opacity:0;
+    transition:all calc(.35s  * 1.5)  cubic-bezier(0.19, 1, 0.22, 1)
+  }
+  #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-grid-banner-section .dt-sc-additional-grids .dt-sc-grid-banner:hover .dt-sc-grid-banner-inner a.dt-sc-btn:not(.dt-sc-main-title) {
+    left: 0;
+    opacity:1;
+
+  }
+  
+  #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner.dt-sc-reverse-columns .dt-sc-additional-grids.two-items  > *:first-child .dt-sc-grid-banner-inner{margin-top: 25%;}
+
+
+  @media(max-width:1540px) and (min-width:1200px){
+    #shopify-section-{{section.id}}.home-masonry-banner  .row.demo-2-custom-masonry-one .dt-sc-additional-grids.two-items > *:first-child .dt-sc-grid-banner-image{ height: {{ section.settings.overlay_style_height_laptop }}px;}
+        #shopify-section-{{section.id}}.home-masonry-banner   .row.demo-2-custom-masonry-one.demo-2-custom-masonry-two .dt-sc-additional-grids.two-items > *:first-child   .dt-sc-grid-banner-image{
+      height: {{ section.settings.overlay_style_height_laptop }}px;
+    }
+
+  }
+  
+  @media(max-width:1540px){ 
+    #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-grid-banner-content .dt-sc-main-title{font-size:40px}
+    #shopify-section-{{section.id}}.home-masonry-banner  .row.demo-2-custom-masonry-one  .dt-sc-reverse-columns .dt-sc-additional-grids.two-items > *:first-child  a.dt-sc-btn.dt-sc-main-title{ top: -30px; }
+
+    #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-grid-banner-section a.dt-sc-btn.dt-sc-main-title{bottom:-30px}
+    #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-grid-banner-section .dt-sc-additional-grids .dt-sc-grid-banner-inner a.dt-sc-btn:not(.dt-sc-main-title) {
+      left: -80px;}
+  }
+
+  @media(max-width:1199px){
+   #shopify-section-{{section.id}}.home-masonry-banner  .row.demo-2-custom-masonry-one .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner{display: grid;
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 30px; }
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-main-grid,
+    #shopify-section-{{section.id}}.home-masonry-banner .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-additional-grids { 
+      width: 100%; height: auto; }
+       #shopify-section-{{section.id}}.home-masonry-banner  .row.demo-2-custom-masonry-one .dt-sc-additional-grids.two-items > *:last-child {
+    -webkit-animation:none;
+    animation: none;
+  }
+    #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content,
+    #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-additional-grids.two-items > *:first-child  .dt-sc-grid-banner-content{min-height:auto}
+   
+   #shopify-section-{{section.id}}.home-masonry-banner   .row.demo-2-custom-masonry-one .dt-sc-additional-grids.two-items > *:first-child {
+    -webkit-animation:none;
+     animation: none;
+
+   }
+   #shopify-section-{{section.id}}.home-masonry-banner  .row.demo-2-custom-masonry-one  .dt-sc-additional-grids.two-items > *:first-child .dt-sc-grid-banner-image{height: 500px;}
+  }
+  @media(max-width:767px){
+    #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-additional-grids.two-items > *:first-child .dt-sc-grid-banner-inner{margin-top:0}
+    #shopify-section-{{section.id}}.home-masonry-banner  .row.demo-2-custom-masonry-one .dt-sc-additional-grids.two-items > *:first-child .dt-sc-grid-banner-image{ height: {{ section.settings.overlay_style_height_mobile }}px;}
+    #shopify-section-{{section.id}}.home-masonry-banner   .row.demo-2-custom-masonry-one.demo-2-custom-masonry-two .dt-sc-additional-grids.two-items > *:first-child   .dt-sc-grid-banner-image{
+      height: {{ section.settings.overlay_style_height_mobile }}px;
+    }
+    #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-additional-grids.two-items > *:first-child{margin-top:20px}
+    #shopify-section-{{section.id}}.home-masonry-banner   .row.demo-2-custom-masonry-one.demo-2-custom-masonry-two .dt-sc-additional-grids.two-items > *:last-child{margin-top:0}
+    #shopify-section-{{section.id}}.home-masonry-banner  .row.demo-2-custom-masonry-one .dt-sc-additional-grids.two-items > * .dt-sc-grid-banner-image{ height: {{ section.settings.overlay_style_height_mobile }}px;}
+    #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-additional-grids.two-items > *:last-child{ margin-top:50px}
+    #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one  .dt-sc-main-grid{margin-bottom:50px}
+  }
+  
+  @media(max-width:576px){
+   #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-grid-banner-section .dt-sc-grid-banner .dt-sc-grid-banner-content{padding:0}
+    #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-grid-banner-content  .dt-sc-sub-title{
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+    #shopify-section-{{section.id}}.home-masonry-banner .row.demo-2-custom-masonry-one .dt-sc-main-grid .dt-sc-grid-banner .dt-sc-grid-banner-content  .dt-sc-main-title{
+      font-size: 40px;
+    }
+  }
+
+  @keyframes dtFloatBanner {
+    0% {
+
+      transform: translatey(-40px);
+    }
+
+    100% {
+
+      transform: translatey(20px);
+    }
+  }
+
+  @keyframes dtFloatBannerAlternate {
+    0% {
+
+      transform: translatey(40px);
+    }
+
+    100% {
+
+      transform: translatey(-40px);
+    }
+  }
+
+    /*  About Custom Css    */
+
+    #shopify-section-{{section.id}}.home-masonry-banner .about-custom-masonry .dt-sc-grid-banner-inner  .dt-sc-main-title {
+      font-size: var(--DTFontSize_H3);
+        font-weight: bold;
+        }
+  
+   #shopify-section-{{section.id}}.home-masonry-banner .about-custom-masonry .dt-sc-heading  p.dt-sc-heading-description {
+    max-width: 30%;
+    
+   }
+  #shopify-section-{{section.id}}.home-masonry-banner .about-custom-masonry .dt-sc-heading.text-center p.dt-sc-heading-description {margin-left: auto ;
+    margin-right: auto;}
+  #shopify-section-{{section.id}}.home-masonry-banner .about-custom-masonry .dt-sc-heading.text-start p.dt-sc-heading-description {
+    margin-right: auto;}
+  #shopify-section-{{section.id}}.home-masonry-banner .about-custom-masonry .dt-sc-heading.text-end p.dt-sc-heading-description {
+    margin-left: auto;}
+  #shopify-section-{{section.id}}.home-masonry-banner .about-custom-masonry .dt-sc-heading   .dt-sc-main-heading{
+      font-size: var(--DTFontSize_H1);
+    font-weight: bold;
+        }
+ #shopify-section-{{section.id}}.home-masonry-banner .about-custom-masonry .dt-sc-heading .dt-sc-sub-heading {
+    font-family: var(--DTFontTypo_Custom);
+    font-size: calc(var(--DTFontSize_H3) + 2px);
+}
+  @media(max-width:1199px){
+ #shopify-section-{{section.id}}.home-masonry-banner .about-custom-masonry .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner{flex-wrap:wrap}
+ 
+   #shopify-section-{{section.id}}.home-masonry-banner .about-custom-masonry .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner .dt-sc-additional-grids {  
+     margin-top: {{ section.settings.column_gap }};
+   }
+  }
+  @media(max-width:767px){
+  #shopify-section-{{section.id}}.home-masonry-banner .about-custom-masonry .dt-sc-grid-banner-section.dt-sc-masonry-grid-banner{gap:unset}
+  }
+  
+      @media(max-width:1540px) and (min-width:1200px){
+  #shopify-section-{{section.id}}.home-masonry-banner .about-custom-masonry .dt-sc-heading  p.dt-sc-heading-description {
+      max-width: 40%;    
+    }
+  }
+  @media(max-width:1199px) and (min-width:768px){
+  #shopify-section-{{section.id}}.home-masonry-banner .about-custom-masonry .dt-sc-heading  p.dt-sc-heading-description {
+      max-width: 50%;    
+    }
+  }
+  @media(max-width:767px){
+     #shopify-section-{{section.id}}.home-masonry-banner .about-custom-masonry .dt-sc-heading p.dt-sc-heading-description {
+      max-width: 80%;    
+    }
+  }
+</style>
+{% schema %}
+{
+"name": "Masonry banner",
+"class": "index-section home-masonry-banner",
+"max_blocks": 5,
+"settings": [  
+{
+"type": "checkbox",
+"id": "full",
+"label": "Show Full width"
+},
+{
+"type": "checkbox",
+"id": "spacing_both_ends",
+"label": "Enable Right & Left Spacing (Works only on Fullwidth)",
+"default": false
+},
+{
+"type": "text",
+"id": "padding",
+"label": "Style value (Padding)",
+"default":"0,0",
+"info":"Top(px),Bottom(px)"
+},
+{
+"type": "text",
+"id": "margin",
+"label": "Style value (Margin)",
+"default":"0,0",
+"info":"Top(px),Bottom(px)"
+},
+{
+"type": "checkbox",
+"id": "show_background_image",
+"label": "Enable Background image"
+},
+{
+"type": "image_picker",
+"id": "background_image",
+"label": "Background image",
+"info": "Size: 1920x1280"
+},
+{
+"type": "select",
+"id": "background_style",
+"label": "Background Style",
+"default": "none",
+"options": [
+{
+"value": "fixed",
+"label": "Fixed"
+},
+{
+"value": "parallax",
+"label": "Parallax"
+},
+{
+"value": "none",
+"label": "None"
+}
+]
+},
+{
+"type": "select",
+"id": "background_size",
+"label": "Background Size",
+"info": "This will not apply for parallax",
+"default": "auto",
+"options": [
+{
+"value": "auto",
+"label": "Auto"
+},
+{
+"value": "cover",
+"label": "Cover"
+},
+{
+"value": "contain",
+"label": "Contain"
+},
+{
+"value": "repeat",
+"label": "Repeat"
+}
+]
+},
+{
+"type": "checkbox",
+"id": "enable_overlay",
+"label": "Enable Background Color (Used as Background Image Overlay Color too)"
+},
+{
+"type": "color",
+"id": "background_color",
+"label":"Background color"
+},
+{
+"type": "text",
+"id": "overlay_transparency",
+"label": "Overlay Transparency (0.01 to 1)",
+"default": "0.5"
+},
+{
+"type": "text",
+"id": "section_heading",
+"label": "Main Heading",
+"default": "Masonry grid banner"
+},  
+{
+"type": "text",
+"id": "section_sub_heading",
+"label": "Sub Heading",
+"default": "Sub Heading"
+},  
+{
+"type": "text",
+"id": "section_description",
+"label": "Description",
+"default": "Use this text to share the information which you like!."
+},  
+{
+"type": "text",
+"id": "section_button_text",
+"label": "Link text"
+},
+{
+"type": "url",
+"id": "section_button_link",
+"label": "Link URL"
+},
+{
+"type": "select",
+"id": "heading_position",
+"label": "Heading Position",
+"options": [
+{
+"value": "text-center",
+"label": "Center"
+},
+{
+"value": "text-start",
+"label": "Left"
+},
+{
+"value": "text-end",
+"label": "right"
+}
+]
+},
+{
+"type": "header",
+"content": "Section Color settings"
+},
+{
+"type": "color",
+"id": "section_heading_color",
+"label": "Heading color"
+},    
+{
+"type": "color",
+"id": "section_sub_heading_color",
+"label": "Sub heading color"
+},   
+{
+"type": "color",
+"id": "section_description_color",
+"label": "Description color"
+},  
+{
+"type": "color",
+"id": "section_button_bg_color",
+"label": "Button bg color"
+},   
+{
+"type": "color",
+"id": "section_button_text_color",
+"label": "Button text color"
+},   
+{
+"type": "color",
+"id": "section_button_hover_bg_color",
+"label": "Button hover bg color"
+},   
+{
+"type": "color",
+"id": "section_button_hover_text_color",
+"label": "Button hover text color"
+}, 
+{
+"type": "header",
+"content": "Display Settings"
+},
+{
+"type": "select",
+"id": "main_banner_style",
+"label": "Main Banner Style",
+"default": "overlay",
+"options": [
+{
+"value": "grid",
+"label": "Grid"
+},
+{
+"value": "overlay",
+"label": "Overlay"
+}
+]
+},
+{
+"type": "select",
+"id": "block_banner_style",
+"label": "Additional Banners Style",
+"default": "overlay",
+"options": [
+{
+"value": "grid",
+"label": "Grid"
+},
+{
+"value": "overlay",
+"label": "Overlay"
+}
+]
+},
+{
+"type": "checkbox",
+"id": "reverse_column",
+"label": "Column reverse",
+"default": false
+},
+{
+"type": "text",
+"id": "column_gap",
+"label": "Column Gap - Leave empty for Default Gap (In px)",
+"default":"30px"
+},
+{
+"type": "checkbox",
+"id": "enable_box_shadow",
+"label": "Enable Box Shadow",
+"default": false
+},
+{
+"type": "text",
+"id": "border_radius",
+"label": "Banner Border Radius(Leave empty for Theme Default Border Radius)",
+"default":"0",
+"info": "Units not needed"
+},
+{
+"type": "header",
+"content": "Content Width",
+"info": "Main Banner/Additional Banner"
+},
+{
+"type": "text",
+"id": "content_width",
+"label": "Content Width - Desktop",
+"default":"65/35"
+},
+{
+"type": "text",
+"id": "lap_content_width",
+"label": "Content Width - Laptop (Small Screen)",
+"default":"40/60"
+},
+{
+"type": "text",
+"id": "tab_content_width",
+"label": "Content Width - Tablet",
+"default":"50/50",
+"info": "100/100 for Mobile Resolutions"
+},
+{
+"type": "header",
+"content": "Main Banner Settings"
+},
+{
+"type": "select",
+"id": "primary_text_align",
+"label": "Main Banner Text alignment",
+"options": [
+{
+"value": "text-center",
+"label": "center"
+},
+{
+"value": "text-start",
+"label": "Left"
+},
+{
+"value": "text-end",
+"label": "right"
+}
+]
+},
+{
+"type": "select",
+"id": "primary_position",
+"label": "Main Banner Content position (Not for Grid Style)",
+"options": [
+{
+"value": "top-left",
+"label": "Top Left"
+},
+{
+"value": "top-center",
+"label": "Top Center"
+},
+{
+"value": "top-right",
+"label": "Top Right"
+},
+{
+"value": "center-left",
+"label": "Center left"
+},
+{
+"value": "center",
+"label": "Center"
+},
+{
+"value": "center-right",
+"label": "Center right"
+},
+{
+"value": "bottom-left",
+"label": "Bottom left"
+},
+{
+"value": "bottom-center",
+"label": "Bottom center"
+},
+
+{
+"value": "bottom-right",
+"label": "Bottom right"
+},
+{
+"value": "custom",
+"label": "Custom"
+},
+{
+"value": "custom_2",
+"label": "Custom_2"
+}
+],
+"default": "center"
+}, 
+{
+"type": "checkbox",
+"id": "enable_main_img",
+"label": "Enable Main Block Image",
+"default": true
+},
+{
+"type": "image_picker",
+"id": "primary_image",
+"label": "Image",
+"info": "Size: 1280x820"
+},
+{
+"type": "select",
+"id": "image_position",
+"label": "Image Position",
+"options": [
+{
+"value": "top left",
+"label": "Top Left"
+},
+{
+"value": "top center",
+"label": "Top Center"
+},
+{
+"value": "top right",
+"label": "Top Right"
+},
+{
+"value": "center left",
+"label": "Center left"
+},
+{
+"value": "center",
+"label": "Center"
+},
+{
+"value": "center right",
+"label": "Center right"
+},
+{
+"value": "bottom left",
+"label": "Bottom left"
+},
+{
+"value": "bottom center",
+"label": "Bottom center"
+},
+
+{
+"value": "bottom right",
+"label": "Bottom right"
+} 
+]
+},
+{
+"type": "text",
+"id": "primary_title",
+"label": "Title",
+"default": "Title"
+},
+{
+"type":"color",
+"id":"underline_color",
+"label":"Underline Color"
+},
+{
+"type": "text",
+"id": "primary_sub_title",
+"label": "Sub title",
+"default": "Sub title"
+},  
+{
+"type": "text",
+"id": "primary_description",
+"label": "Description",
+"default": "Short description"
+},  
+{
+"type": "text",
+"id": "primary_button_text",
+"label": "Link text"
+},
+{
+"type": "url",
+"id": "primary_button_link",
+"label": "Link URL"
+},
+{
+"type": "checkbox",
+"id": "set_heading_link",
+"label": "Set to Heading Link"
+},
+{
+"type": "header",
+"content": "Main Banner Color settings"
+},   
+{
+"type": "color",
+"id": "primary_banner_bg",
+"label": "Banner BG"
+},
+{
+"type": "color",
+"id": "primary_heading_color",
+"label": "Heading color"
+},    
+{
+"type": "color",
+"id": "primary_sub_heading_color",
+"label": "Sub heading color"
+},   
+{
+"type": "color",
+"id": "primary_description_color",
+"label": "Description color"
+},  
+{
+"type": "color",
+"id": "primary_button_bg_color",
+"label": "Button bg color"
+},   
+{
+"type": "color",
+"id": "primary_button_text_color",
+"label": "Button text color"
+},   
+{
+"type": "color",
+"id": "primary_button_hover_bg_color",
+"label": "Button hover bg color"
+},   
+{
+"type": "color",
+"id": "primary_button_hover_text_color",
+"label": "Button hover text color"
+},
+{
+"type": "header",
+"content": "Main Banner Overlay Settings"
+},
+{
+"type": "select",
+"id": "overlay_style",
+"label": "Overlay Style",
+"options": [
+{
+"value": "use_overlay",
+"label": "Normal Overlay"
+},
+{
+"value": "use_gradient_overlay",
+"label": "Gradient Overlay"
+}
+]
+},
+{
+"type": "color",
+"id": "overlay_color",
+"label": "Overlay color"
+},
+{
+"type": "text",
+"id": "overlay_opacity",
+"label": "Overlay Opacity (0.01 to 1)",
+"default": "0.5"
+},
+{
+"type": "text",
+"id": "rotation_degree",
+"label": "Gradient Position (0 to 360) - Only for Gradient Overlay",
+"default": "180"
+},
+{
+"type": "header",
+"content": "Additional Block Settings",
+"info": " Add & Customize the blocks from the section top"
+},
+{
+"type": "select",
+"id": "block_style",
+"label": "Additional Banners Block Style",
+"default": "style-2",
+"options": [
+{
+"value": "default",
+"label": "Style 1 (Default)"
+},
+{
+"value": "style-2",
+"label": "Style 2 (Minimum 2 or 2+ blocks)"
+},
+{
+"value": "style-3",
+"label": "Style 3 (Minimum 3 or 3+ blocks)"
+},
+{
+"value": "style-4",
+"label": "Style 4 (Minimum 3 or 3+ blocks)"
+},
+{
+"value": "style-5",
+"label": "Style 5 (Minimum 3 or 3+ blocks)"
+},
+{
+"value": "style-6",
+"label": "Style 6 (Minimum 4 or 4+ blocks)"
+},
+{
+"value": "style-7",
+"label": "Style 7 (Minimum 4 or 4+ blocks)"
+},
+{
+"value": "style-8",
+"label": "Style 8 (Minimum 5 blocks)"
+},
+{
+"value": "style-9",
+"label": "Style 9 (Minimum 5 blocks)"
+},
+{
+"value": "style-10",
+"label": "Style 10 (Minimum 5 blocks)"
+}
+]
+},
+{
+"type": "checkbox",
+"id": "enable_badge",
+"label": "Enable Badge (Badge comes only for the 1st Additional Block)",
+"default": true,
+"info": "Add Custom Class - custom_masonry_banner_2"
+},
+{
+"type": "image_picker",
+"id": "badge_image",
+"label": "Badge Image",
+"info": "Size: 200x200"
+},
+{
+"type": "header",
+"content": "Overlay Style Height",
+"info": "Height works for Additional Banners, So, Main Banner height depends on additional banners height"
+}, 
+{	
+"type": "range",	
+"id": "overlay_style_height",	
+"label": "Minimum Height",
+"min": 200,	
+"max": 1100,	
+"step": 10,	
+"default": 600,	
+"unit": "px"	
+},
+{	
+"type": "range",	
+"id": "overlay_style_height_laptop",	
+"label": "Minimum Height - Laptop (Small Screens)",
+"min": 200,	
+"max": 1000,	
+"step": 10,	
+"default": 550,	
+"unit": "px"	
+},
+{	
+"type": "range",	
+"id": "overlay_style_height_tab",	
+"label": "Minimum Height - Tablet",
+"min": 200,	
+"max": 1000,	
+"step": 10,	
+"default": 500,	
+"unit": "px"	
+},
+{	
+"type": "range",	
+"id": "overlay_style_height_mobile",	
+"label": "Minimum Height - Mobile",
+"min": 200,	
+"max": 1000,	
+"step": 10,	
+"default": 450,	
+"unit": "px"	
+},
+{
+"type": "header",
+"content": "Custom class"
+},
+{
+"type": "text",
+"id": "custom_class_name",
+"label": "Add your custom class name here"
+}
+],
+"blocks": [
+{
+"type": "content",
+"name": "Block",    
+"settings": [  
+{
+"type": "image_picker",
+"id": "block_image",
+"label": "Image",
+"info": "Size: 1280x820"
+},
+{
+"type": "checkbox",
+"id": "show_image",
+"label": "Show image",
+"default": true
+},
+{
+"type": "text",
+"id": "block_title",
+"label": "Title",
+"default": "Title"
+},  
+{
+"type": "text",
+"id": "block_sub_title",
+"label": "Sub title",
+"default": "Sub title"
+},  
+{
+"type": "text",
+"id": "block_description",
+"label": "Description",
+"default": "Short description"
+},  
+{
+"type": "text",
+"id": "block_button_text",
+"label": "Link text"
+},
+{
+"type": "url",
+"id": "block_button_link",
+"label": "Link URL"
+},
+{
+"type": "checkbox",
+"id": "use_title_link",
+"label": "Set Links to Title",
+"default": false
+},
+{
+"type": "select",
+"id": "block_text_align",
+"label": "Text alignment",
+"options": [
+{
+"value": "text-center",
+"label": "center"
+},
+{
+"value": "text-start",
+"label": "Left"
+},
+{
+"value": "text-end",
+"label": "right"
+}
+]
+},
+{
+"type": "select",
+"id": "content_position",
+"label": "Content position (Only for Overlay Style)",
+"options": [
+{
+"value": "top-left",
+"label": "Top Left"
+},
+{
+"value": "top-center",
+"label": "Top Center"
+},
+{
+"value": "top-right",
+"label": "Top Right"
+},
+{
+"value": "center-left",
+"label": "Center left"
+},
+{
+"value": "center",
+"label": "Center"
+},
+{
+"value": "center-right",
+"label": "Center right"
+},
+{
+"value": "bottom-left",
+"label": "Bottom left"
+},
+{
+"value": "bottom-center",
+"label": "Bottom center"
+},
+
+{
+"value": "bottom-right",
+"label": "Bottom right"
+},
+{
+"value": "custom",
+"label": "Custom"
+},
+{
+"value": "custom_2",
+"label": "Custom_2"
+}
+],
+"default": "center"
+},
+{
+"type": "select",
+"id": "image_position",
+"label": "Image Position",
+"options": [
+{
+"value": "top left",
+"label": "Top Left"
+},
+{
+"value": "top center",
+"label": "Top Center"
+},
+{
+"value": "top right",
+"label": "Top Right"
+},
+{
+"value": "center left",
+"label": "Center left"
+},
+{
+"value": "center",
+"label": "Center"
+},
+{
+"value": "center right",
+"label": "Center right"
+},
+{
+"value": "bottom left",
+"label": "Bottom left"
+},
+{
+"value": "bottom center",
+"label": "Bottom center"
+},
+
+{
+"value": "bottom right",
+"label": "Bottom right"
+}     
+],
+"default": "center"
+},
+{
+"type": "header",
+"content": "Reverse Elements (Only for Grid Style)"
+}, 
+{
+"type": "checkbox",
+"id": "reverse_column",
+"label": "Content reverse",
+"default": false
+},
+{
+"type": "header",
+"content": "Block Color settings"
+},   
+{
+"type": "color",
+"id": "block_banner_bg",
+"label": "Banner BG"
+},
+{
+"type": "color",
+"id": "block_heading_color",
+"label": "Heading color"
+},    
+{
+"type": "color",
+"id": "block_sub_heading_color",
+"label": "Sub heading color"
+},   
+{
+"type": "color",
+"id": "block_description_color",
+"label": "Description color"
+},  
+{
+"type": "color",
+"id": "block_button_bg_color",
+"label": "Button bg color"
+},   
+{
+"type": "color",
+"id": "block_button_text_color",
+"label": "Button text color"
+},   
+{
+"type": "color",
+"id": "block_button_hover_bg_color",
+"label": "Button hover bg color"
+},   
+{
+"type": "color",
+"id": "block_button_hover_text_color",
+"label": "Button hover text color"
+},
+{
+"type": "header",
+"content": "Overlay Settings"
+},
+{
+"type": "select",
+"id": "overlay_style",
+"label": "Overlay Style",
+"options": [
+{
+"value": "use_overlay",
+"label": "Normal Overlay"
+},
+{
+"value": "use_gradient_overlay",
+"label": "Gradient Overlay"
+}
+]
+},
+{
+"type": "color",
+"id": "overlay_color",
+"label": "Overlay color"
+},
+{
+"type": "text",
+"id": "overlay_opacity",
+"label": "Overlay Opacity (0.01 to 1)",
+"default": "0.5"
+},
+{
+"type": "text",
+"id": "rotation_degree",
+"label": "Gradient Position (0 to 360) - Only for Gradient Overlay",
+"default": "180"
+}
+]
+}
+],
+"presets": [
+{
+"name": "Masonry banner",
+"category": "Grid banners",
+"blocks": [        
+{
+"type": "content"
+},
+{
+"type": "content"
+}
+]
+}
+]
+}
+{% endschema %}

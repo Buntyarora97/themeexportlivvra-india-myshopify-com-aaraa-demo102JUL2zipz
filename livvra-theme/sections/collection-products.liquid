@@ -1,0 +1,353 @@
+<section class="collection-main section section-cream">
+  <div class="container">
+    <div class="collection-layout">
+
+      <!-- Sidebar Filters -->
+      <aside class="collection-sidebar" id="collectionSidebar">
+        <div class="sidebar-header">
+          <h3>Filter Products</h3>
+          <button class="sidebar-reset" onclick="location.href=location.pathname">Reset All</button>
+        </div>
+
+        <!-- Sort -->
+        <div class="filter-group">
+          <h4 class="filter-heading">Sort By</h4>
+          <div class="sort-options">
+            <label class="sort-option">
+              <input type="radio" name="sort" value="featured" checked>
+              <span>Featured</span>
+            </label>
+            <label class="sort-option">
+              <input type="radio" name="sort" value="price-asc">
+              <span>Price: Low to High</span>
+            </label>
+            <label class="sort-option">
+              <input type="radio" name="sort" value="price-desc">
+              <span>Price: High to Low</span>
+            </label>
+            <label class="sort-option">
+              <input type="radio" name="sort" value="best-selling">
+              <span>Best Selling</span>
+            </label>
+            <label class="sort-option">
+              <input type="radio" name="sort" value="newest">
+              <span>Newest First</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="filter-group">
+          <h4 class="filter-heading">Category</h4>
+          <div class="filter-checkboxes">
+            <label class="filter-check">
+              <input type="checkbox"> Beauty & Skincare
+            </label>
+            <label class="filter-check">
+              <input type="checkbox"> Wellness & Vitality
+            </label>
+            <label class="filter-check">
+              <input type="checkbox"> Protein & Fitness
+            </label>
+            <label class="filter-check">
+              <input type="checkbox"> Blood Sugar Support
+            </label>
+            <label class="filter-check">
+              <input type="checkbox"> Combo Packs
+            </label>
+          </div>
+        </div>
+
+        <!-- Price Range -->
+        <div class="filter-group">
+          <h4 class="filter-heading">Price Range</h4>
+          <div class="price-range-filter">
+            <input type="range" min="0" max="5000" step="100" value="5000" id="priceRange" oninput="document.getElementById('priceVal').textContent='₹'+this.value">
+            <div class="price-range-labels">
+              <span>₹0</span>
+              <span id="priceVal">₹5000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Special Filters -->
+        <div class="filter-group">
+          <h4 class="filter-heading">Special</h4>
+          <div class="filter-checkboxes">
+            <label class="filter-check">
+              <input type="checkbox"> On Sale
+            </label>
+            <label class="filter-check">
+              <input type="checkbox"> Bestsellers
+            </label>
+            <label class="filter-check">
+              <input type="checkbox"> New Arrivals
+            </label>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-full">Apply Filters</button>
+      </aside>
+
+      <!-- Products -->
+      <div class="collection-content">
+
+        <!-- Toolbar -->
+        <div class="collection-toolbar">
+          <p class="collection-count">
+            Showing <strong>{{ collection.products_count | default: 10 }}</strong> Products
+          </p>
+          <div class="toolbar-right">
+            <button class="mobile-filter-toggle" onclick="document.getElementById('collectionSidebar').classList.toggle('open')">
+              🔍 Filter & Sort
+            </button>
+            <div class="view-toggle">
+              <button class="view-btn active" data-view="grid4">⊞</button>
+              <button class="view-btn" data-view="grid2">☰</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid grid-3" id="collectionGrid">
+          {% for product in collection.products %}
+            <div class="product-card" data-animate="fade-up" data-delay="{{ forloop.index | times: 100 | modulo: 600 }}">
+              <div class="product-card-img">
+                <a href="{{ product.url }}">
+                  {% if product.featured_image %}
+                    <img src="{{ product.featured_image | img_url: '500x' }}" alt="{{ product.title }}" loading="lazy">
+                  {% else %}
+                    <img src="https://images.unsplash.com/photo-1609205807107-a9cf2a65b2e3?w=500&q=80" alt="{{ product.title }}" loading="lazy">
+                  {% endif %}
+                </a>
+                <div class="product-card-badge">
+                  {% if product.compare_at_price > product.price %}
+                    <span class="badge badge-sale">Sale</span>
+                  {% endif %}
+                </div>
+                <div class="product-card-actions">
+                  <button class="card-action-btn" title="Wishlist">♡</button>
+                  <a href="{{ product.url }}" class="card-action-btn" title="View">👁️</a>
+                </div>
+              </div>
+              <div class="product-card-body">
+                <p class="product-card-category">{{ product.type | default: 'Ayurvedic' }}</p>
+                <a href="{{ product.url }}"><h3 class="product-card-title">{{ product.title }}</h3></a>
+                <div class="product-card-rating">
+                  <span class="stars">★★★★★</span>
+                  <span class="rating-count">(Reviews)</span>
+                </div>
+                <div class="product-card-price">
+                  <span class="price-current">{{ product.price | money }}</span>
+                  {% if product.compare_at_price > product.price %}
+                    <span class="price-original">{{ product.compare_at_price | money }}</span>
+                    <span class="price-discount">
+                      {{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}% OFF
+                    </span>
+                  {% endif %}
+                </div>
+                <button class="btn-add-cart" onclick="window.location='{{ product.url }}'">View Product →</button>
+              </div>
+            </div>
+          {% else %}
+            <!-- Fallback products when collection is empty -->
+            {% assign fallback_products = "kumkumadi-beauty-oil,livvra-gold-shilajit-resin,livvra-nabhyam-amrit-oil,livvra-dy-b-fuel-ras,livvra-yeast-protein-chocolate,livvra-yeast-protein-mango,livvra-yeast-protein-vanilla,livvra-gold-shilajit-combo,livvra-dy-b-fuel-ras-combo,livvra-yeast-protein-combo" | split: "," %}
+            <div class="product-card" data-animate="fade-up" data-delay="100">
+              <div class="product-card-img">
+                <a href="/products/kumkumadi-beauty-oil"><img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=500&q=80" alt="Kumkumadi Oil"></a>
+                <div class="product-card-badge"><span class="badge badge-bestseller">Bestseller</span></div>
+              </div>
+              <div class="product-card-body">
+                <p class="product-card-category">Beauty & Skincare</p>
+                <a href="/products/kumkumadi-beauty-oil"><h3 class="product-card-title">LIVVRA Kumkumadi Beauty Oil (10ml)</h3></a>
+                <div class="product-card-rating"><span class="stars">★★★★★</span><span class="rating-count">(842)</span></div>
+                <div class="product-card-price"><span class="price-current">₹699</span><span class="price-original">₹1,199</span><span class="price-discount">40% OFF</span></div>
+                <a href="/products/kumkumadi-beauty-oil" class="btn-add-cart">Add to Cart</a>
+              </div>
+            </div>
+            <div class="product-card" data-animate="fade-up" data-delay="200">
+              <div class="product-card-img">
+                <a href="/products/livvra-gold-shilajit-resin"><img src="https://images.unsplash.com/photo-1609205807107-a9cf2a65b2e3?w=500&q=80" alt="Shilajit"></a>
+                <div class="product-card-badge"><span class="badge badge-sale">35% OFF</span></div>
+              </div>
+              <div class="product-card-body">
+                <p class="product-card-category">Wellness</p>
+                <a href="/products/livvra-gold-shilajit-resin"><h3 class="product-card-title">LIVVRA Gold Shilajit Resin 75% Fulvic Acid (20g)</h3></a>
+                <div class="product-card-rating"><span class="stars">★★★★★</span><span class="rating-count">(1,204)</span></div>
+                <div class="product-card-price"><span class="price-current">₹1,299</span><span class="price-original">₹1,999</span><span class="price-discount">35% OFF</span></div>
+                <a href="/products/livvra-gold-shilajit-resin" class="btn-add-cart">Add to Cart</a>
+              </div>
+            </div>
+            <div class="product-card" data-animate="fade-up" data-delay="300">
+              <div class="product-card-img">
+                <a href="/products/livvra-yeast-protein-chocolate"><img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=500&q=80" alt="Protein"></a>
+                <div class="product-card-badge"><span class="badge badge-new">New</span></div>
+              </div>
+              <div class="product-card-body">
+                <p class="product-card-category">Protein & Fitness</p>
+                <a href="/products/livvra-yeast-protein-chocolate"><h3 class="product-card-title">LIVVRA Yeast Protein Chocolate 1kg</h3></a>
+                <div class="product-card-rating"><span class="stars">★★★★★</span><span class="rating-count">(723)</span></div>
+                <div class="product-card-price"><span class="price-current">₹2,499</span><span class="price-original">₹3,799</span><span class="price-discount">34% OFF</span></div>
+                <a href="/products/livvra-yeast-protein-chocolate" class="btn-add-cart">Add to Cart</a>
+              </div>
+            </div>
+            <div class="product-card" data-animate="fade-up" data-delay="400">
+              <div class="product-card-img">
+                <a href="/products/livvra-nabhyam-amrit-oil"><img src="https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=500&q=80" alt="Nabhyam"></a>
+              </div>
+              <div class="product-card-body">
+                <p class="product-card-category">Wellness</p>
+                <a href="/products/livvra-nabhyam-amrit-oil"><h3 class="product-card-title">Livvra Nabhyam Amrit Oil (30ml)</h3></a>
+                <div class="product-card-rating"><span class="stars">★★★★☆</span><span class="rating-count">(567)</span></div>
+                <div class="product-card-price"><span class="price-current">₹549</span><span class="price-original">₹799</span><span class="price-discount">31% OFF</span></div>
+                <a href="/products/livvra-nabhyam-amrit-oil" class="btn-add-cart">Add to Cart</a>
+              </div>
+            </div>
+            <div class="product-card" data-animate="fade-up" data-delay="500">
+              <div class="product-card-img">
+                <a href="/products/livvra-dy-b-fuel-ras"><img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&q=80" alt="Dy-B-Fuel"></a>
+              </div>
+              <div class="product-card-body">
+                <p class="product-card-category">Blood Sugar</p>
+                <a href="/products/livvra-dy-b-fuel-ras"><h3 class="product-card-title">LIVVRA Dy-B-Fuel Ras (1000ml)</h3></a>
+                <div class="product-card-rating"><span class="stars">★★★★★</span><span class="rating-count">(389)</span></div>
+                <div class="product-card-price"><span class="price-current">₹1,499</span><span class="price-original">₹2,299</span><span class="price-discount">35% OFF</span></div>
+                <a href="/products/livvra-dy-b-fuel-ras" class="btn-add-cart">Add to Cart</a>
+              </div>
+            </div>
+            <div class="product-card" data-animate="fade-up" data-delay="600">
+              <div class="product-card-img">
+                <a href="/products/livvra-yeast-protein-mango"><img src="https://images.unsplash.com/photo-1559181567-c3190ca9d222?w=500&q=80" alt="Mango Protein"></a>
+              </div>
+              <div class="product-card-body">
+                <p class="product-card-category">Protein & Fitness</p>
+                <a href="/products/livvra-yeast-protein-mango"><h3 class="product-card-title">LIVVRA Yeast Protein Mango 1kg</h3></a>
+                <div class="product-card-rating"><span class="stars">★★★★★</span><span class="rating-count">(312)</span></div>
+                <div class="product-card-price"><span class="price-current">₹2,499</span><span class="price-original">₹3,799</span><span class="price-discount">34% OFF</span></div>
+                <a href="/products/livvra-yeast-protein-mango" class="btn-add-cart">Add to Cart</a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if paginate.pages > 1 %}
+        <div class="pagination" style="margin-top: 48px; display: flex; justify-content: center; gap: 8px;">
+          {% if paginate.previous %}
+            <a href="{{ paginate.previous.url }}" class="btn btn-secondary btn-sm">← Previous</a>
+          {% endif %}
+          {% for part in paginate.parts %}
+            {% if part.is_link %}
+              <a href="{{ part.url }}" class="btn btn-secondary btn-sm">{{ part.title }}</a>
+            {% else %}
+              {% if part.title == paginate.current_page %}
+                <span class="btn btn-primary btn-sm">{{ part.title }}</span>
+              {% else %}
+                <span style="padding: 8px 12px;">{{ part.title }}</span>
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+          {% if paginate.next %}
+            <a href="{{ paginate.next.url }}" class="btn btn-secondary btn-sm">Next →</a>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.collection-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+.collection-sidebar {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  position: sticky;
+  top: 100px;
+}
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-header h3 { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700; margin: 0; color: var(--text-primary); }
+.sidebar-reset { font-size: 12px; color: var(--green-dark); background: none; border: none; cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 600; }
+.filter-group { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #f5f5f5; }
+.filter-group:last-of-type { border-bottom: none; }
+.filter-heading { font-family: 'Poppins', sans-serif; font-size: 13.5px; font-weight: 700; color: var(--text-primary); margin: 0 0 12px; }
+.sort-options, .filter-checkboxes { display: flex; flex-direction: column; gap: 8px; }
+.sort-option, .filter-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+}
+.sort-option:hover, .filter-check:hover { color: var(--green-dark); }
+.price-range-filter input[type=range] { width: 100%; accent-color: var(--green-dark); cursor: pointer; }
+.price-range-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); font-family: 'Poppins', sans-serif; margin-top: 4px; }
+.collection-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 14px 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+.collection-count { font-size: 14px; color: var(--text-secondary); font-family: 'Poppins', sans-serif; margin: 0; }
+.toolbar-right { display: flex; gap: 12px; align-items: center; }
+.mobile-filter-toggle {
+  display: none;
+  padding: 8px 16px;
+  border: 2px solid var(--green-dark);
+  border-radius: 8px;
+  background: none;
+  color: var(--green-dark);
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.view-toggle { display: flex; gap: 4px; }
+.view-btn {
+  width: 36px; height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+.view-btn.active { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+@media (max-width: 900px) {
+  .collection-layout { grid-template-columns: 1fr; }
+  .collection-sidebar {
+    position: fixed;
+    top: 0; left: -100%;
+    height: 100vh;
+    z-index: 999;
+    width: 280px;
+    overflow-y: auto;
+    transition: left 0.3s ease;
+    border-radius: 0;
+  }
+  .collection-sidebar.open { left: 0; }
+  .mobile-filter-toggle { display: block; }
+}
+</style>

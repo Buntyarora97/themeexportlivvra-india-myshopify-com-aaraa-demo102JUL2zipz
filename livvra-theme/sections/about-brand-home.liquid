@@ -1,0 +1,158 @@
+<section class="about-home-section section section-cream">
+  <div class="container">
+    <div class="about-home-grid">
+
+      <!-- Left: Images -->
+      <div class="about-home-images" data-animate="fade-left">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1559181567-c3190ca9d222?w=700&q=85" alt="LIVVRA Ayurvedic Brand Story" loading="lazy">
+        </div>
+        <div class="about-img-secondary">
+          <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=400&q=85" alt="LIVVRA Products" loading="lazy">
+        </div>
+        <div class="about-home-floater">
+          <div class="about-floater-content">
+            <span class="floater-num">50K+</span>
+            <span class="floater-text">Lives Transformed</span>
+          </div>
+        </div>
+        <!-- Herb decoration -->
+        <div class="herb-deco">🌿</div>
+      </div>
+
+      <!-- Right: Content -->
+      <div class="about-home-content" data-animate="fade-right">
+        <span class="section-label">Our Brand</span>
+        <h2 class="section-title">Ancient <span>Ayurveda</span><br>Modern Science</h2>
+        <div class="divider" style="justify-content: flex-start; margin: 16px 0 20px;">
+          <div class="divider-line"></div>
+          <span class="divider-icon">🌿</span>
+          <div class="divider-line" style="max-width: 40px;"></div>
+        </div>
+        <p class="about-home-desc">LIVVRA was born from a deep respect for India's 5000-year Ayurvedic heritage. We believe that nature holds the answer to modern wellness challenges — and we're here to make those ancient solutions accessible to every Indian household.</p>
+        <p class="about-home-desc">Every product we craft is a bridge between ancient wisdom and modern science. From sourcing the finest herbs from the Himalayas to manufacturing in GMP-certified facilities, we leave no compromise in quality.</p>
+
+        <div class="about-home-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">🌿</div>
+            <div>
+              <h4>Pure & Natural</h4>
+              <p>100% natural ingredients, zero chemicals</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🔬</div>
+            <div>
+              <h4>Science-Backed</h4>
+              <p>Traditional herbs validated by modern research</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">❤️</div>
+            <div>
+              <h4>Made with Love</h4>
+              <p>Crafted with care for your holistic wellbeing</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-home-ctas">
+          <a href="/pages/about-us" class="btn btn-primary btn-lg">Read Our Story →</a>
+          <a href="/collections/all" class="btn btn-secondary btn-lg">Shop Products</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.about-home-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+.about-home-images { position: relative; }
+.about-img-main {
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  aspect-ratio: 4/5;
+}
+.about-img-main img { width: 100%; height: 100%; object-fit: cover; }
+.about-img-secondary {
+  position: absolute;
+  bottom: 40px;
+  right: -30px;
+  width: 180px;
+  height: 180px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 4px solid #fff;
+  box-shadow: var(--shadow-md);
+}
+.about-img-secondary img { width: 100%; height: 100%; object-fit: cover; }
+.about-home-floater {
+  position: absolute;
+  top: 30px;
+  left: -20px;
+  background: var(--green-dark);
+  color: #fff;
+  border-radius: 16px;
+  padding: 18px 22px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  animation: float 4s ease-in-out infinite;
+}
+.floater-num {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+.floater-text { font-size: 11px; color: rgba(255,255,255,0.8); font-family: 'Poppins', sans-serif; }
+.herb-deco {
+  position: absolute;
+  bottom: -20px;
+  left: 20px;
+  font-size: 60px;
+  opacity: 0.15;
+  animation: leafSway 5s ease-in-out infinite;
+  pointer-events: none;
+}
+.about-home-desc {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 16px;
+  font-family: 'Poppins', sans-serif;
+}
+.about-home-pillars { display: flex; flex-direction: column; gap: 16px; margin: 28px 0 32px; }
+.pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--green-dark);
+}
+.pillar-icon { font-size: 24px; flex-shrink: 0; }
+.pillar h4 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin: 0 0 4px;
+}
+.pillar p { font-size: 12.5px; color: var(--text-secondary); margin: 0; font-family: 'Poppins', sans-serif; }
+.about-home-ctas { display: flex; gap: 14px; }
+@media (max-width: 900px) {
+  .about-home-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-home-images { display: none; }
+}
+</style>

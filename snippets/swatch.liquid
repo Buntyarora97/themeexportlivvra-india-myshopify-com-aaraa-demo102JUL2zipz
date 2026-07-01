@@ -1,0 +1,92 @@
+
+{% for option in product.options_with_values %}
+  <div class="mb-2 product-attributes swatch swatch-group">
+    <label for="Option-{{ section.id }}-{{ forloop.index0 }}" class="form-label w-100 h4">
+      {{ option.name }}
+    </label>
+    <ul
+      class="swatch variant-options p-0 d-flex flex-wrap gap-3 option-name-{{ option.name }} {% if option.name == 'color' or option.name == 'Color' or option.name == 'colour' or option.name == 'Colour' %}color {% else %} not_color {% endif %}"
+      id="Option-{{ section.id }}-{{ forloop.index0 }}"
+      role="listbox"
+      aria-label="{{ option.name | escape }}"
+      data-option-name="{{ option.name | escape }}"
+      data-option-index="{{ forloop.index0 }}"
+    >
+      {% if option.name == 'color' or option.name == 'Color' or option.name == 'colour' or option.name == 'Colour' %}
+      {% for value in option.values %}
+        {%- assign is_selected = selected_variant.options[forloop.index0].value -%}
+        <li
+          class="swatch-element variant-option-item {% if option.selected_value == value %}selected{% endif %} d-inline-flex align-items-center justify-content-center rounded-pill option-name-{{ option.name }}"
+          data-value="{{ value | escape }}"
+          tabindex="0"
+          data-option-value="{{ option.name | escape }}"
+          data-availability="{{ value.available }}"
+          title="{{ value }}"
+          role="option"
+          aria-selected="false"
+        >
+          <input
+              type="radio"
+              name="options[{{ option.name }}]"
+              id="option-{{ option.name | handleize }}-{{ value | handleize }}"
+              value="{{ value }}"
+              class="d-none"
+              {% if is_selected %}checked{% endif %}
+            > 
+          <label
+            for="option-{{ option.name | handleize }}-{{ value | handleize }}"
+            class="swatch-option d-inline-flex align-items-center justify-content-center {% if is_selected %}active{% endif %}"
+            style="
+              width: 30px;
+              height: 30px;
+              border-radius: 50%;
+              background-color: {% if value.swatch.color %}{{ value.swatch.color }}{% else %}{{ value | handleize }}{% endif %};
+              {% if value.swatch.image %}
+                background-image: url('{{ value.swatch.image | image_url: width: 100 }}');
+              {% endif %}
+              background-size: cover;
+              background-position: center;
+              cursor: pointer;              
+            "
+          >
+                               
+          </label>          
+
+        </li>
+      {% endfor %}
+      {% else %}
+      {% for value in option.values %}
+        {%- assign is_selected = selected_variant.options[forloop.index0].value -%}
+        <li
+          class="swatch-element variant-option-item {% if option.selected_value == value %}selected{% endif %} d-inline-flex align-items-center justify-content-center rounded-pill"
+          data-value="{{ value | escape }}"
+          tabindex="0"
+          data-option-value="{{ option.name | escape }}"
+          data-availability="{{ value.available }}"
+          title="{{ value }}"
+          role="option"
+          aria-selected="false"
+        >
+          <input
+              type="radio"
+              name="options[{{ option.name }}]"
+              id="option-{{ option.name | handleize }}-{{ value | handleize }}"
+              value="{{ value }}"
+              class="d-none"
+              {% if is_selected %}checked{% endif %}
+            >    
+          <label
+            for="option-{{ option.name | handleize }}-{{ value | handleize }}"
+            class="swatch-option d-inline-flex align-items-center justify-content-center {% if is_selected %}active{% endif %}"            
+          >
+            
+            {{ value }}
+          </label>          
+        </li>
+      {% endfor %}
+      {% endif %}
+    </ul>
+  </div>
+{% endfor %}
+ 
+

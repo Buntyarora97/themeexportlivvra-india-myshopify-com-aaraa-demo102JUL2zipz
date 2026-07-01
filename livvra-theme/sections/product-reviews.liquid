@@ -1,0 +1,118 @@
+<section class="product-reviews-section section section-cream" id="reviews">
+  <div class="container">
+    <div class="section-header" data-animate="fade-up">
+      <span class="section-label">Customer Reviews</span>
+      <h2 class="section-title">What Customers Say About <span>{{ product.title | truncate: 30 }}</span></h2>
+    </div>
+
+    <div class="reviews-layout">
+      <!-- Rating Summary -->
+      <div class="reviews-summary" data-animate="fade-left">
+        <div class="rs-overall">
+          <span class="rs-num">4.9</span>
+          <div>
+            <div class="stars" style="font-size: 24px;">★★★★★</div>
+            <p>Based on 1,200+ reviews</p>
+          </div>
+        </div>
+        <div class="rs-bars">
+          <div class="rs-bar"><span>5★</span><div class="rs-track"><div class="rs-fill" style="width:85%"></div></div><span>85%</span></div>
+          <div class="rs-bar"><span>4★</span><div class="rs-track"><div class="rs-fill" style="width:10%"></div></div><span>10%</span></div>
+          <div class="rs-bar"><span>3★</span><div class="rs-track"><div class="rs-fill" style="width:3%"></div></div><span>3%</span></div>
+          <div class="rs-bar"><span>2★</span><div class="rs-track"><div class="rs-fill" style="width:1%"></div></div><span>1%</span></div>
+          <div class="rs-bar"><span>1★</span><div class="rs-track"><div class="rs-fill" style="width:1%"></div></div><span>1%</span></div>
+        </div>
+        <a href="https://wa.me/919999999999?text=I%20want%20to%20write%20a%20review" target="_blank" class="btn btn-primary btn-full" style="margin-top: 20px;">
+          ✍️ Write a Review
+        </a>
+      </div>
+
+      <!-- Reviews List -->
+      <div class="reviews-list" data-animate="fade-right">
+        <div class="review-card">
+          <div class="review-header">
+            <div class="reviewer-avatar">R</div>
+            <div class="reviewer-info">
+              <h4 class="reviewer-name">Rohit M. ✓ Verified Buyer</h4>
+              <p class="reviewer-loc">📍 New Delhi</p>
+              <div class="review-stars">★★★★★</div>
+            </div>
+            <span class="review-date">2 days ago</span>
+          </div>
+          <p class="review-text">"Absolutely incredible product! I was skeptical at first but after 3 weeks of use, I can see a huge difference. Highly recommend to anyone looking for authentic Ayurvedic solutions. The quality is outstanding and the effects are real!"</p>
+          <div class="review-verified-purchase">✓ Verified Purchase</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div class="reviewer-avatar" style="background: #c9a84c; color: #000;">S</div>
+            <div class="reviewer-info">
+              <h4 class="reviewer-name">Sunita P. ✓ Verified Buyer</h4>
+              <p class="reviewer-loc">📍 Mumbai</p>
+              <div class="review-stars">★★★★★</div>
+            </div>
+            <span class="review-date">1 week ago</span>
+          </div>
+          <p class="review-text">"Best purchase I've made this year! The product arrived well packaged, and the quality is exactly as described. Genuine Ayurvedic ingredients and the results are visible. My whole family is now using LIVVRA products!"</p>
+          <div class="review-verified-purchase">✓ Verified Purchase</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div class="reviewer-avatar" style="background: #1a3060;">A</div>
+            <div class="reviewer-info">
+              <h4 class="reviewer-name">Amit K. ✓ Verified Buyer</h4>
+              <p class="reviewer-loc">📍 Bangalore</p>
+              <div class="review-stars">★★★★★</div>
+            </div>
+            <span class="review-date">2 weeks ago</span>
+          </div>
+          <p class="review-text">"The product exceeded my expectations. I've tried many similar products before but LIVVRA stands apart. The natural ingredients, the texture, the results — everything is top notch. Fast delivery and great packaging too!"</p>
+          <div class="review-verified-purchase">✓ Verified Purchase</div>
+        </div>
+
+        <a href="/collections/all#reviews" class="btn btn-secondary" style="margin-top: 16px;">Load More Reviews →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.reviews-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.rs-overall {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.rs-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 60px;
+  font-weight: 700;
+  color: var(--green-dark);
+  line-height: 1;
+}
+.rs-overall p { font-size: 12px; color: var(--text-light); font-family: 'Poppins', sans-serif; margin: 4px 0 0; }
+.rs-bars { display: flex; flex-direction: column; gap: 6px; }
+.rs-bar { display: flex; align-items: center; gap: 8px; font-size: 12px; font-family: 'Poppins', sans-serif; color: var(--text-secondary); }
+.rs-bar > span:first-child { width: 20px; }
+.rs-bar > span:last-child { width: 28px; }
+.rs-track { flex: 1; height: 6px; background: #f0f0f0; border-radius: 3px; overflow: hidden; }
+.rs-fill { height: 100%; background: #FFC107; border-radius: 3px; }
+.reviews-list { display: flex; flex-direction: column; gap: 20px; }
+.review-verified-purchase {
+  font-size: 11px;
+  color: var(--green-dark);
+  font-weight: 600;
+  margin-top: 10px;
+  font-family: 'Poppins', sans-serif;
+}
+@media (max-width: 900px) { .reviews-layout { grid-template-columns: 1fr; } }
+</style>

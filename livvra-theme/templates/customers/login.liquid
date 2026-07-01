@@ -1,0 +1,61 @@
+<section class="account-section section section-cream">
+  <div class="container-sm">
+    <div class="account-card" data-animate="scale">
+      <div class="account-card-header">
+        <div class="account-logo">🌿</div>
+        <h1>Welcome Back</h1>
+        <p>Sign in to your LIVVRA account</p>
+      </div>
+
+      {% form 'customer_login' %}
+        {{ form.errors | default_errors }}
+        <div class="form-group">
+          <label for="CustomerEmail">Email</label>
+          <input type="email" name="customer[email]" id="CustomerEmail" 
+                 placeholder="you@email.com" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label for="CustomerPassword">Password</label>
+          <input type="password" name="customer[password]" id="CustomerPassword" 
+                 placeholder="Your password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-bottom: 12px;">
+          Sign In →
+        </button>
+      {% endform %}
+
+      <div class="account-links">
+        <a href="/account/forgot_password">Forgot Password?</a>
+        <span>|</span>
+        <a href="/account/register">Create Account</a>
+      </div>
+
+      <div class="account-divider">
+        <span>or</span>
+      </div>
+
+      <a href="/collections/all" class="btn btn-secondary btn-full">Continue as Guest</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.account-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 52px 48px;
+  box-shadow: var(--shadow-lg);
+  max-width: 480px;
+  margin: 0 auto;
+}
+.account-card-header { text-align: center; margin-bottom: 32px; }
+.account-logo { font-size: 48px; margin-bottom: 12px; }
+.account-card-header h1 { font-family: 'Cormorant Garamond', serif; font-size: 34px; margin: 0 0 8px; color: var(--green-dark); }
+.account-card-header p { font-size: 14px; color: var(--text-secondary); font-family: 'Poppins', sans-serif; }
+.account-links { display: flex; gap: 12px; justify-content: center; font-family: 'Poppins', sans-serif; font-size: 13.5px; margin: 16px 0; }
+.account-links a { color: var(--green-dark); text-decoration: none; font-weight: 600; }
+.account-links span { color: var(--text-light); }
+.account-divider { display: flex; align-items: center; gap: 14px; margin: 16px 0; }
+.account-divider::before, .account-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.account-divider span { font-size: 12px; color: var(--text-light); font-family: 'Poppins', sans-serif; }
+</style>

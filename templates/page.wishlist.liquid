@@ -1,0 +1,133 @@
+<div class="container">
+  <div class="row">
+    <div class="dt-sc-column">
+      <div class="cart-main-area">
+        <form action="#">
+          <div class=" cart-table-content dT_WishListGrid" id="dT_WishListGrid">
+            <div class="cart_empty_msg" v-if="isNoRecords">  
+              <img src="{{ "empty-cart.png" | asset_url }}" alt="{{ 'cart.general.empty' | t }}" />
+              <h4>{{ 'products.wishlist.no_records' | t }}</h4>
+              <p><a href="{{ routes.collections_url }}" class='dt-sc-btn'>{{ 'cart.general.start_shop' | t }}</a></p>
+            </div>
+            <div v-else>
+              <table>
+
+                <thead>
+                  <tr>
+                    <th>{{ 'products.wishlist.image' | t }}</th>
+                    <th>{{ 'products.wishlist.product_name' | t }}</th>
+                    <th>{{ 'products.wishlist.price' | t }}</th>
+                    <th>{{ 'products.wishlist.purchase' | t }}</th>
+                    <th>{{ 'products.wishlist.remove' | t }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+
+                  <template v-for="(item, i) in wishList">
+                    <template v-if="item.product_handle">	
+                      <tr :id="'row_'+item.product_handle">
+                        <td class="product-thumbnail">
+                          <a :href="item.product_url">
+                            <img :src="item.product_image" alt="">
+                          </a>
+                        </td>
+                        <td class="product-name">
+                          <a :href="item.product_url">${ item.product_title }</a>
+                        </td>
+                        <td class="product-price-cart"><span class="amount" v-html="item.money_price">${ item.money_price }</span></td>
+                        {% comment %} <td class="product-quantity">
+                        <div class="cart-plus-minus">
+                          <div class="dec qtybutton">-</div>
+                          <input class="cart-plus-minus-box" type="text" name="qtybutton" :value="item.quantity">
+                          <div class="inc qtybutton">+</div>
+                        </div>
+                        </td>
+                        <td class="product-subtotal">${ item.money_price }</td> {% endcomment %}
+                        <td class="product-wishlist-cart">
+                          <a :href="item.product_url" class="dt-sc-btn product-cart" :data-product-varient-id="item.variant_id">{{ 'products.product.select_options' | t }}</a>
+                        </td>
+                        <td>
+                          <a href="javascript:void(0);" class="product-cart" :data-product_handle="item.product_handle" v-on:click="remove(item.product_handle)">
+                            {% include 'icon-delete' %} 
+                          </a>
+                        </td>
+                      </tr>
+                    </template>
+
+                    <template v-else>
+                      <tr>
+                        <td colspan="5" align="center">{{ 'products.wishlist.no_records' | t }}</td>
+                      </tr>  
+                    </template>
+                  </template>
+                </tbody>
+              </table>
+            </div>				  
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<style>
+  .cart-table-content{overflow:auto}
+  .cart-table-content table{border:1px solid var(--DTTertiaryColor); font-size: var(--DTFontSize_H6);}
+  .cart-table-content table thead>tr{background-color:var(--DTTertiaryColor);border:1px solid var(--DTTertiaryColor)}
+  .cart-table-content table thead>tr th{border:1px solid var(--DTTertiaryColor);border-top:medium none;text-align:center;vertical-align:middle;white-space:nowrap; font-size: var(--DTFontSize_H5); }
+  .cart-table-content table tbody>tr:not(:last-child){border-bottom:1px solid var(--DTTertiaryColor)}
+  
+  .cart-table-content table tbody>tr td.product-thumbnail{width:150px} 
+  .cart-table-content table tbody>tr td a.product-cart svg { width: 18px; height: 18px; }
+  .cart-table-content table .dt-sc-btn{display:inline-block;margin:0; font-size: 16px; }
+  
+  .delete_icon{stroke:currentcolor;stroke-width:3;stroke-miterlimit:10;}
+  
+  
+/*   .cart-table-content.dT_WishListGrid table tbody > tr td { padding-top: 0; } */
+  
+  @media only screen and (max-width:991px) {
+    
+    .cart-table-content.dT_WishListGrid table tbody > tr td { padding: 1rem; }
+    .cart-table-content.dT_WishListGrid table thead > tr th { font-size: var(--DTFontSize_H6); }
+    .cart-table-content.dT_WishListGrid table .dt-sc-btn { padding-right: 1.5rem; padding-left: 1.5rem;white-space: nowrap;}
+    
+  }
+
+
+/*   @media only screen and (max-width:991px){
+    .cart-table-content table thead{ display:none}
+    .cart-table-content table tbody>tr td,
+    .cart-table-content table tbody>tr td.product-thumbnail{ width: 100%; display:inline-block; }
+    .cart-table-content table tbody>tr td:last-child{ padding-bottom:30px;}
+    .cart-table-content table tbody>tr { width: 50%;  display: inline-block;  float: left;}
+  } */
+  
+  @media only screen and (min-width:768px){
+    .cart-table-content table tbody>tr td{ border:1px solid var(--DTTertiaryColor)}
+  }
+
+  
+  @media only screen and (max-width:767px){
+    .cart-table-content table thead{ display:none}
+    .cart-table-content table tbody>tr td,
+    .cart-table-content table tbody>tr td.product-thumbnail{ width: 100%; display: block; }
+    .cart-table-content table tbody>tr td{ border:none}
+    /* .cart-table-content table tbody>tr td:last-child{ padding-bottom:30px;} */
+    .cart-table-content table tbody>tr { width: 100%;  }
+    .cart-table-content.dT_WishListGrid table tbody > tr td:not(:last-child) { padding-bottom: 0; }
+    .cart-table-content.dT_WishListGrid table tbody > tr td a { font-size: var(--DTFontSize_H5); }
+  }
+  
+    
+  @media (max-width: 767px) and (min-width: 576px) {
+    
+    .cart-table-content table tbody > tr td { text-align: left; line-height: normal; }
+    .cart-table-content table tbody > tr td.product-thumbnail { position: absolute; left: 0; top: 0; width: 175px; }
+    .cart-table-content table tbody > tr { padding-left: 160px; position: relative; display: block; }
+    .cart-table-content.dT_WishListGrid table .dt-sc-btn { font-size: var(--DTFontSize_H6); padding: .5rem 1rem; }
+    
+  }
+
+</style>

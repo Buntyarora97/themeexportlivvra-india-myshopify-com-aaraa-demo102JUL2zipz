@@ -1,0 +1,131 @@
+<section class="about-values-section section section-white">
+  <div class="container">
+    <div class="section-header" data-animate="fade-up">
+      <span class="section-label">What We Stand For</span>
+      <h2 class="section-title">Our Core <span>Values</span></h2>
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-icon">💎</span>
+        <div class="divider-line"></div>
+      </div>
+      <p class="section-subtitle">The principles that guide every decision we make at LIVVRA</p>
+    </div>
+
+    <div class="values-grid stagger-children">
+
+      <div class="value-card" data-animate="fade-up" data-delay="100">
+        <div class="value-num">01</div>
+        <div class="value-icon-circle" style="background: #e8f5ee; border-color: #0D4A2D;">
+          <span>🌿</span>
+        </div>
+        <h3>Purity First</h3>
+        <p>We never compromise on ingredient quality. Every herb, every extract is sourced from trusted suppliers who meet our strict quality criteria. If it doesn't pass our purity test, it doesn't go into our products — period.</p>
+      </div>
+
+      <div class="value-card" data-animate="fade-up" data-delay="200">
+        <div class="value-num">02</div>
+        <div class="value-icon-circle" style="background: #fffbf0; border-color: #C9A84C;">
+          <span>🔬</span>
+        </div>
+        <h3>Evidence-Based</h3>
+        <p>We believe in Ayurveda AND science. Every formula we develop is validated through research. We work with certified Ayurvedic practitioners and modern researchers to ensure our products are both traditional and clinically supported.</p>
+      </div>
+
+      <div class="value-card" data-animate="fade-up" data-delay="300">
+        <div class="value-num">03</div>
+        <div class="value-icon-circle" style="background: #fef0f0; border-color: #e63946;">
+          <span>❤️</span>
+        </div>
+        <h3>Genuine Care</h3>
+        <p>When you message us with a question or concern, you talk to a real wellness expert — not a bot. We genuinely care about your outcomes and go the extra mile to ensure your wellness journey is guided and supported.</p>
+      </div>
+
+      <div class="value-card" data-animate="fade-up" data-delay="400">
+        <div class="value-num">04</div>
+        <div class="value-icon-circle" style="background: #f0f4ff; border-color: #3a5bff;">
+          <span>🤝</span>
+        </div>
+        <h3>Radical Transparency</h3>
+        <p>We tell you exactly what's in our products and why. No hidden ingredients, no proprietary blends that obscure what you're consuming. We believe informed customers are empowered customers.</p>
+      </div>
+
+      <div class="value-card" data-animate="fade-up" data-delay="500">
+        <div class="value-num">05</div>
+        <div class="value-icon-circle" style="background: #f0fff4; border-color: #00b140;">
+          <span>🌍</span>
+        </div>
+        <h3>Sustainability</h3>
+        <p>We source responsibly, minimize packaging waste, and work towards eco-friendly operations. Our commitment is not just to your health but to the health of our planet — because you can't have wellness without a healthy Earth.</p>
+      </div>
+
+      <div class="value-card" data-animate="fade-up" data-delay="600">
+        <div class="value-num">06</div>
+        <div class="value-icon-circle" style="background: #f5f0ff; border-color: #7c3aed;">
+          <span>💡</span>
+        </div>
+        <h3>Continuous Innovation</h3>
+        <p>Ayurveda has 5000 years of wisdom, but we're always learning. We continuously research new formulations, delivery methods, and wellness solutions to bring you the best of both ancient and modern science.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.value-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 36px 28px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+.value-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+.value-num {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: rgba(13,74,45,0.05);
+  line-height: 1;
+}
+.value-icon-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+.value-card h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 12px;
+}
+.value-card p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+@media (max-width: 900px) { .values-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .values-grid { grid-template-columns: 1fr; } }
+</style>

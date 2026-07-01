@@ -1,0 +1,104 @@
+{
+  "general": {
+    "password_page": {
+      "login_form_heading": "Enter password",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_submit": "Enter",
+      "signup_form_email_label": "Email",
+      "signup_form_submit": "Notify Me"
+    },
+    "meta": {
+      "tags": "Tagged with",
+      "types": "Filed under"
+    },
+    "search": {
+      "no_results_html": "No results for <em>{{ terms }}</em>",
+      "placeholder": "Search products..."
+    },
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you were looking for doesn't exist.",
+      "link": "Return to our homepage"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "on_sale": "Sale",
+      "quantity": "Quantity",
+      "buy_now": "Buy It Now"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Cart",
+      "empty": "Your cart is empty",
+      "continue_shopping": "Continue Shopping",
+      "checkout": "Checkout",
+      "subtotal": "Subtotal"
+    }
+  },
+  "collections": {
+    "general": {
+      "no_matches": "No products found matching your selection."
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "Login",
+      "desc_html": "If you have an account, sign in with your email address.",
+      "email": "Email",
+      "password": "Password",
+      "sign_in": "Sign In",
+      "forgot_password": "Forgot your password?",
+      "create_account": "Create account"
+    },
+    "addresses": {
+      "title": "Your Addresses",
+      "add_new": "Add a New Address",
+      "edit_address": "Edit Address",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "company": "Company",
+      "address1": "Address 1",
+      "address2": "Address 2",
+      "city": "City",
+      "country": "Country",
+      "province": "State",
+      "zip": "Pincode",
+      "phone": "Phone",
+      "set_default": "Set as default address",
+      "add": "Add Address",
+      "update": "Update Address",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirm_delete": "Are you sure you wish to delete this address?"
+    },
+    "orders": {
+      "title": "Order History",
+      "order_number": "Order",
+      "date": "Date",
+      "payment_status": "Payment Status",
+      "fulfillment_status": "Fulfillment Status",
+      "total": "Total"
+    },
+    "account": {
+      "title": "My Account",
+      "details": "Account Details",
+      "view_addresses": "View Addresses",
+      "log_out": "Log Out"
+    }
+  },
+  "blogs": {
+    "article": {
+      "by_author": "by {{ author }}",
+      "posted_in": "Posted in {{ blog_title }}",
+      "read_more": "Read More",
+      "back_to_blog": "Back to {{ title }}"
+    }
+  }
+}

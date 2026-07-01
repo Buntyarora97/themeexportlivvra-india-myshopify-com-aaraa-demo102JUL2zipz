@@ -1,0 +1,106 @@
+<section class="about-story-section section section-cream" id="our-story">
+  <div class="container">
+    <div class="story-layout">
+      <div class="story-visual" data-animate="fade-left">
+        <div class="story-img-stack">
+          <div class="story-img-1">
+            <img src="https://images.unsplash.com/photo-1609205807107-a9cf2a65b2e3?w=600&q=85" alt="LIVVRA Origin Story" loading="lazy">
+          </div>
+          <div class="story-img-2">
+            <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=400&q=85" alt="LIVVRA Products" loading="lazy">
+          </div>
+          <div class="story-leaf-deco">🌿</div>
+        </div>
+      </div>
+      <div class="story-content" data-animate="fade-right">
+        <span class="section-label">Chapter 1</span>
+        <h2 class="section-title">The <span>Birth</span> of LIVVRA</h2>
+        <div class="divider" style="justify-content: flex-start; margin: 16px 0 24px;">
+          <div class="divider-line"></div>
+          <span class="divider-icon">🌱</span>
+        </div>
+        <div class="story-text">
+          <p>LIVVRA was born from a simple yet powerful realization — <strong>India has the world's oldest and most sophisticated wellness system</strong>, yet most of its treasures remain locked away from everyday people.</p>
+          <p>Our founders grew up in households where Ayurveda wasn't just medicine — it was a way of life. Grandmothers brewing herbal kadha, navel oil therapy before sleep, Kumkumadi for radiant skin. These weren't ancient rituals; they were daily practices that kept families healthy for generations.</p>
+          <p>But as modern life took over, these traditions were lost — replaced by chemical-laden products that promised quick fixes but delivered long-term harm. <strong>LIVVRA exists to bring these traditions back.</strong></p>
+          <p>Every product we formulate is a labor of love — months of research, sourcing the finest ingredients, working with Ayurvedic experts, and testing until we're 100% satisfied with the results. We don't launch products until we'd use them ourselves.</p>
+        </div>
+        <div class="story-highlight">
+          <div class="highlight-icon">🌿</div>
+          <blockquote>"LIVVRA isn't just a supplement brand. It's a movement to bring authentic Ayurveda into modern Indian homes."</blockquote>
+        </div>
+        <a href="/pages/contact" class="btn btn-primary btn-lg" style="margin-top: 24px;">Connect With Us →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.story-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 70px;
+  align-items: center;
+}
+.story-img-stack { position: relative; padding-bottom: 40px; }
+.story-img-1 {
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  aspect-ratio: 4/5;
+}
+.story-img-1 img { width: 100%; height: 100%; object-fit: cover; }
+.story-img-2 {
+  position: absolute;
+  bottom: 0;
+  right: -30px;
+  width: 170px;
+  height: 170px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 4px solid var(--cream);
+  box-shadow: var(--shadow-md);
+}
+.story-img-2 img { width: 100%; height: 100%; object-fit: cover; }
+.story-leaf-deco {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  font-size: 70px;
+  opacity: 0.1;
+  transform: rotate(-15deg);
+  animation: leafSway 6s ease-in-out infinite;
+  pointer-events: none;
+}
+.story-text p {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 16px;
+  font-family: 'Poppins', sans-serif;
+}
+.story-text strong { color: var(--green-dark); font-weight: 700; }
+.story-highlight {
+  background: var(--green-light);
+  border-left: 4px solid var(--green-dark);
+  border-radius: 0 12px 12px 0;
+  padding: 20px 24px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 8px;
+}
+.highlight-icon { font-size: 24px; flex-shrink: 0; }
+.story-highlight blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--green-dark);
+  margin: 0;
+  line-height: 1.4;
+}
+@media (max-width: 900px) {
+  .story-layout { grid-template-columns: 1fr; }
+  .story-visual { display: none; }
+}
+</style>

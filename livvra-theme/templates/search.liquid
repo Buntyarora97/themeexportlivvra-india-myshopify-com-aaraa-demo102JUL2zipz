@@ -1,0 +1,66 @@
+<section class="search-results-section section section-cream">
+  <div class="container">
+    <div class="section-header" data-animate="fade-up">
+      <h1 class="section-title">Search <span>Results</span></h1>
+      {% if search.performed %}
+        <p class="section-subtitle">
+          {% if search.results_count == 0 %}
+            No results found for "<strong>{{ search.terms }}</strong>". Try a different search.
+          {% else %}
+            Showing {{ search.results_count }} results for "<strong>{{ search.terms }}</strong>"
+          {% endif %}
+        </p>
+      {% endif %}
+    </div>
+
+    <!-- Search Form -->
+    <div class="search-form-main" data-animate="fade-up" style="max-width: 600px; margin: 0 auto 48px;">
+      <form action="/search" method="get" class="search-form-wrap">
+        <input type="text" name="q" value="{{ search.terms }}" placeholder="Search for products..."
+               style="flex: 1; border: 2px solid var(--border); border-radius: 12px 0 0 12px; padding: 14px 16px; font-family: 'Poppins', sans-serif; font-size: 15px; outline: none;">
+        <button type="submit" class="btn btn-primary" style="border-radius: 0 12px 12px 0; padding: 14px 24px;">
+          Search
+        </button>
+      </form>
+    </div>
+
+    {% if search.performed %}
+      {% if search.results_count > 0 %}
+        <div class="grid-4 stagger-children">
+          {% for item in search.results %}
+            {% if item.object_type == 'product' %}
+              <div class="product-card" data-animate="fade-up" data-delay="{{ forloop.index | times: 100 | modulo: 500 }}">
+                <div class="product-card-img">
+                  <a href="{{ item.url }}">
+                    {% if item.featured_image %}
+                      <img src="{{ item.featured_image | img_url: '500x' }}" alt="{{ item.title }}" loading="lazy">
+                    {% else %}
+                      <img src="https://images.unsplash.com/photo-1609205807107-a9cf2a65b2e3?w=500&q=80" alt="{{ item.title }}" loading="lazy">
+                    {% endif %}
+                  </a>
+                </div>
+                <div class="product-card-body">
+                  <p class="product-card-category">{{ item.type }}</p>
+                  <a href="{{ item.url }}"><h3 class="product-card-title">{{ item.title }}</h3></a>
+                  <div class="product-card-price">
+                    <span class="price-current">{{ item.price | money }}</span>
+                  </div>
+                  <a href="{{ item.url }}" class="btn-add-cart">View Product →</a>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div style="text-align: center; padding: 60px 20px;">
+          <div style="font-size: 60px; margin-bottom: 16px;">🔍</div>
+          <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 28px; margin-bottom: 10px;">No results found</h2>
+          <p style="color: var(--text-secondary); font-family: 'Poppins', sans-serif; margin-bottom: 28px;">
+            Try searching for "shilajit", "protein", "kumkumadi", or "nabhyam"
+          </p>
+          <a href="/collections/all" class="btn btn-primary btn-lg">Browse All Products →</a>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>

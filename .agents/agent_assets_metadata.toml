@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "LyQhXB_Ft2mJlZktil8tZ"
+uri = "file://livvra-theme.zip"
+type = "unspecified"
+title = "LIVVRA Shopify Theme — Upload Ready"

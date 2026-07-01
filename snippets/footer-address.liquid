@@ -1,0 +1,52 @@
+<div class="{{ footer_column_alignment}} footer-toggle">
+{% if block.settings.title != blank  and section.settings.show_footer_title %}        
+<h5 class="footer__title ">{{ block.settings.title}}</h5> 
+{% endif %}
+
+{% if block.settings.footer_address != blank or  block.settings.footer_contact_no != blank or  block.settings.office_hours != blank  or block.settings.footer_contact_link != blank or block.settings.footer_contact_id != blank %}
+<ul class="contact-info {% unless block.settings.enable_address_icons %}without_icons{% endunless %}">
+  {% if block.settings.footer_address != blank %}
+  <li class="address">         
+    <address> {% if block.settings.enable_address_icons %}<i class="fa fa-home"></i>{% endif %}{{ block.settings.footer_address }}</address>
+  </li>
+  {% endif %}  
+  {% if block.settings.footer_contact_no != blank %}
+  <li class="contact-phone">    
+   <a href="tel:{{ block.settings.footer_contact_no}}">  {% if block.settings.enable_address_icons %}<i class="fa fa-phone"></i>{% endif %}{{ block.settings.footer_contact_no }} </a>   
+  </li>
+  {% endif %}
+
+  {% if block.settings.office_hours != blank %}
+  <li class="office-hours">
+    {% if block.settings.enable_address_icons %}<i class="fa fa-clock-o"></i>{% endif %}{{ block.settings.office_hours }}
+  </li>
+  {% endif %}
+
+  {% if block.settings.footer_contact_id != blank %}
+  <li class="office-mail">
+    <a href="mailto:{{ block.settings.footer_contact_id}}">
+      {% if block.settings.enable_address_icons %}<i class="fa fa-envelope"></i>{% endif %}{{ block.settings.footer_contact_id }}</a>     
+  </li>
+  {% endif %}
+</ul>
+{% endif %}       
+
+{% if section.settings.social_placement == 'with_address'  and section.settings.show_social %}   
+{% include 'social-links' %}
+{% endif %}
+  
+  {% if section.settings.show_payment_icons  and  section.settings.payment_placement == 'with_address' %}
+  {% unless shop.enabled_payment_types == empty %}
+  <div class="footer__payment-icons grid__item wide--one-third post-large--one-third large--one-third medium--one-whole">
+    <ul class="dt-sc-list-inline payment-icons">
+      {% for type in shop.enabled_payment_types %}
+      <li class="icon--payment">
+        {{ type | payment_type_svg_tag }}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endunless %}
+  {% endif %}
+
+</div>

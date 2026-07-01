@@ -1,0 +1,69 @@
+{% comment %}
+  Product Card Snippet
+  Usage: {% render 'product-card', product: product %}
+{% endcomment %}
+
+<div class="product-card">
+  <div class="product-card-img">
+    <a href="{{ product.url }}">
+      {% if product.featured_image %}
+        <img src="{{ product.featured_image | img_url: '500x' }}" 
+             alt="{{ product.featured_image.alt | default: product.title }}"
+             loading="lazy">
+      {% else %}
+        <img src="https://images.unsplash.com/photo-1609205807107-a9cf2a65b2e3?w=500&q=80" 
+             alt="{{ product.title }}" loading="lazy">
+      {% endif %}
+    </a>
+    <div class="product-card-badge">
+      {% if product.compare_at_price > product.price %}
+        <span class="badge badge-sale">
+          {{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}% OFF
+        </span>
+      {% endif %}
+      {% if product.tags contains 'bestseller' %}
+        <span class="badge badge-bestseller">Bestseller</span>
+      {% endif %}
+      {% if product.tags contains 'new' %}
+        <span class="badge badge-new">New</span>
+      {% endif %}
+    </div>
+    <div class="product-card-actions">
+      <button class="card-action-btn" 
+              title="Wishlist"
+              onclick="event.preventDefault()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="product-card-body">
+    <p class="product-card-category">{{ product.type | default: 'Ayurvedic' }}</p>
+    <a href="{{ product.url }}">
+      <h3 class="product-card-title">{{ product.title }}</h3>
+    </a>
+    <div class="product-card-rating">
+      <span class="stars">★★★★★</span>
+      <span class="rating-count">Reviews</span>
+    </div>
+    <div class="product-card-price">
+      <span class="price-current">{{ product.price | money }}</span>
+      {% if product.compare_at_price > product.price %}
+        <span class="price-original">{{ product.compare_at_price | money }}</span>
+        <span class="price-discount">
+          {{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}% OFF
+        </span>
+      {% endif %}
+    </div>
+    {% if product.available %}
+      <button class="btn-add-cart" onclick="addToCartAjax({{ product.selected_or_first_available_variant.id }}, 1)">
+        Add to Cart
+      </button>
+    {% else %}
+      <button class="btn-add-cart" style="background: #ccc; cursor: not-allowed;" disabled>
+        Sold Out
+      </button>
+    {% endif %}
+  </div>
+</div>

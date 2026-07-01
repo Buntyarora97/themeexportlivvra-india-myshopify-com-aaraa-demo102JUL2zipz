@@ -1,0 +1,44 @@
+
+{{ 'handlebars.min.js' | asset_url | script_tag }}
+
+
+{{ 'dt-theme.js' | asset_url | script_tag }}     
+<script src="{{ 'lazysizes.js' | asset_url }}" async="async"></script>
+{% if template contains 'article' or template contains 'product' %}
+{% if settings.social_sharing_blog or settings.social_sharing_products %}
+{{ 'social-buttons.js' | asset_url | script_tag }}
+{% endif %}
+{% endif %}
+
+
+
+<script src="{{ 'dT_main.js' | asset_url }}" defer="defer"></script>  
+<script src="{{ 'dT_main_app.js' | asset_url }}" defer="defer"></script>              
+<script src="{{ 'dT_bundle_base.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'dT_bundle.js' | asset_url }}" defer="defer"></script>    
+<script src="{{ 'wish_list.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'compare_list.js' | asset_url }}" defer="defer"></script>
+
+<script src="{{ 'wow.js' | asset_url }}"></script>
+
+{% include 'ajax-cart-template' %}         
+
+<script>
+  Handlebars.registerHelper('formatPrice', function (aString) {
+    return new Handlebars.SafeString(aString);
+  });
+
+  $(document).ready(function () {  
+    if ($('#shipping-calculator select').data('select2')) {
+      $("#shipping-calculator select").select2('destroy'); 
+    } 
+
+    if ($('.dT_bundleSelector select').data('select2')) {
+      $(".dT_bundleSelector select").select2('destroy'); 
+    } 
+
+    {% unless template contains 'customers' or template contains 'cart' %}
+    $('select').select2({  minimumResultsForSearch: Infinity, theme: "classic" });
+    {% endunless %}
+  });   
+</script>

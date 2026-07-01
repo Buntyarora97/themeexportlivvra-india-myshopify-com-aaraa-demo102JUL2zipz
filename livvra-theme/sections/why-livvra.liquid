@@ -1,0 +1,195 @@
+<section class="why-livvra section" style="background: linear-gradient(135deg, #0D4A2D 0%, #1a6b42 60%, #0D4A2D 100%); position: relative; overflow: hidden;">
+  <!-- Background decorative elements -->
+  <div class="wl-bg-leaf wl-leaf1">🌿</div>
+  <div class="wl-bg-leaf wl-leaf2">🍃</div>
+  <div class="wl-bg-leaf wl-leaf3">🌱</div>
+
+  <div class="container" style="position: relative; z-index: 2;">
+    <div class="section-header" data-animate="fade-up">
+      <span class="section-label" style="background: rgba(201,168,76,0.2); color: #C9A84C; border: 1px solid rgba(201,168,76,0.4);">Why Choose Us</span>
+      <h2 class="section-title section-title-white">Why <span style="color: #C9A84C;">LIVVRA</span>?</h2>
+      <div class="divider">
+        <div class="divider-line" style="background: rgba(201,168,76,0.5);"></div>
+        <span class="divider-icon" style="color: #C9A84C;">✦</span>
+        <div class="divider-line" style="background: rgba(201,168,76,0.5);"></div>
+      </div>
+      <p class="section-subtitle section-subtitle-white">We blend ancient Ayurvedic wisdom with modern science to deliver products you can truly trust</p>
+    </div>
+
+    <div class="why-grid stagger-children">
+      <div class="why-card" data-animate="fade-up" data-delay="100">
+        <div class="why-icon-wrap">
+          <div class="why-icon">🌿</div>
+        </div>
+        <h3>100% Natural Ingredients</h3>
+        <p>Every ingredient is sourced from nature — no synthetic additives, no harmful chemicals, just pure Ayurvedic goodness.</p>
+      </div>
+      <div class="why-card" data-animate="fade-up" data-delay="200">
+        <div class="why-icon-wrap">
+          <div class="why-icon">🔬</div>
+        </div>
+        <h3>Science-Backed Formulas</h3>
+        <p>Traditional herbs combined with modern research for formulations that are both ancient and effective.</p>
+      </div>
+      <div class="why-card" data-animate="fade-up" data-delay="300">
+        <div class="why-icon-wrap">
+          <div class="why-icon">✅</div>
+        </div>
+        <h3>FSSAI & GMP Certified</h3>
+        <p>All our products are certified by FSSAI and manufactured in GMP-compliant facilities for guaranteed quality.</p>
+      </div>
+      <div class="why-card" data-animate="fade-up" data-delay="400">
+        <div class="why-icon-wrap">
+          <div class="why-icon">🚀</div>
+        </div>
+        <h3>Proven Results</h3>
+        <p>50,000+ happy customers across India trust LIVVRA for real, visible results backed by authentic reviews.</p>
+      </div>
+      <div class="why-card" data-animate="fade-up" data-delay="500">
+        <div class="why-icon-wrap">
+          <div class="why-icon">💰</div>
+        </div>
+        <h3>Best Value for Money</h3>
+        <p>Premium quality at honest prices. We cut out middlemen to give you the best deal — always 30–40% off MRP.</p>
+      </div>
+      <div class="why-card" data-animate="fade-up" data-delay="600">
+        <div class="why-icon-wrap">
+          <div class="why-icon">🤝</div>
+        </div>
+        <h3>Dedicated Support</h3>
+        <p>Our wellness experts are available 9 AM – 9 PM for personalized product guidance and support via WhatsApp.</p>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row" data-animate="fade-up">
+      <div class="stat-item">
+        <span class="stat-number" data-count="50000">50K+</span>
+        <span class="stat-label">Happy Customers</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="10">10+</span>
+        <span class="stat-label">Premium Products</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number">5000+</span>
+        <span class="stat-label">Years of Ayurveda</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number">4.9★</span>
+        <span class="stat-label">Average Rating</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.wl-bg-leaf {
+  position: absolute;
+  font-size: 120px;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 1;
+}
+.wl-leaf1 { top: -20px; left: -20px; transform: rotate(-30deg); }
+.wl-leaf2 { bottom: 40px; right: -20px; transform: rotate(30deg); font-size: 160px; }
+.wl-leaf3 { top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 300px; }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 60px;
+}
+.why-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  cursor: default;
+}
+.why-card:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+.why-icon-wrap {
+  width: 70px;
+  height: 70px;
+  background: rgba(201,168,76,0.15);
+  border: 2px solid rgba(201,168,76,0.3);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  transition: all 0.3s;
+}
+.why-card:hover .why-icon-wrap {
+  background: rgba(201,168,76,0.25);
+  border-color: rgba(201,168,76,0.6);
+}
+.why-icon { font-size: 32px; }
+.why-card h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 10px;
+}
+.why-card p {
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.6;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+.stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 24px;
+  padding: 36px 0;
+}
+.stat-item {
+  flex: 1;
+  text-align: center;
+  padding: 0 40px;
+}
+.stat-number {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 46px;
+  font-weight: 700;
+  color: #C9A84C;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+}
+.stat-divider {
+  width: 1px;
+  height: 60px;
+  background: rgba(255,255,255,0.15);
+}
+@media (max-width: 900px) {
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-row { flex-wrap: wrap; gap: 20px; padding: 24px; }
+  .stat-item { flex: 0 0 40%; padding: 0 20px; }
+  .stat-divider { display: none; }
+}
+@media (max-width: 640px) {
+  .why-grid { grid-template-columns: 1fr; }
+}
+</style>

@@ -1,0 +1,136 @@
+<section class="about-cta-section section section-cream">
+  <div class="container">
+    <div class="about-cta-wrap" data-animate="scale">
+      <div class="about-cta-bg"></div>
+      <div class="about-cta-content">
+        <span class="section-label">Start Your Journey</span>
+        <h2 class="section-title">Ready to Experience <span>LIVVRA</span>?</h2>
+        <p class="section-subtitle">Join 50,000+ Indians who have transformed their wellness with authentic Ayurveda. Your journey to holistic health begins here.</p>
+
+        <div class="cta-offers">
+          <div class="cta-offer">
+            <span>🎁</span>
+            <div>
+              <strong>10% OFF</strong>
+              <span>First Order</span>
+            </div>
+          </div>
+          <div class="cta-offer">
+            <span>🚚</span>
+            <div>
+              <strong>Free Shipping</strong>
+              <span>Above ₹599</span>
+            </div>
+          </div>
+          <div class="cta-offer">
+            <span>↩️</span>
+            <div>
+              <strong>7-Day</strong>
+              <span>Return Policy</span>
+            </div>
+          </div>
+          <div class="cta-offer">
+            <span>💬</span>
+            <div>
+              <strong>Expert Support</strong>
+              <span>Mon-Sat 9AM–9PM</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-buttons">
+          <a href="/collections/all" class="btn btn-primary btn-lg">Shop All Products →</a>
+          <a href="https://wa.me/919999999999" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
+            💬 Get Free Consultation
+          </a>
+        </div>
+
+        <div class="cta-code-box">
+          <span>Use code:</span>
+          <strong class="promo-code" id="promoCode">LIVVRA10</strong>
+          <button class="copy-btn" onclick="navigator.clipboard.writeText('LIVVRA10'); this.textContent='✓ Copied!'; setTimeout(()=>this.textContent='Copy',2000)">Copy</button>
+          <span>for 10% OFF your first order!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about-cta-wrap {
+  background: linear-gradient(135deg, #0D4A2D 0%, #1a6b42 50%, #0a3d24 100%);
+  border-radius: 32px;
+  padding: 80px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.about-cta-bg {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 80%, rgba(201,168,76,0.15), transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05), transparent 40%);
+  pointer-events: none;
+}
+.about-cta-content { position: relative; z-index: 2; }
+.about-cta-wrap .section-title { color: #fff; }
+.about-cta-wrap .section-subtitle { color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto 40px; }
+.cta-offers {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+.cta-offer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 14px 20px;
+  backdrop-filter: blur(4px);
+}
+.cta-offer > span { font-size: 26px; }
+.cta-offer strong { display: block; font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; color: #C9A84C; line-height: 1; }
+.cta-offer > div > span { font-size: 12px; color: rgba(255,255,255,0.7); font-family: 'Poppins', sans-serif; }
+.cta-buttons { display: flex; gap: 14px; justify-content: center; margin-bottom: 28px; flex-wrap: wrap; }
+.cta-code-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.1);
+  border: 1px dashed rgba(201,168,76,0.6);
+  border-radius: 50px;
+  padding: 12px 24px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  font-family: 'Poppins', sans-serif;
+}
+.promo-code {
+  font-family: monospace;
+  font-size: 18px;
+  font-weight: 900;
+  color: #C9A84C;
+  letter-spacing: 0.1em;
+}
+.copy-btn {
+  background: #C9A84C;
+  color: #fff;
+  border: none;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.2s;
+}
+.copy-btn:hover { background: #b8952f; }
+@media (max-width: 768px) {
+  .about-cta-wrap { padding: 48px 24px; }
+  .cta-offers { gap: 14px; }
+  .cta-buttons { flex-direction: column; align-items: center; }
+}
+</style>

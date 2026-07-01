@@ -1,0 +1,466 @@
+<header class="site-header" id="siteHeader">
+  <div class="header-inner container">
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- Logo -->
+    <div class="header-logo">
+      <a href="/" class="logo-link">
+        <div class="logo-mark">
+          <svg viewBox="0 0 60 60" width="50" height="50">
+            <circle cx="30" cy="30" r="28" fill="#0D4A2D" opacity="0.1"/>
+            <path d="M30 8 C30 8, 20 20, 20 32 C20 44, 30 52, 30 52 C30 52, 40 44, 40 32 C40 20, 30 8, 30 8Z" fill="#0D4A2D"/>
+            <path d="M18 28 C18 28, 25 25, 30 30 C35 25, 42 28, 42 28" stroke="#C9A84C" stroke-width="2" fill="none"/>
+            <circle cx="30" cy="30" r="3" fill="#C9A84C"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">LIVVRA</span>
+          <span class="logo-sub">Ayurvedic Wellness</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="header-nav" id="headerNav">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="/" class="nav-link {% if template == 'index' %}active{% endif %}">Home</a></li>
+        <li class="nav-item has-dropdown">
+          <a href="/collections/all" class="nav-link">Products <span class="nav-arrow">▾</span></a>
+          <div class="mega-menu">
+            <div class="mega-menu-inner container">
+              <div class="mega-col">
+                <h4 class="mega-heading">Categories</h4>
+                <ul>
+                  <li><a href="/collections/beauty-skincare">💄 Beauty & Skincare</a></li>
+                  <li><a href="/collections/wellness">🌿 Wellness & Vitality</a></li>
+                  <li><a href="/collections/protein-supplements">💪 Protein & Fitness</a></li>
+                  <li><a href="/collections/blood-sugar">🍃 Blood Sugar Support</a></li>
+                  <li><a href="/collections/combo-packs">🎁 Combo Packs</a></li>
+                </ul>
+              </div>
+              <div class="mega-col">
+                <h4 class="mega-heading">Featured</h4>
+                <ul>
+                  <li><a href="/products/kumkumadi-beauty-oil">✨ Kumkumadi Beauty Oil</a></li>
+                  <li><a href="/products/livvra-gold-shilajit-resin">⚡ Gold Shilajit Resin</a></li>
+                  <li><a href="/products/livvra-nabhyam-amrit-oil">🌸 Nabhyam Amrit Oil</a></li>
+                  <li><a href="/products/livvra-dy-b-fuel-ras">🌱 Dy-B-Fuel Ras</a></li>
+                  <li><a href="/products/livvra-yeast-protein-chocolate">🍫 Yeast Protein</a></li>
+                </ul>
+              </div>
+              <div class="mega-col mega-promo">
+                <div class="mega-promo-card">
+                  <p class="promo-tag">BESTSELLER</p>
+                  <h3>Gold Shilajit Resin</h3>
+                  <p>75% Fulvic Acid · Swarn Bhasma</p>
+                  <a href="/products/livvra-gold-shilajit-resin" class="btn-promo">Shop Now →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item"><a href="/pages/about-us" class="nav-link">About Us</a></li>
+        <li class="nav-item"><a href="/blogs/news" class="nav-link">Blog</a></li>
+        <li class="nav-item"><a href="/pages/contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="header-actions">
+      <button class="header-icon search-toggle" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+          <circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </button>
+      <a href="/account" class="header-icon" aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+      </a>
+      <a href="/cart" class="header-icon cart-icon" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span class="cart-count">{{ cart.item_count }}</span>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul class="mobile-nav-list">
+      <li><a href="/">Home</a></li>
+      <li><a href="/collections/all">All Products</a></li>
+      <li class="mobile-sub">
+        <span class="mobile-sub-toggle">Categories ▾</span>
+        <ul class="mobile-sub-list">
+          <li><a href="/collections/beauty-skincare">Beauty & Skincare</a></li>
+          <li><a href="/collections/wellness">Wellness & Vitality</a></li>
+          <li><a href="/collections/protein-supplements">Protein & Fitness</a></li>
+          <li><a href="/collections/blood-sugar">Blood Sugar Support</a></li>
+          <li><a href="/collections/combo-packs">Combo Packs</a></li>
+        </ul>
+      </li>
+      <li><a href="/pages/about-us">About Us</a></li>
+      <li><a href="/blogs/news">Blog</a></li>
+      <li><a href="/pages/contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- Search Overlay -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <form action="/search" method="get">
+      <input type="text" name="q" placeholder="Search products... e.g. Shilajit, Protein..." autocomplete="off" id="searchInput">
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
+          <circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </button>
+    </form>
+    <button class="search-close" id="searchClose" aria-label="Close search">✕</button>
+    <div class="search-suggestions">
+      <p>Popular Searches:</p>
+      <div class="search-tags">
+        <a href="/search?q=shilajit">Shilajit</a>
+        <a href="/search?q=kumkumadi">Kumkumadi Oil</a>
+        <a href="/search?q=protein">Yeast Protein</a>
+        <a href="/search?q=nabhyam">Nabhyam Oil</a>
+        <a href="/search?q=blood+sugar">Blood Sugar</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: #fff;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+.site-header.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.12); }
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  gap: 20px;
+}
+.header-logo { flex-shrink: 0; }
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.logo-text { display: flex; flex-direction: column; }
+.logo-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #0D4A2D;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+.logo-sub {
+  font-family: 'Poppins', sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  color: #C9A84C;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.header-nav { flex: 1; display: flex; justify-content: center; }
+.nav-list { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; }
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1a1a1a;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+.nav-link:hover, .nav-link.active {
+  color: #0D4A2D;
+  background: rgba(13,74,45,0.07);
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 4px; left: 14px; right: 14px;
+  height: 2px;
+  background: #C9A84C;
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+  border-radius: 2px;
+}
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+.nav-item.has-dropdown { position: relative; }
+.mega-menu {
+  position: fixed;
+  top: auto;
+  left: 0;
+  right: 0;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  border-top: 3px solid #0D4A2D;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  z-index: 998;
+}
+.nav-item.has-dropdown:hover .mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.mega-menu-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  padding: 40px 20px;
+}
+.mega-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0D4A2D;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #C9A84C;
+}
+.mega-col ul { list-style: none; padding: 0; margin: 0; }
+.mega-col ul li { margin-bottom: 10px; }
+.mega-col ul li a {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  color: #333;
+  text-decoration: none;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mega-col ul li a:hover { color: #0D4A2D; transform: translateX(4px); }
+.mega-promo-card {
+  background: linear-gradient(135deg, #0D4A2D, #1a6b42);
+  color: #fff;
+  border-radius: 16px;
+  padding: 28px;
+  height: 100%;
+}
+.promo-tag {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: #C9A84C;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.mega-promo-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.mega-promo-card p { font-size: 12.5px; opacity: 0.85; margin-bottom: 20px; }
+.btn-promo {
+  display: inline-block;
+  background: #C9A84C;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.btn-promo:hover { background: #b8952f; }
+.header-actions { display: flex; align-items: center; gap: 4px; }
+.header-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333;
+  text-decoration: none;
+  transition: all 0.2s;
+  position: relative;
+}
+.header-icon:hover { background: rgba(13,74,45,0.08); color: #0D4A2D; }
+.cart-count {
+  position: absolute;
+  top: 5px; right: 5px;
+  background: #C9A84C;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+}
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+.mobile-menu-toggle span {
+  display: block;
+  width: 24px; height: 2px;
+  background: #0D4A2D;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.mobile-menu {
+  display: none;
+  background: #fff;
+  border-top: 1px solid #eee;
+  padding: 20px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.mobile-menu.open { display: block; max-height: 600px; }
+.mobile-nav-list { list-style: none; padding: 0; margin: 0; }
+.mobile-nav-list li { border-bottom: 1px solid #f0f0f0; }
+.mobile-nav-list li a {
+  display: block;
+  padding: 14px 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #1a1a1a;
+  text-decoration: none;
+}
+.mobile-sub-toggle {
+  display: block;
+  padding: 14px 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+.mobile-sub-list {
+  display: none;
+  list-style: none;
+  padding: 0 0 0 16px;
+  margin: 0;
+  background: #f9f9f9;
+}
+.mobile-sub-list.open { display: block; }
+.mobile-sub-list li a {
+  font-size: 13px;
+  color: #555;
+  padding: 10px 0;
+}
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 10000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 80px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+}
+.search-overlay.open { opacity: 1; visibility: visible; }
+.search-box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 30px;
+  width: 90%;
+  max-width: 600px;
+  position: relative;
+  animation: slideDown 0.3s ease;
+}
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.search-box form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border: 2px solid #0D4A2D;
+  border-radius: 12px;
+  padding: 4px 4px 4px 16px;
+  margin-bottom: 20px;
+}
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  color: #1a1a1a;
+}
+.search-box button[type="submit"] {
+  background: #0D4A2D;
+  border: none;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.search-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: #f5f5f5;
+  border: none;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.search-suggestions p { font-size: 12px; color: #777; margin-bottom: 10px; font-family: 'Poppins', sans-serif; }
+.search-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.search-tags a {
+  background: #f0f7f3;
+  color: #0D4A2D;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  text-decoration: none;
+  border: 1px solid #c3dece;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.2s;
+}
+.search-tags a:hover { background: #0D4A2D; color: #fff; }
+@media (max-width: 900px) {
+  .header-nav { display: none; }
+  .mobile-menu-toggle { display: flex; }
+}
+</style>

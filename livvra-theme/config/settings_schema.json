@@ -1,0 +1,119 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "LIVVRA Ayurvedic Theme",
+    "theme_version": "1.0.0",
+    "theme_author": "LIVVRA India",
+    "theme_documentation_url": "https://livvraindia.com",
+    "theme_support_url": "https://livvraindia.com/pages/contact"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary Brand Color",
+        "default": "#0D4A2D"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent / Gold Color",
+        "default": "#C9A84C"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background Color",
+        "default": "#FDF6E3"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Body Text Color",
+        "default": "#1a1a1a"
+      }
+    ]
+  },
+  {
+    "name": "Brand Info",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Brand Name",
+        "default": "LIVVRA"
+      },
+      {
+        "type": "text",
+        "id": "brand_tagline",
+        "label": "Brand Tagline",
+        "default": "Ancient Wisdom. Modern Science. Real Results."
+      },
+      {
+        "type": "text",
+        "id": "phone_number",
+        "label": "Phone Number",
+        "default": "+91-9999999999"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp Number",
+        "default": "919999999999"
+      },
+      {
+        "type": "text",
+        "id": "email_address",
+        "label": "Email Address",
+        "default": "hello@livvraindia.com"
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram URL",
+        "default": "https://www.instagram.com/livvra_india"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook URL",
+        "default": "https://www.facebook.com/livvraindia"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube URL",
+        "default": "https://www.youtube.com/@livvraindia"
+      },
+      {
+        "type": "url",
+        "id": "social_whatsapp",
+        "label": "WhatsApp URL"
+      }
+    ]
+  },
+  {
+    "name": "Announcement Bar",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "announcement_show",
+        "label": "Show Announcement Bar",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Announcement Message",
+        "default": "Free Shipping on Orders Above ₹599 | Use LIVVRA10 for 10% OFF"
+      }
+    ]
+  }
+]

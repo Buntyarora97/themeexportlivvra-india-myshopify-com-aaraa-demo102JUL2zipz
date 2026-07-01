@@ -1,0 +1,172 @@
+<section class="article-hero" style="background: linear-gradient(135deg, #0D4A2D 0%, #1a6b42 100%); padding: 60px 0 50px;">
+  <div class="container" style="text-align: center; color: #fff;">
+    <a href="/blogs/news" style="color: rgba(255,255,255,0.6); font-family: 'Poppins', sans-serif; font-size: 13px; text-decoration: none;">← Back to Blog</a>
+    <div class="blog-category-tag" style="margin: 16px auto; display: inline-block; background: rgba(201,168,76,0.2); color: #C9A84C; border: 1px solid rgba(201,168,76,0.4);">
+      {{ article.tags.first | default: 'Wellness' }}
+    </div>
+    <h1 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 5vw, 52px); font-weight: 700; color: #fff; margin: 12px 0 16px; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.1;">{{ article.title }}</h1>
+    <div style="display: flex; gap: 20px; justify-content: center; font-family: 'Poppins', sans-serif; font-size: 13px; color: rgba(255,255,255,0.65); flex-wrap: wrap;">
+      <span>✍️ {{ article.author }}</span>
+      <span>📅 {{ article.published_at | date: "%B %d, %Y" }}</span>
+      <span>⏱️ {{ article.content | strip_html | split: ' ' | size | divided_by: 200 | plus: 1 }} min read</span>
+    </div>
+  </div>
+</section>
+
+<section class="article-main section section-white">
+  <div class="container-sm">
+    <div class="article-layout">
+      <!-- Main Content -->
+      <article class="article-content" data-animate="fade-up">
+        {% if article.image %}
+          <div class="article-featured-img">
+            <img src="{{ article.image | img_url: '1200x' }}" alt="{{ article.title }}">
+          </div>
+        {% else %}
+          <div class="article-featured-img">
+            <img src="https://images.unsplash.com/photo-1509909756405-be0199881695?w=1200&q=85" alt="{{ article.title }}">
+          </div>
+        {% endif %}
+
+        <div class="article-body">
+          {{ article.content }}
+        </div>
+
+        <!-- Tags -->
+        {% if article.tags.size > 0 %}
+        <div class="article-tags">
+          <strong>Tags:</strong>
+          {% for tag in article.tags %}
+            <a href="/blogs/news/tagged/{{ tag | handle }}" class="article-tag">{{ tag }}</a>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Share -->
+        <div class="article-share">
+          <strong>Share this article:</strong>
+          <div class="share-btns">
+            <a href="https://www.facebook.com/sharer/sharer.php?u={{ shop.url }}{{ article.url }}" target="_blank" class="share-btn fb">Facebook</a>
+            <a href="https://twitter.com/intent/tweet?url={{ shop.url }}{{ article.url }}&text={{ article.title | url_encode }}" target="_blank" class="share-btn tw">Twitter</a>
+            <a href="https://wa.me/?text={{ article.title | url_encode }}%20{{ shop.url }}{{ article.url }}" target="_blank" class="share-btn wa">WhatsApp</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sidebar -->
+      <aside class="article-sidebar" data-animate="fade-right">
+        <!-- Author Box -->
+        <div class="sidebar-widget">
+          <h4>Written By</h4>
+          <div class="author-box">
+            <div class="author-avatar">{{ article.author | slice: 0, 1 }}</div>
+            <div>
+              <strong class="author-name">{{ article.author }}</strong>
+              <p>LIVVRA Wellness Expert</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product CTA -->
+        <div class="sidebar-widget sidebar-product-cta">
+          <h4>Featured Product</h4>
+          <div class="sidebar-product">
+            <img src="https://images.unsplash.com/photo-1609205807107-a9cf2a65b2e3?w=300&q=80" alt="Gold Shilajit">
+            <div>
+              <strong>Gold Shilajit Resin</strong>
+              <span>75% Fulvic Acid · 20g</span>
+              <div class="sidebar-price">₹1,299 <del style="font-size: 12px; color: #999;">₹1,999</del></div>
+            </div>
+          </div>
+          <a href="/products/livvra-gold-shilajit-resin" class="btn btn-primary btn-full btn-sm" style="margin-top: 12px;">Shop Now →</a>
+        </div>
+
+        <!-- Recent Posts -->
+        <div class="sidebar-widget">
+          <h4>More Articles</h4>
+          <div class="sidebar-posts">
+            {% for post in blog.articles limit: 4 %}
+              {% unless post.handle == article.handle %}
+              <a href="{{ post.url }}" class="sidebar-post">
+                <div class="sidebar-post-img">
+                  {% if post.image %}
+                    <img src="{{ post.image | img_url: '100x' }}" alt="{{ post.title }}">
+                  {% else %}
+                    <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=100&q=80" alt="{{ post.title }}">
+                  {% endif %}
+                </div>
+                <div>
+                  <p>{{ post.title | truncate: 60 }}</p>
+                  <span>{{ post.published_at | date: "%b %d" }}</span>
+                </div>
+              </a>
+              {% endunless %}
+            {% endfor %}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+.article-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 48px;
+  align-items: start;
+}
+.article-featured-img {
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 16/9;
+}
+.article-featured-img img { width: 100%; height: 100%; object-fit: cover; }
+.article-body { font-family: 'Poppins', sans-serif; font-size: 15px; line-height: 1.85; color: #333; }
+.article-body h2 { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: var(--green-dark); margin: 32px 0 16px; }
+.article-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--text-primary); margin: 24px 0 12px; }
+.article-body p { margin-bottom: 18px; }
+.article-body ul, .article-body ol { padding-left: 24px; margin-bottom: 18px; }
+.article-body li { margin-bottom: 8px; }
+.article-body strong { color: var(--green-dark); }
+.article-body blockquote {
+  border-left: 4px solid var(--gold);
+  padding: 16px 24px;
+  margin: 24px 0;
+  background: #fffbf0;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--text-secondary);
+  border-radius: 0 12px 12px 0;
+}
+.article-tags { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: 'Poppins', sans-serif; font-size: 13px; }
+.article-tag { background: var(--green-light); color: var(--green-dark); padding: 4px 12px; border-radius: 20px; text-decoration: none; font-size: 12px; font-weight: 600; }
+.article-share { margin-top: 24px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-family: 'Poppins', sans-serif; font-size: 13px; }
+.share-btns { display: flex; gap: 8px; }
+.share-btn { padding: 7px 16px; border-radius: 8px; font-size: 12.5px; font-weight: 600; text-decoration: none; color: #fff; font-family: 'Poppins', sans-serif; }
+.share-btn.fb { background: #1877F2; }
+.share-btn.tw { background: #1DA1F2; }
+.share-btn.wa { background: #25D366; }
+.sidebar-widget { background: #fff; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin-bottom: 20px; position: sticky; top: 100px; }
+.sidebar-widget h4 { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; margin: 0 0 16px; padding-bottom: 10px; border-bottom: 2px solid var(--border); }
+.author-box { display: flex; gap: 12px; align-items: center; }
+.author-avatar { width: 44px; height: 44px; background: var(--green-dark); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; flex-shrink: 0; }
+.author-name { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; display: block; margin-bottom: 2px; }
+.author-box p { font-size: 12px; color: var(--text-light); margin: 0; font-family: 'Poppins', sans-serif; }
+.sidebar-product-cta { background: linear-gradient(135deg, #f8fdf9, #e8f5ee); border-color: #c3dece; }
+.sidebar-product { display: flex; gap: 12px; margin-bottom: 4px; }
+.sidebar-product img { width: 70px; height: 70px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+.sidebar-product strong { display: block; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.sidebar-product span { font-size: 11px; color: var(--text-secondary); font-family: 'Poppins', sans-serif; }
+.sidebar-price { font-weight: 700; color: var(--green-dark); font-size: 16px; margin-top: 4px; font-family: 'Poppins', sans-serif; }
+.sidebar-posts { display: flex; flex-direction: column; gap: 12px; }
+.sidebar-post { display: flex; gap: 10px; align-items: center; text-decoration: none; color: inherit; transition: opacity 0.2s; }
+.sidebar-post:hover { opacity: 0.8; }
+.sidebar-post-img { width: 48px; height: 48px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+.sidebar-post-img img { width: 100%; height: 100%; object-fit: cover; }
+.sidebar-post p { font-size: 12.5px; font-weight: 600; color: var(--text-primary); margin: 0 0 2px; line-height: 1.3; font-family: 'Poppins', sans-serif; }
+.sidebar-post span { font-size: 11px; color: var(--text-light); font-family: 'Poppins', sans-serif; }
+@media (max-width: 900px) { .article-layout { grid-template-columns: 1fr; } .article-sidebar { display: none; } }
+</style>

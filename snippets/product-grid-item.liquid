@@ -1,0 +1,194 @@
+{% if template contains 'product' %}
+{% assign grid_item_width = '' %}
+{% endif %}
+{% unless current_collection == blank %}
+{% assign current_collection = collection %}
+{% endunless %}
+{% assign on_sale = false %}
+{% assign sale_text = 'products.product.sale' | t %}
+{% if product.compare_at_price > product.price %}
+{% assign on_sale = true %}
+{% endif %}
+{% assign sold_out = true %}
+{% assign sold_out_text = 'products.product.sold_out' | t %}
+{% if product.available %}
+{% assign sold_out = false %}
+{% endif %} 
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign featured_image = current_variant.featured_image | default: product.featured_image -%}
+
+{% assign productURL =  product.url | within: collection | append: '?view=quickview'  %}
+{% assign productURL =  "/products/" | append: product.handle | append: '?view=quickview'  %}
+{% capture product_form_config %}
+{
+"money_format": {{ shop.money_format | json }},
+"enable_history": true,
+"currency_switcher_enabled": {{ settings.display_currency | json }},
+"sold_out": {{ "products.product.sold_out" | t | json }},
+"button": {{ 'products.product.add_to_cart' | t | json }},
+"unavailable": {{ 'products.product.unavailable' | t | json }}
+}
+{% endcapture %}
+{% assign productVariantSize = product.variants | size %}   
+{% assign imageSize = 'master' %}
+
+<li class="{{ swiperSlideClass }} grid-item product-grid-item {% if sold_out %} sold-out{% endif %}{% if on_sale %} on-sale{% endif %} {{carousel}}" id="product-{{ product.id }}">
+  <div class="wow fadeIn products">
+    <div class="product-container">  
+      {% if settings.enable_timer %}
+      {% render 'deal-snippet', productID: product.id, product: product %} 
+      {% endif %}
+      <a href="{{ product.url | within: collection }}" class="grid-link product-group">            
+        {% unless sold_out %}
+        {% if on_sale and settings.collections_show_sale_circle %}
+        <div class="featured-tag">
+          <span class="badge badge--sale">          
+            <span class="gift-tag badge__text{% if sale_text.size > 7 %} badge__text--small{% endif %}">{{ 'products.product.sale' | t }}</span>
+          </span>
+        </div>
+        {% endif %}
+        {% endunless %}
+        {% if sold_out and settings.collections_show_sold_out_circle %}
+        <span class="badge badge--sold-out">
+          <span class="badge__text{% if sold_out_text.size > 9 %} badge__text--small{% endif %}">{{ 'products.product.sold_out' | t }}</span>
+        </span>
+        {% endif %} 
+        <div class="image_group">
+          <div class="ImageOverlayCa"></div>
+          {% if settings.secondary_image_use %}
+          {% if product.images.size > 1 %}
+          <div class="reveal"> 
+            <span class="product-additional">            
+              <img loading=lazy src="{{ 'loading.gif' | asset_url }}" data-src="{{ product.featured_image.src | img_url: '600x' }}" class="featured-image teaser lazyload" alt="{{ product.featured_image.alt | escape }}">            
+            </span>          
+            <img loading=lazy  src="{{ 'loading.gif' | asset_url }}" data-src="{{ product.images.last | product_img_url: '600x' }}" class="hidden-feature_img teaser lazyload" alt="{{ product.images.last.alt | escape }}" />
+          </div> 
+          {% else %}
+          <img loading=lazy src="{{ 'loading.gif' | asset_url }}" data-src="{{ product.featured_image.src | img_url: '600x' }}" class="featured-image teaser lazyload" alt="{{ product.featured_image.alt | escape }}">
+          {% endif %}
+          {% else %}
+          <img loading=lazy src="{{ 'loading.gif' | asset_url }}" data-src="{{ product.featured_image.src | img_url: '600x' }}" class="featured-image teaser lazyload" alt="{{ product.featured_image.alt | escape }}">        
+          {% endif %} 
+        </div>
+      </a>
+
+      <div class="product_right_tag  {% if on_sale %} offer_exist {% endif %}">
+        {% if on_sale %}{% render 'offer-price', product: current_variant %} {% endif %}         
+      </div>
+      <div class="ImageWrapper">        
+        <div class="product-button dt-sc_{{settings.product_button_style}} {{ settings.icon_alignment}}"> 
+           
+
+          <!-- {% if settings.enable_wishlist %}
+          {%- render 'button-wishlist', product: product -%}
+          {% endif %}        
+
+          {% if settings.enable_quick_view %}
+          <div>
+            <a data-url="{{productURL}}" 
+               class="product-thumb-full-quick-view popup-product quick-view-btn dt-sc-btn" 
+               href="{{ product.url | within: collection }}"
+               data-product-id="{{ product.id }}" 
+               data-slider-type="slider_gallery" 
+               data-effect="mfp-move-from-top"></a>
+          </div>
+          {% endif %}   -->
+ 
+
+           
+          <div class="btn-group">
+            
+           
+            {% if settings.enable_compare %}           
+            <div>
+              <dtx-compare><a href="javascript:void(0);" class="add-compare" data-product_handle="{{ product.handle }}">{{ 'products.compare.addToCompareList' | t }}</a></dtx-compare>
+            </div>  
+            {% endif %} 
+
+            {% if settings.enable_wishlist %}
+            {%- if product.handle != blank -%}
+            <div>
+              <dtx-wishlist><a href="javascript:void(0);" class="add-wishlist" data-product_handle="{{ product.handle }}">{{ 'products.wishlist.addToWishList' | t }}</a></dtx-wishlist>
+            </div>  
+            {% endif %}
+            {% endif %}
+            
+            
+            
+            
+            {% if settings.enable_add_cart %}            
+            {% unless settings.display_color_variant or settings.display_item_size %}
+                {% form 'product', product, data-product-form:product_form_config %}  
+                <input type="hidden" name="id" class="variant-push" value="{{ product.variants[0].id }}" /> 
+                <div class="dt-sc-btn-group">                                   
+                  {% if sold_out %}
+                  <button class="dt-sc-btn" disabled>
+                    {{ 'products.product.sold_out' | t }}
+                  </button>                   
+                  {% else %}
+                  <button type="submit" name="add" class="dT_AddToCart dt-sc-btn">
+                    {{ 'products.product.add_to_cart' | t }}
+                  </button> 
+                  {% endif %}                  
+                </div>
+                {% endform %}                     
+            {% endunless %}            
+            {% endif %}
+            
+          {% if settings.enable_quick_view %}
+          <div>
+            <a data-url="{{productURL}}" 
+               class="product-thumb-full-quick-view popup-product quick-view-btn dt-sc-btn" 
+               href="{{ product.url | within: collection }}"
+               data-product-id="{{ product.id }}" 
+               data-slider-type="slider_gallery" 
+               data-effect="mfp-move-from-top">
+            {{ 'products.product.quick_view' | t }}
+            </a>
+          </div>
+          {% endif %}  
+          </div	>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-detail {{ settings.item_aignment}}">
+      {% render 'new-label' , product: product %}   
+      {% if settings.display_vendor %}<p class="product-vendor"><span>{{ product.vendor }}</span></p>{% endif %}
+      <h4  class="grid-link__title"><a href="{{ product.url | within: collection }}">{{ product.title }}</a></h4>
+      {% if settings.product_review %}
+      <span class="shopify-product-reviews-badge spr-badge" data-id="{{ product.id }}"></span> 
+      {% endif %}             
+      <div class="grid-link__meta">
+        {% render 'product-price', variant: product %}  
+      </div>    
+      {% if settings.product_button_style == 'icon' %}
+      {% render 'variant-tag-color', product: product %}   
+      {% endif %}
+      {% if settings.truncated_description %}
+      <div class="product_desc grid_list">{{ product.description | strip_html | truncatewords: settings.excerpt_count }}</div>
+      {% endif %}      
+      {% if settings.display_color_variant != blank or settings.display_item_size != blank %}
+      {% form 'product', product, data-product-form:product_form_config %}  
+      {% unless settings.product_button_style == 'icon' %}
+      {% render 'variant-tag-color', product: product %}   
+      {% endunless %}
+      <input type="hidden" name="id" class="variant-push" value="{{ product.variants[0].id }}" /> 
+      <div class="dt-sc-btn-group">         
+        {% if settings.enable_add_cart %}       
+          {% if sold_out %}
+        <button class="dt-sc-btn">
+          {{ 'products.product.sold_out' | t }}
+        </button>         
+        {% else %}
+        <button type="submit" name="add" class="dT_AddToCart dt-sc-btn">
+          {{ 'products.product.add_to_cart' | t }}
+        </button> 
+        {% endif %}
+        {% endif %}          
+      </div>
+      {% endform %}         
+      {% endif %}
+    </div>
+  </div>  
+</li>

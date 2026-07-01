@@ -1,0 +1,386 @@
+{% assign margin = section.settings.margin | split: ',' %}
+{% assign margin_top = margin[0] %}
+{% assign margin_bottom = margin[1] %} 
+{% assign padding = section.settings.padding | split: ',' %}
+{% assign padding_top = padding[0] %}
+{% assign padding_bottom = padding[1] %} 
+
+{% if section.settings.enable_overlay %}
+{% assign section_overlay = 'dt-sc-overlay' %}
+{% endif %}
+
+{% if section.settings.show_background_image %}
+{% assign lazyScript = "lazyload" %}
+{% endif %}
+<div class="dt-sc-section-wrapper {{ section.settings.custom_class_name }} {{lazyScript}} {{ section_overlay }} {% if section.settings.background_style == 'parallax' %} parallax-initiated{% endif %}" {% if section.settings.background_style == 'parallax' %} data-speed="2" data-style="parallax"{% endif %} style="{% render 'bg-color-image-padding' %} background-size: {{- section.settings.background_size -}}; {% if section.settings.background_style == 'fixed' %}background-attachment: fixed;{% endif %} background-repeat:{% if section.settings.background_size == 'repeat' %}repeat{% else %}no-repeat;{% endif %}" {% include 'bg_image' %}>  
+  <div class="{% render 'container-settings' %}"> 
+    <div class="row {{ section.settings.custom_class_name }}">
+      {% if section.settings.section_heading != blank or section.settings.section_sub_heading != blank or   section.settings.section_description != blank or section.settings.section_button_link != blank %}
+      <div class="dt-sc-heading {% if settings.title_image_enable != blank %} {{settings.title_image_position | escape}} {% endif %} {{ section.settings.heading_position | escape}}">
+        {% if section.settings.section_heading != blank %}
+        <h3 class="wow fadeIn dt-sc-main-heading">{{section.settings.section_heading}}</h3>
+        {% endif %}
+        {% if section.settings.section_sub_heading != blank %}
+        <h5 class="wow fadeIn dt-sc-sub-heading">{{section.settings.section_sub_heading}}</h5>
+        {% endif %}
+        {% if section.settings.section_description != blank %}
+        <p class="wow fadeIn dt-sc-heading-description">{{section.settings.section_description}}</p>
+        {% endif %}
+        
+        {%- if section.settings.section_button_link != blank or section.settings.section_button_text != blank or
+        section.settings.section_button_2_link != blank  and section.settings.section_button_2_text != blank -%}
+        <div class="dt-sc-dual-buttons">
+        {%- if section.settings.section_button_link != blank  and section.settings.section_button_text != blank -%}
+        <a href="{{section.settings.section_button_link}}" class="dt-sc-btn wow fadeInLeft">{{section.settings.section_button_text}}</a>
+        {%- endif -%}
+        {%- if section.settings.section_button_2_link != blank  and section.settings.section_button_2_text != blank -%}
+        <a href="{{section.settings.section_button_2_link}}" class="dt-sc-btn wow fadeInRight">{{section.settings.section_button_2_text}}</a>
+        {%- endif -%}
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+      {% if section.settings.html != blank %}
+      <div class="dt-sc-divider">                 
+        {{section.settings.html}}        
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+<style type="text/css">
+
+  #shopify-section-{{section.id}}.home-html-text .dt-sc-heading .dt-sc-main-heading { color: var(--DTColor_Heading); color:{{ section.settings.section_heading_color }}; } 
+  #shopify-section-{{section.id}}.home-html-text .dt-sc-heading .dt-sc-sub-heading { color: var(--DTColor_Heading); color:{{ section.settings.section_sub_heading_color }}; } 
+  #shopify-section-{{section.id}}.home-html-text .dt-sc-heading .dt-sc-heading-description { color: var(--DTColor_Body); color:{{ section.settings.section_description_color }}; } 
+  #shopify-section-{{section.id}}.home-html-text .dt-sc-heading .dt-sc-btn,
+  #shopify-section-{{section.id}}.home-html-text .dt-sc-heading .dt-sc-dual-buttons .dt-sc-btn:first-child:not(:only-child):hover{ 
+    background: var(--DT_Button_BG_Color); background:{{ section.settings.section_button_bg_color }}; 
+      color: var(--DT_Button_Text_Color); color:{{ section.settings.section_button_text_color }}; }
+  #shopify-section-{{section.id}}.home-html-text .dt-sc-heading .dt-sc-btn:hover,
+  #shopify-section-{{section.id}}.home-html-text .dt-sc-heading .dt-sc-dual-buttons .dt-sc-btn:first-child:not(:only-child, :hover) { 
+    background: var(--DT_Button_BG_Hover_Color); background:{{ section.settings.section_button_hover_bg_color }}; 
+      color: var(--DT_Button_Text_Hover_Color); color:{{ section.settings.section_button_hover_text_color }}; }
+  #shopify-section-{{section.id}}.home-html-text .dt-sc-overlay:before  { 
+    color: var(--DTTertiaryColor); 
+      color: {{ section.settings.background_color }};    
+      background: currentcolor; 
+      opacity: {{ section.settings.overlay_transparency }}; }
+  
+  
+  #shopify-section-{{section.id}}.home-html-text .dt-sc-heading .dt-sc-dual-buttons {
+  margin: -10px -10px 0;
+  }
+  
+  #shopify-section-{{section.id}}.home-html-text .dt-sc-heading.text-start .dt-sc-dual-buttons {
+    justify-content: flex-start;
+  }
+  
+  #shopify-section-{{section.id}}.home-html-text .dt-sc-heading.text-end .dt-sc-dual-buttons {
+    justify-content: flex-end;
+  }
+  
+  
+  #shopify-section-{{section.id}}.home-html-text .dt-sc-heading .dt-sc-dual-buttons {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  }
+ 
+  @media only screen and (min-width: 1200px) {
+    #shopify-section-{{section.id}}.home-html-text .dt-sc-section-wrapper { margin-top:{{margin_top}}px; margin-bottom:{{margin_bottom}}px;padding-top:{{padding_top}}px; padding-bottom:{{padding_bottom}}px; }
+  }
+
+  @media only screen and (max-width: 1199px) {
+    #shopify-section-{{section.id}}.home-html-text .dt-sc-section-wrapper { margin-top:{{margin_top | divided_by: 2 }}px; margin-bottom:{{margin_bottom | divided_by: 2}}px;padding-top:{{padding_top | divided_by: 1.5}}px; padding-bottom:{{padding_bottom | divided_by: 1.5}}px;}
+  }
+  
+  @media only screen and (max-width: 767px) {
+    #shopify-section-{{section.id}}.home-html-text .dt-sc-section-wrapper { margin-top:{{margin_top | divided_by: 2 }}px; margin-bottom:{{margin_bottom | divided_by: 2}}px;padding-top:{{padding_top | divided_by: 2}}px; padding-bottom:{{padding_bottom | divided_by: 2}}px;}
+  }
+  
+  /*  Custom Css  */
+  #shopify-section-{{section.id}}.home-html-text .dt-sc-heading  .dt-sc-btn:hover,#shopify-section-{{section.id}}.home-html-text .dt-sc-heading .dt-sc-btn{background:transparent}
+  #shopify-section-{{section.id}}.home-html-text .dt-sc-heading .dt-sc-btn:before{background:{{ section.settings.section_button_bg_color }};   }
+  #shopify-section-{{section.id}}.home-html-text .dt-sc-heading .dt-sc-btn:hover:before{background:{{ section.settings.section_button_hover_bg_color }};   }
+  #shopify-section-{{section.id}}.home-html-text  .demo-2-custom-html-one .dt-sc-heading.text-end > * {
+    text-align: left;
+    justify-content: flex-start;
+    padding-left: 0;
+  }
+  #shopify-section-{{section.id}}.home-html-text .dt-sc-heading .dt-sc-btn:after{top:3px;}
+  #shopify-section-{{section.id}}.home-html-text .dt-sc-heading .dt-sc-btn{margin-left:11px}
+
+  #shopify-section-{{section.id}}.home-html-text  .demo-2-custom-html-one .dt-sc-heading.text-end {
+    text-align: left;
+    justify-content: flex-start;
+  }
+
+  #shopify-section-{{section.id}}.home-html-text  .demo-2-custom-html-one .dt-sc-heading.text-end {
+    width: 37%;
+    margin-left: auto;
+  }
+
+  #shopify-section-{{section.id}}.home-html-text  .demo-2-custom-html-one .dt-sc-heading .dt-sc-heading-description {
+    font-size: 16px;
+    line-height: 30px;
+    margin-bottom: 50px;
+  }
+
+  #shopify-section-{{section.id}}.home-html-text  .demo-2-custom-html-one .dt-sc-heading .dt-sc-main-heading {
+    font-family: var(--DTFontTypo_Custom);
+      font-size: var(--DTFontSize_H1);
+        font-weight: 500;
+        margin-bottom: 5px;
+        }
+
+  #shopify-section-{{section.id}}.home-html-text  .demo-2-custom-html-one .dt-sc-heading  h5.dt-sc-sub-heading {
+    font-size: calc(var(--DTFontSize_H2) - 2px);
+    font-weight: 700;
+  }
+
+  @media(max-width:1540px) and (min-width:1200px){
+    #shopify-section-{{section.id}}.home-html-text  .demo-2-custom-html-one .dt-sc-heading.text-end{  width: 45%;}
+  }
+
+  @media(max-width:1199px) and (min-width:992px){
+    #shopify-section-{{section.id}}.home-html-text  .demo-2-custom-html-one .dt-sc-heading.text-end{  width: 50%;}
+    #shopify-section-{{section.id}}.home-html-text   .dt-sc-section-wrapper.demo-2-custom-html-one{background-position: -100px  center  !important}
+  }
+  @media(max-width:991px){
+    #shopify-section-{{section.id}}.home-html-text  .demo-2-custom-html-one {background: {{ section.settings.background_color | color_modify : 'alpha', 0.9 }}  }
+    #shopify-section-{{section.id}}.home-html-text  .demo-2-custom-html-one .dt-sc-heading.text-end{  width: 80%; margin-right:auto;margin-bottom:0; padding:60px 0 90px}
+    #shopify-section-{{section.id}}.home-html-text   .dt-sc-section-wrapper.demo-2-custom-html-one{background-position:  100px center !important;padding-top: 0;
+      padding-bottom: 0;}
+  }
+  
+  @media(max-width:576px){
+    #shopify-section-{{section.id}}.home-html-text .demo-2-custom-html-one .dt-sc-heading .dt-sc-main-heading{font-size: calc(.65 * var(--DTFontSize_H1))  }
+    #shopify-section-{{section.id}}.home-html-text .dt-sc-section-wrapper.demo-2-custom-html-one{background-position: 0  center  !important}
+    #shopify-section-{{section.id}}.home-html-text .dt-sc-section-wrapper.demo-2-custom-html-one .container {
+      padding: 0;
+    }
+    #shopify-section-{{section.id}}.home-html-text .demo-2-custom-html-one .dt-sc-heading .dt-sc-heading-description{margin-bottom:60px}
+  }
+</style>
+{% schema %}
+{
+"name": "Html Text",
+"class": "index-section home-html-text",
+"settings": [
+{
+"type": "checkbox",
+"id": "full",
+"label": "Show Full width"
+},
+{
+"type": "checkbox",
+"id": "spacing_both_ends",
+"label": "Enable Right & Left Spacing (Works only on Fullwidth)",
+"default": false
+},
+{
+"type": "text",
+"id": "padding",
+"label": "Style value (Padding)",
+"default":"0,0",
+"info":"Top(px),Bottom(px)"
+},
+{
+"type": "text",
+"id": "margin",
+"label": "Style value (Margin)",
+"default":"0,0",
+"info":"Top(px),Bottom(px)"
+},
+{
+"type": "checkbox",
+"id": "show_background_image",
+"label": "Enable Background image"
+},
+{
+"type": "image_picker",
+"id": "background_image",
+"label": "Background image",
+"info": "Size: 1920x1280"
+},
+{
+"type": "select",
+"id": "background_style",
+"label": "Background Style",
+"default": "none",
+"options": [
+{
+"value": "fixed",
+"label": "Fixed"
+},
+{
+"value": "parallax",
+"label": "Parallax"
+},
+{
+"value": "none",
+"label": "None"
+}
+]
+},
+{
+"type": "select",
+"id": "background_size",
+"label": "Background Size",
+"info": "This will not apply for parallax",
+"default": "auto",
+"options": [
+{
+"value": "auto",
+"label": "Auto"
+},
+{
+"value": "cover",
+"label": "Cover"
+},
+{
+"value": "contain",
+"label": "Contain"
+},
+{
+"value": "repeat",
+"label": "Repeat"
+}
+]
+},
+{
+"type": "checkbox",
+"id": "enable_overlay",
+"label": "Enable Background Color (Used as Background Image Overlay Color too)"
+},
+{
+"type": "color",
+"id": "background_color",
+"label":"Background color"
+},
+{
+"type": "text",
+"id": "overlay_transparency",
+"label": "Overlay Transparency (0.01 to 1)",
+"default": "0.5"
+},
+{
+"type": "text",
+"id": "section_heading",
+"label": "Main Heading",
+"default": "Html Text"
+},  
+{
+"type": "text",
+"id": "section_sub_heading",
+"label": "Sub Heading",
+"default": "Sub Heading"
+},  
+{
+"type": "text",
+"id": "section_description",
+"label": "Description",
+"default": "Use this text to share the information which you like!."
+},  
+{
+"type": "text",
+"id": "section_button_text",
+"label": "Link text"
+},
+{
+"type": "url",
+"id": "section_button_link",
+"label": "Link URL"
+},
+{
+"type": "text",
+"id": "section_button_2_text",
+"label": "Link text"
+},
+{
+"type": "url",
+"id": "section_button_2_link",
+"label": "Link URL"
+},
+{
+"type": "header",
+"content": "Section Color settings"
+},
+{
+"type": "color",
+"id": "section_heading_color",
+"label": "Heading color"
+},    
+{
+"type": "color",
+"id": "section_sub_heading_color",
+"label": "Sub heading color"
+},   
+{
+"type": "color",
+"id": "section_description_color",
+"label": "Description color"
+},  
+{
+"type": "color",
+"id": "section_button_bg_color",
+"label": "Button bg color"
+},   
+{
+"type": "color",
+"id": "section_button_text_color",
+"label": "Button text color"
+},   
+{
+"type": "color",
+"id": "section_button_hover_bg_color",
+"label": "Button hover bg color"
+},   
+{
+"type": "color",
+"id": "section_button_hover_text_color",
+"label": "Button hover text color"
+},
+{
+"type": "select",
+"id": "heading_position",
+"label": "Heading Position",
+"options": [
+{
+"value": "text-center",
+"label": "Center"
+},
+{
+"value": "text-start",
+"label": "Left"
+},
+{
+"value": "text-end",
+"label": "Right"
+}
+]
+},
+{
+"type": "html",
+"id": "html",
+"label": "Add your HTML text here",
+"default": "<!--<div id='insta-feed'></div>-->"
+},
+{
+"type": "header",
+"content": "Custom class"
+},
+{
+"type": "text",
+"id": "custom_class_name",
+"label": "Add your custom class name here"
+}
+],
+
+"presets": [
+{
+"name": "Html Text",
+"category": "Text"
+}
+]
+}
+{% endschema %}  

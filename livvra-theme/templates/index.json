@@ -1,0 +1,61 @@
+{
+  "sections": {
+    "hero-banner": {
+      "type": "hero-banner",
+      "settings": {}
+    },
+    "trust-badges": {
+      "type": "trust-badges",
+      "settings": {}
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "settings": {}
+    },
+    "categories-section": {
+      "type": "categories-section",
+      "settings": {}
+    },
+    "best-sellers": {
+      "type": "best-sellers",
+      "settings": {}
+    },
+    "why-livvra": {
+      "type": "why-livvra",
+      "settings": {}
+    },
+    "about-brand-home": {
+      "type": "about-brand-home",
+      "settings": {}
+    },
+    "instagram-reels": {
+      "type": "instagram-reels",
+      "settings": {}
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {}
+    },
+    "faq-section": {
+      "type": "faq-section",
+      "settings": {}
+    },
+    "newsletter-marketplace": {
+      "type": "newsletter-marketplace",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero-banner",
+    "trust-badges",
+    "featured-products",
+    "categories-section",
+    "best-sellers",
+    "why-livvra",
+    "about-brand-home",
+    "instagram-reels",
+    "testimonials",
+    "faq-section",
+    "newsletter-marketplace"
+  ]
+}

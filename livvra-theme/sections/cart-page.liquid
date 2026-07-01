@@ -1,0 +1,303 @@
+<section class="cart-section section section-cream">
+  <div class="container">
+    <h1 class="cart-title" data-animate="fade-up">🛒 Your Cart</h1>
+
+    {% if cart.item_count > 0 %}
+    <div class="cart-layout">
+      <!-- Cart Items -->
+      <div class="cart-items" data-animate="fade-left">
+        <div class="cart-header">
+          <span>Product</span>
+          <span>Price</span>
+          <span>Quantity</span>
+          <span>Total</span>
+        </div>
+
+        {% for item in cart.items %}
+        <div class="cart-item" id="cart-item-{{ item.id }}">
+          <div class="cart-item-info">
+            <a href="{{ item.url }}">
+              <img src="{{ item.image | img_url: '150x' }}" alt="{{ item.title }}" class="cart-item-img">
+            </a>
+            <div class="cart-item-details">
+              <a href="{{ item.url }}" class="cart-item-title">{{ item.title }}</a>
+              {% unless item.variant.title == 'Default Title' %}
+                <p class="cart-item-variant">{{ item.variant.title }}</p>
+              {% endunless %}
+              <button class="cart-remove" onclick="removeCartItem('{{ item.key }}')" aria-label="Remove item">Remove</button>
+            </div>
+          </div>
+          <div class="cart-item-price">{{ item.price | money }}</div>
+          <div class="cart-item-qty">
+            <div class="qty-control" style="width: fit-content;">
+              <button class="qty-btn" onclick="updateCartItem('{{ item.key }}', {{ item.quantity | minus: 1 }})">−</button>
+              <input type="number" value="{{ item.quantity }}" min="0" class="qty-input" onchange="updateCartItem('{{ item.key }}', this.value)">
+              <button class="qty-btn" onclick="updateCartItem('{{ item.key }}', {{ item.quantity | plus: 1 }})">+</button>
+            </div>
+          </div>
+          <div class="cart-item-total">{{ item.line_price | money }}</div>
+        </div>
+        {% endfor %}
+
+        <!-- Coupon Code -->
+        <div class="cart-coupon">
+          <input type="text" id="couponCode" placeholder="Enter coupon code (e.g. LIVVRA10)">
+          <button class="btn btn-secondary" onclick="alert('Coupons are applied at checkout!')">Apply</button>
+        </div>
+      </div>
+
+      <!-- Cart Summary -->
+      <div class="cart-summary" data-animate="fade-right">
+        <div class="cart-summary-card">
+          <h3 class="cart-summary-title">Order Summary</h3>
+
+          <div class="cart-summary-row">
+            <span>Subtotal ({{ cart.item_count }} items)</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <div class="cart-summary-row">
+            <span>Shipping</span>
+            <span class="{% if cart.total_price >= 59900 %}free-shipping{% endif %}">
+              {% if cart.total_price >= 59900 %}FREE 🎉{% else %}₹49{% endif %}
+            </span>
+          </div>
+          {% if cart.total_price < 59900 %}
+          <div class="free-shipping-bar">
+            <p>Add <strong>{{ 59900 | minus: cart.total_price | money }}</strong> more for FREE shipping!</p>
+            <div class="fss-track">
+              <div class="fss-fill" style="width: {{ cart.total_price | times: 100 | divided_by: 59900 | at_most: 100 }}%"></div>
+            </div>
+          </div>
+          {% endif %}
+
+          <div class="cart-summary-row cart-summary-total">
+            <span>Total</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+
+          <div class="cart-trust-mini">
+            <span>🔒 Secure Checkout</span>
+            <span>✓ Free Returns</span>
+            <span>✓ FSSAI Certified</span>
+          </div>
+
+          <form action="/checkout" method="post">
+            <button type="submit" class="btn btn-primary btn-lg btn-full" style="margin-bottom: 12px;">
+              🛒 Proceed to Checkout
+            </button>
+          </form>
+          <a href="/collections/all" class="btn btn-secondary btn-lg btn-full">Continue Shopping</a>
+
+          <div class="cart-payment-icons">
+            <span>We Accept:</span>
+            <span>UPI · GPay · Paytm · Cards · NetBanking · COD</span>
+          </div>
+        </div>
+
+        <!-- Product Recommendations -->
+        <div class="cart-recommendations">
+          <h4>You May Also Like</h4>
+          <div class="cart-rec-item">
+            <img src="https://images.unsplash.com/photo-1609205807107-a9cf2a65b2e3?w=80&q=80" alt="Shilajit">
+            <div>
+              <p>LIVVRA Gold Shilajit Resin</p>
+              <span>₹1,299</span>
+            </div>
+            <a href="/products/livvra-gold-shilajit-resin" class="btn btn-primary btn-sm">Add</a>
+          </div>
+          <div class="cart-rec-item">
+            <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=80&q=80" alt="Kumkumadi">
+            <div>
+              <p>Kumkumadi Beauty Oil</p>
+              <span>₹699</span>
+            </div>
+            <a href="/products/kumkumadi-beauty-oil" class="btn btn-primary btn-sm">Add</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% else %}
+    <div class="cart-empty" data-animate="scale">
+      <div class="cart-empty-icon">🛒</div>
+      <h2>Your cart is empty</h2>
+      <p>Discover our authentic Ayurvedic products and start your wellness journey today!</p>
+      <a href="/collections/all" class="btn btn-primary btn-lg">Browse Products →</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+.cart-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px;
+  color: var(--text-primary);
+  margin-bottom: 36px;
+}
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 36px;
+  align-items: start;
+}
+.cart-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--green-dark);
+  color: #fff;
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+.cart-item {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 20px 16px;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+  border-radius: 10px;
+  margin-bottom: 4px;
+}
+.cart-item-info { display: flex; gap: 14px; align-items: center; }
+.cart-item-img { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+.cart-item-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 4px;
+}
+.cart-item-variant { font-size: 12px; color: var(--text-light); font-family: 'Poppins', sans-serif; margin: 0 0 6px; }
+.cart-remove {
+  font-size: 12px;
+  color: #e63946;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  padding: 0;
+  text-decoration: underline;
+}
+.cart-item-price, .cart-item-total {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+.cart-coupon {
+  display: flex;
+  gap: 10px;
+  padding: 20px 0;
+  margin-top: 8px;
+}
+.cart-coupon input {
+  flex: 1;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+.cart-coupon input:focus { border-color: var(--green-dark); }
+.cart-summary-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  position: sticky;
+  top: 100px;
+}
+.cart-summary-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  margin: 0 0 20px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+}
+.cart-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid #f5f5f5;
+}
+.free-shipping { color: #00b140; font-weight: 700; }
+.cart-summary-total {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text-primary);
+  border-bottom: none;
+  padding: 16px 0;
+  border-top: 2px solid var(--border);
+  margin-top: 4px;
+}
+.free-shipping-bar { margin: 8px 0; }
+.free-shipping-bar p { font-size: 12.5px; color: var(--text-secondary); font-family: 'Poppins', sans-serif; margin-bottom: 6px; }
+.fss-track { background: #f0f0f0; height: 6px; border-radius: 3px; overflow: hidden; }
+.fss-fill { height: 100%; background: #00b140; border-radius: 3px; }
+.cart-trust-mini { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
+.cart-trust-mini span { font-size: 11.5px; color: var(--green-dark); background: var(--green-light); padding: 4px 10px; border-radius: 20px; font-family: 'Poppins', sans-serif; font-weight: 600; }
+.cart-payment-icons {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-light);
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cart-recommendations { margin-top: 24px; }
+.cart-recommendations h4 { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; margin: 0 0 14px; }
+.cart-rec-item { display: flex; gap: 12px; align-items: center; background: #f9f9f9; border-radius: 12px; padding: 10px; margin-bottom: 10px; }
+.cart-rec-item img { width: 50px; height: 50px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+.cart-rec-item div { flex: 1; }
+.cart-rec-item p { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 600; margin: 0 0 2px; }
+.cart-rec-item span { font-size: 14px; font-weight: 700; color: var(--green-dark); font-family: 'Poppins', sans-serif; }
+.cart-empty {
+  text-align: center;
+  padding: 100px 20px;
+}
+.cart-empty-icon { font-size: 80px; margin-bottom: 20px; }
+.cart-empty h2 { font-family: 'Cormorant Garamond', serif; font-size: 36px; margin-bottom: 12px; }
+.cart-empty p { font-size: 15px; color: var(--text-secondary); font-family: 'Poppins', sans-serif; margin-bottom: 28px; }
+@media (max-width: 900px) {
+  .cart-layout { grid-template-columns: 1fr; }
+  .cart-header { display: none; }
+  .cart-item { grid-template-columns: 1fr; }
+}
+</style>
+
+<script>
+function updateCartItem(key, qty) {
+  const data = { updates: {} };
+  data.updates[key] = parseInt(qty);
+  fetch('/cart/update.js', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(() => location.reload());
+}
+
+function removeCartItem(key) {
+  fetch('/cart/change.js', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id: key, quantity: 0 })
+  }).then(() => location.reload());
+}
+</script>

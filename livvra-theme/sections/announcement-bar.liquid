@@ -1,0 +1,40 @@
+<div class="announcement-bar">
+  <div class="announcement-track">
+    {% assign messages = "🌿 Free Shipping on Orders Above ₹599 | Use Code: LIVVRA10 for 10% OFF | Authentic Ayurvedic Products | FSSAI Certified | GMP Manufactured | Call: +91-9999999999 | 🌿 Free Shipping on Orders Above ₹599 | Use Code: LIVVRA10 for 10% OFF | Authentic Ayurvedic Products | FSSAI Certified | GMP Manufactured" | split: " | " %}
+    <div class="announcement-inner">
+      {% for msg in messages %}
+        <span class="announcement-item">✦ {{ msg }}</span>
+      {% endfor %}
+      {% for msg in messages %}
+        <span class="announcement-item">✦ {{ msg }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<style>
+.announcement-bar {
+  background: linear-gradient(135deg, #0D4A2D 0%, #1a6b42 100%);
+  color: #F5E6C8;
+  overflow: hidden;
+  padding: 10px 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  position: relative;
+  z-index: 100;
+}
+.announcement-track { overflow: hidden; }
+.announcement-inner {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 35s linear infinite;
+}
+.announcement-item { padding: 0 24px; flex-shrink: 0; }
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.announcement-inner:hover { animation-play-state: paused; }
+</style>

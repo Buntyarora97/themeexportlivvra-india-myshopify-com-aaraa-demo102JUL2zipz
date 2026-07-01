@@ -1,0 +1,42 @@
+{% if block.type == 'icon' %}
+<div class="dt-sc-support-block {{section.settings.specification_block_style}} {{ section.settings.text_position}} {% if block.settings.reverse_column %}dt-sc-reverse-columns{% endif %}
+     {% if section.settings.specification_style == 'style3' %}{{ section.settings.additional_content_position | escape}}{% endif %}">    
+  {% if block.settings.icon != blank %}
+  <div class="wow fadeIn dt-sc-support-icon-image">    
+    <img src="{{ block.settings.icon | img_url: 'master' }}" alt="{{ block.settings.icon.alt | escape }}">               
+  </div>
+  {% endif%}     
+  <div class="wow fadeIn dt-sc-support-content">
+    {% if block.settings.title != blank  %}  
+    <h5 class="dt-sc-support-heading"><a href="{{ block.settings.link}}">{{ block.settings.title }}</a></h5>
+    {% endif %} 
+    {% if block.settings.desc != blank  %}  
+    <p class="dt-sc-support-description">{{ block.settings.desc}}</p>
+    {% endif %}
+    {% if block.settings.link and block.settings.link_text != blank %}
+    <a href="{{ block.settings.link}}" class="dt-sc-btn">{{block.settings.link_text}}</a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+{% if block.type == 'class' %}
+<div class="dt-sc-support-block {{section.settings.specification_block_style}} {{ section.settings.text_position}} {% if block.settings.reverse_column %}dt-sc-reverse-columns{% endif %}
+ {% if section.settings.specification_style == 'style3' %}{{ section.settings.additional_content_position | escape}}{% endif %}">
+  {% if block.settings.class != blank %}
+  <div class="wow fadeIn dt-sc-support-icon-image">
+    <i class="{{block.settings.class}}"></i>
+  </div>
+  {% endif%}     
+  <div class="wow fadeIn dt-sc-support-content">
+    {% if block.settings.title != blank  %}  
+    <h5 class="dt-sc-support-heading"><a href="{{ block.settings.link}}">{{ block.settings.title }}</a></h5>
+    {% endif %} 
+    {% if block.settings.desc != blank  %}  
+    <p class="dt-sc-support-description">{{ block.settings.desc}}</p>
+    {% endif %}
+    {% if block.settings.link != blank and block.settings.link_text != blank %}
+    <a href="{{ block.settings.link}}" class="dt-sc-btn">{{block.settings.link_text}}</a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}

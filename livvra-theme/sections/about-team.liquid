@@ -1,0 +1,161 @@
+<section class="about-team-section section section-white">
+  <div class="container">
+    <div class="section-header" data-animate="fade-up">
+      <span class="section-label">The People</span>
+      <h2 class="section-title">The <span>Team</span> Behind LIVVRA</h2>
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-icon">👥</span>
+        <div class="divider-line"></div>
+      </div>
+      <p class="section-subtitle">A passionate team of Ayurvedic experts, wellness advocates, and health professionals</p>
+    </div>
+
+    <div class="team-grid stagger-children">
+
+      <div class="team-card" data-animate="fade-up" data-delay="100">
+        <div class="team-img">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=85" alt="Founder" loading="lazy">
+          <div class="team-socials">
+            <a href="#" aria-label="LinkedIn">in</a>
+            <a href="#" aria-label="Instagram">ig</a>
+          </div>
+        </div>
+        <div class="team-info">
+          <h3>Founder & CEO</h3>
+          <p class="team-role">Visionary Leader & Ayurveda Advocate</p>
+          <p class="team-bio">Building LIVVRA with a mission to make authentic Ayurveda accessible to every Indian household.</p>
+        </div>
+      </div>
+
+      <div class="team-card" data-animate="fade-up" data-delay="200">
+        <div class="team-img">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=85" alt="Ayurvedic Expert" loading="lazy">
+          <div class="team-socials">
+            <a href="#" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+        <div class="team-info">
+          <h3>Chief Ayurvedic Expert</h3>
+          <p class="team-role">BAMS, MD Ayurveda — 15+ Years Experience</p>
+          <p class="team-bio">Leads formulation of all LIVVRA products with deep expertise in classical Ayurvedic texts and modern pharmacology.</p>
+        </div>
+      </div>
+
+      <div class="team-card" data-animate="fade-up" data-delay="300">
+        <div class="team-img">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=85" alt="R&D Head" loading="lazy">
+          <div class="team-socials">
+            <a href="#" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+        <div class="team-info">
+          <h3>Head of R&D</h3>
+          <p class="team-role">MSc Nutrition & Food Technology</p>
+          <p class="team-bio">Bridges traditional Ayurvedic formulas with modern nutritional science for maximum bioavailability.</p>
+        </div>
+      </div>
+
+      <div class="team-card" data-animate="fade-up" data-delay="400">
+        <div class="team-img">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=85" alt="Quality Head" loading="lazy">
+          <div class="team-socials">
+            <a href="#" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+        <div class="team-info">
+          <h3>Quality Assurance Head</h3>
+          <p class="team-role">GMP Expert — Pharmaceutical Background</p>
+          <p class="team-bio">Ensures every LIVVRA product batch meets the strictest quality, safety, and purity standards before delivery.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Join Team CTA -->
+    <div class="join-team-banner" data-animate="fade-up">
+      <div class="join-content">
+        <h3>Join the LIVVRA Mission</h3>
+        <p>Passionate about Ayurveda and wellness? We're building a team of dedicated wellness advocates. Check out our open positions.</p>
+      </div>
+      <a href="mailto:careers@livvraindia.com" class="btn btn-white btn-lg">View Open Roles →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 60px;
+}
+.team-card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+.team-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.team-img {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+}
+.team-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.team-card:hover .team-img img { transform: scale(1.05); }
+.team-socials {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.team-card:hover .team-socials { opacity: 1; }
+.team-socials a {
+  width: 32px;
+  height: 32px;
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green-dark);
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.team-info { padding: 20px; }
+.team-info h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 4px;
+}
+.team-role { font-size: 12px; color: var(--green-dark); font-weight: 600; font-family: 'Poppins', sans-serif; margin-bottom: 8px; }
+.team-bio { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; margin: 0; font-family: 'Poppins', sans-serif; }
+.join-team-banner {
+  background: linear-gradient(135deg, #0D4A2D, #1a6b42);
+  border-radius: 20px;
+  padding: 36px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  color: #fff;
+}
+.join-content h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; margin: 0 0 8px; }
+.join-content p { font-size: 14px; color: rgba(255,255,255,0.8); margin: 0; font-family: 'Poppins', sans-serif; }
+@media (max-width: 900px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+  .team-grid { grid-template-columns: 1fr; }
+  .join-team-banner { flex-direction: column; padding: 28px 20px; text-align: center; }
+}
+</style>

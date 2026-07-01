@@ -1,0 +1,19 @@
+{
+  "current": {
+    "color_primary": "#0D4A2D",
+    "color_accent": "#C9A84C",
+    "color_background": "#FDF6E3",
+    "color_text": "#1a1a1a",
+    "brand_name": "LIVVRA",
+    "brand_tagline": "Ancient Wisdom. Modern Science. Real Results.",
+    "phone_number": "+91-9999999999",
+    "whatsapp_number": "919999999999",
+    "email_address": "hello@livvraindia.com",
+    "social_instagram": "https://www.instagram.com/livvra_india",
+    "social_facebook": "https://www.facebook.com/livvraindia",
+    "social_youtube": "https://www.youtube.com/@livvraindia",
+    "announcement_show": true,
+    "announcement_text": "Free Shipping on Orders Above ₹599 | Use LIVVRA10 for 10% OFF"
+  },
+  "presets": {}
+}

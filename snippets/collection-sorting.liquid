@@ -1,0 +1,8 @@
+<div class="sortby">
+<!--   <label for="SortBy">{{ 'collections.sorting.title' | t}} </label> -->
+  <select name="SortBy" id="SortBy" class="dT_SortBy">
+    {% for option in collection.sort_options %}
+    <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected{% endif %}>{{ option.name }}</option>
+    {% endfor %}
+  </select>
+</div>

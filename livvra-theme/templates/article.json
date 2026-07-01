@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "article-page": {
+      "type": "article-page",
+      "settings": {}
+    }
+  },
+  "order": ["article-page"]
+}

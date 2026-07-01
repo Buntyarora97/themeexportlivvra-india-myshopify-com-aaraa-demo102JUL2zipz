@@ -1,0 +1,601 @@
+{% assign margin = section.settings.margin | split: ',' %}
+{% assign margin_top = margin[0] %}
+{% assign margin_bottom = margin[1] %} 
+{% assign padding = section.settings.padding | split: ',' %}
+{% assign padding_top = padding[0] %}
+{% assign padding_bottom = padding[1] %} 
+
+<div class="{% render 'container-settings' %}" data-section-id="{{ section.id }}" data-section-type="collection-template">          
+  <div class="row">      
+    {% assign product_per_page = section.settings.grid | times: section.settings.rows %}
+    {% paginate collection.products by product_per_page %}  
+
+    {% case section.settings.grid %}
+    {% when '2' %}
+    {% assign grid_item_width = 'two-column' %}      
+    {% assign imageSize = '767x767' %}      
+    {% when '3' %}
+    {% assign grid_item_width = 'three-column' %} 
+    {% assign imageSize = '767x767' %}      
+    {% when '4' %}
+    {% assign grid_item_width = 'four-column' %}
+    {% assign imageSize = '767x767' %}      
+    {% when '5' %}
+    {% assign grid_item_width = 'five-column' %}
+    {% assign imageSize = '767x767' %}      
+    {% endcase %}
+
+    <div id="collection-template-query"class="{{settings.collection_sidebar_use}} {% if settings.collection_sidebar_use == 'full-width' %}no-sidebar{% else %}has-sidebar{% endif  %}">
+
+      <div class="collection-grid product-grid-height-{{section.id}}">
+        {% if section.settings.show_collection_image and collection.image %}
+        <div class="collection-hero">
+          <div class="collection-hero__image">           
+            {%- assign img_url = collection.image  | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+            <img class="lazyload"
+                 src="{{ 'loading.gif' | asset_url }}"
+                 data-src="{{ img_url }}"
+                 data-widths="[180, 360, 470, 600, 770, 970, 1060, 1280, 1512, 1728, 2048]"
+                 data-aspectratio="{{ collection.image.aspect_ratio }}"
+                 data-sizes="auto"            
+                 alt="{{ collection.title }}">            
+            <noscript>
+              {{ collection.image | img_url: '480x480', scale: 2 | img_tag: collection.title, 'dt-sc-noscript-image' }}
+            </noscript>
+          </div>  
+          <div class="hero-header">
+            <h2> {{ collection.title }} </h2>
+            {% if collection.description != blank %}
+            <div class="rte collection-description">
+              {{ collection.description }}
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        {% endif %}
+        {% if section.settings.collections_view_enable  or section.settings.collections_sort_enable %}
+        <div class="collection-header">            
+          {% if section.settings.collections_view_enable %}
+          {% render 'collection-mode', grid_item_width: grid_item_width %}
+          {% endif %}            
+        {% if section.settings.collections_custom_cols %}
+          <ul class="custom-product-grid">
+            <li data-cols="one-column" class="{% if section.settings.grid == '1' %}active{% endif %}"></li>
+            <li data-cols="two-column" class="{% if section.settings.grid == '2' %}active{% endif %}"></li>
+            <li data-cols="three-column" class="{% if section.settings.grid == '3' %}active{% endif %}"></li>
+            <li data-cols="four-column" class="{% if section.settings.grid == '4' %}active{% endif %}"></li>
+            <li data-cols="five-column" class="{% if section.settings.grid == '5' %}active{% endif %}"></li> 
+          </ul>
+         {% endif %}      
+         
+          {% if section.settings.collections_sort_enable %}
+          {% render 'collection-sorting' %}
+          {% endif %}            
+        </div>
+        {% endif %}
+        <div class="dT_VProdWrapper" id="dT_collectionGrid"> 
+          <ul class="grid product-collection {{ rows }} dt-sc-column {{grid_item_width}} dt-even-columns">
+            {% if collection.products.size > 0 %}                    
+            {% for product in collection.products %}
+
+
+{% if template contains 'product' %}
+{% assign grid_item_width = '' %}
+{% endif %}
+{% unless current_collection == blank %}
+{% assign current_collection = collection %}
+{% endunless %}
+{% assign on_sale = false %}
+{% assign sale_text = 'products.product.sale' | t %}
+{% if product.compare_at_price > product.price %}
+{% assign on_sale = true %}
+{% endif %}
+{% assign sold_out = true %}
+{% assign sold_out_text = 'products.product.sold_out' | t %}
+{% if product.available %}
+{% assign sold_out = false %}
+{% endif %} 
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign featured_image = current_variant.featured_image | default: product.featured_image -%}
+
+{% assign productURL =  product.url | within: collection | append: '?view=quickview'  %}
+{% assign productURL =  "/products/" | append: product.handle | append: '?view=quickview'  %}
+{% capture product_form_config %}
+{
+"money_format": {{ shop.money_format | json }},
+"enable_history": true,
+"currency_switcher_enabled": {{ settings.display_currency | json }},
+"sold_out": {{ "products.product.sold_out" | t | json }},
+"button": {{ 'products.product.add_to_cart' | t | json }},
+"unavailable": {{ 'products.product.unavailable' | t | json }}
+}
+{% endcapture %}
+{% assign productVariantSize = product.variants | size %}   
+{% assign imageSize = 'master' %}
+
+<li class="{{ swiperSlideClass }} grid-item product-grid-item {% if sold_out %} sold-out{% endif %}{% if on_sale %} on-sale{% endif %} {{carousel}}" id="product-{{ product.id }}">
+  <div class="wow fadeIn products">
+    <div class="product-container">  
+      {% if settings.enable_timer %}
+      {% render 'deal-snippet', productID: product.id, product: product %} 
+      {% endif %}
+      <a href="{{ product.url | within: collection }}" class="grid-link product-group">            
+        {% unless sold_out %}
+        {% if on_sale and settings.collections_show_sale_circle %}
+        <div class="featured-tag">
+          <span class="badge badge--sale">          
+            <span class="gift-tag badge__text{% if sale_text.size > 7 %} badge__text--small{% endif %}">{{ 'products.product.sale' | t }}</span>
+          </span>
+        </div>
+        {% endif %}
+        {% endunless %}
+        {% if sold_out and settings.collections_show_sold_out_circle %}
+        <span class="badge badge--sold-out">
+          <span class="badge__text{% if sold_out_text.size > 9 %} badge__text--small{% endif %}">{{ 'products.product.sold_out' | t }}</span>
+        </span>
+        {% endif %} 
+        <div class="image_group">
+          <div class="ImageOverlayCa"></div>
+          {% if settings.secondary_image_use %}
+          {% if product.images.size > 1 %}
+          <div class="reveal"> 
+            <span class="product-additional">            
+              <img loading=lazy src="{{ 'loading.gif' | asset_url }}" data-src="{{ product.featured_image.src | img_url: '600x' }}" class="featured-image teaser lazyload" alt="{{ product.featured_image.alt | escape }}">            
+            </span>          
+            <img loading=lazy  src="{{ 'loading.gif' | asset_url }}" data-src="{{ product.images.last | product_img_url: '600x' }}" class="hidden-feature_img teaser lazyload" alt="{{ product.images.last.alt | escape }}" />
+          </div> 
+          {% else %}
+          <img loading=lazy src="{{ 'loading.gif' | asset_url }}" data-src="{{ product.featured_image.src | img_url: '600x' }}" class="featured-image teaser lazyload" alt="{{ product.featured_image.alt | escape }}">
+          {% endif %}
+          {% else %}
+          <img loading=lazy src="{{ 'loading.gif' | asset_url }}" data-src="{{ product.featured_image.src | img_url: '600x' }}" class="featured-image teaser lazyload" alt="{{ product.featured_image.alt | escape }}">        
+          {% endif %} 
+        </div>
+      </a>
+
+      <div class="product_right_tag  {% if on_sale %} offer_exist {% endif %}">
+        {% if on_sale %}{% render 'offer-price', product: current_variant %} {% endif %}         
+      </div>
+      <div class="ImageWrapper">        
+        <div class="product-button dt-sc_{{settings.product_button_style}} {{ settings.icon_alignment}}"> 
+           
+
+          {% if settings.enable_wishlist %}
+          {%- render 'button-wishlist', product: product -%}
+          {% endif %}        
+
+          {% if settings.enable_quick_view %}
+          <div>
+            <a data-url="{{productURL}}" 
+               class="product-thumb-full-quick-view popup-product quick-view-btn dt-sc-btn" 
+               href="{{ product.url | within: collection }}"
+               data-product-id="{{ product.id }}" 
+               data-slider-type="slider_gallery" 
+               data-effect="mfp-move-from-top"></a>
+          </div>
+          {% endif %}  
+ 
+
+           
+          <div class="btn-group">
+            
+           
+            {% if settings.enable_compare %}           
+            <div>
+              <dtx-compare><a href="javascript:void(0);" class="add-compare" data-product_handle="{{ product.handle }}">{{ 'products.compare.addToCompareList' | t }}</a></dtx-compare>
+            </div>  
+            {% endif %} 
+
+            {% if settings.enable_wishlist %}
+            {%- if product.handle != blank -%}
+            <div>
+              <dtx-wishlist><a href="javascript:void(0);" class="add-wishlist" data-product_handle="{{ product.handle }}">{{ 'products.wishlist.addToWishList' | t }}</a></dtx-wishlist>
+            </div>  
+            {% endif %}
+            {% endif %}
+            
+            
+            
+            
+            {% if settings.enable_add_cart %}            
+            {% unless settings.display_color_variant or settings.display_item_size %}
+                {% form 'product', product, data-product-form:product_form_config %}  
+                <input type="hidden" name="id" class="variant-push" value="{{ product.variants[0].id }}" /> 
+                <div class="dt-sc-btn-group">                                   
+                  {% if sold_out %}
+                  <button class="dt-sc-btn" disabled>
+                    {{ 'products.product.sold_out' | t }}
+                  </button>                   
+                  {% else %}
+                  <button type="submit" name="add" class="dT_AddToCart dt-sc-btn">
+                    {{ 'products.product.add_to_cart' | t }}
+                  </button> 
+                  {% endif %}                  
+                </div>
+                {% endform %}                     
+            {% endunless %}            
+            {% endif %}
+            
+          {% if settings.enable_quick_view %}
+          <div>
+            <a data-url="{{productURL}}" 
+               class="product-thumb-full-quick-view popup-product quick-view-btn dt-sc-btn" 
+               href="{{ product.url | within: collection }}"
+               data-product-id="{{ product.id }}" 
+               data-slider-type="slider_gallery" 
+               data-effect="mfp-move-from-top">
+            {{ 'products.product.quick_view' | t }}
+            </a>
+          </div>
+          {% endif %}  
+          </div	>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-detail {{ settings.item_aignment}}">
+      {% render 'new-label' , product: product %}   
+      {% if settings.display_vendor %}<p class="product-vendor"><span>{{ product.vendor }}</span></p>{% endif %}
+      <h4  class="grid-link__title"><a href="{{ product.url | within: collection }}">{{ product.title }}</a></h4>
+      {% if settings.product_review %}
+      <span class="shopify-product-reviews-badge spr-badge" data-id="{{ product.id }}"></span> 
+      {% endif %}             
+      <div class="grid-link__meta">
+        {% render 'product-price', variant: product %}  
+      </div>    
+      {% if settings.product_button_style == 'icon' %}
+      {% render 'variant-tag-color', product: product %}   
+      {% endif %}
+       
+      <div class="product_desc grid_list">{{ product.description | strip_html | truncatewords: 8 }}</div>
+       
+      {% if settings.display_color_variant != blank or settings.display_item_size != blank %}
+      {% form 'product', product, data-product-form:product_form_config %}  
+      {% unless settings.product_button_style == 'icon' %}
+      {% render 'variant-tag-color', product: product %}   
+      {% endunless %}
+      <input type="hidden" name="id" class="variant-push" value="{{ product.variants[0].id }}" /> 
+      <div class="dt-sc-btn-group">         
+        {% if settings.enable_add_cart %}       
+          {% if sold_out %}
+        <button class="dt-sc-btn">
+          {{ 'products.product.sold_out' | t }}
+        </button>         
+        {% else %}
+        <button type="submit" name="add" class="dT_AddToCart dt-sc-btn">
+          {{ 'products.product.add_to_cart' | t }}
+        </button> 
+        {% endif %}
+        {% endif %}          
+      </div>
+      {% endform %}         
+      {% endif %}
+    </div>
+  </div>  
+</li>
+
+
+
+            
+            {% endfor %}        
+            {% else %}
+            <li class="push">
+              <p><em>{{ 'home_page.onboarding.no_products_html' | t }}</em></p>
+            </li>
+            {% endif %}
+          </ul>
+           {% if paginate.pages > 1 %}
+          <div class="text-center pagination">
+            {% include 'pagination', paginate: paginate %}         
+          </div>         
+          {% endif %}
+        </div> 
+      </div>
+
+      {% unless settings.collection_sidebar_use == 'full-width' %}
+      {% include 'collection-sidebar' %}
+      {% endunless %}
+    </div>    
+    {% endpaginate %}    
+  </div>
+</div>
+
+<style>
+  @media only screen and (min-width: 1200px) { #shopify-section-{{section.id}}.main-collection-template .row > div { margin-top:{{margin_top}}px; margin-bottom:{{margin_bottom}}px;padding-top:{{padding_top}}px; padding-bottom:{{padding_bottom}}px; } }
+  @media only screen and (max-width: 1199px) { #shopify-section-{{section.id}}.main-collection-template .row > div { margin-top:{{margin_top | divided_by: 2 }}px; margin-bottom:{{margin_bottom | divided_by: 2}}px;padding-top:{{padding_top | divided_by: 2}}px; padding-bottom:{{padding_bottom | divided_by: 2}}px;} }
+  .template-collection h4.grid-link__title a {
+    font-size: var(--DTFontSize_H5) !important;
+      }
+  .products .product-detail>*:not(:last-child){margin-bottom:10px;}
+</style>
+
+<script type="text/javascript">
+ 
+  jQuery('[data-view] a').on('click', function(){
+    jQuery('[data-view] a.active').removeClass('active');
+    jQuery(this).addClass('active');
+    var flag= jQuery('[data-view="list"]').hasClass("active");
+    if(flag){            
+      jQuery(this).parents('#collection-template-query').find('.product-collection').removeClass('{{ grid_item_width }}').removeClass('product-grid-style').addClass('product-list-style');
+      jQuery(this).parents('#collection-template-query').find('.custom-product-grid').addClass('panel-disabled');
+    }
+    else{
+      jQuery(this).parents('#collection-template-query').find('.product-collection').addClass('{{ grid_item_width }}').addClass('product-grid-style').removeClass('product-list-style');
+      jQuery(this).parents('#collection-template-query').find('.custom-product-grid').removeClass('panel-disabled');
+    }
+  });
+
+
+  jQuery(".custom-product-grid li").click(function(){
+    jQuery('li').removeClass('active');
+    jQuery(this).toggleClass("active");
+  });
+  
+ /* Bind a change event to the dropdown */
+  $('#paginateBy').on('change', function(){
+    var val = $(this).val();
+    $.ajax({
+      type: "POST",
+      url: '/cart.js',
+      data: {"attributes[pagination]": val}, /* We are using an attribute named "pagination" */
+      success: function(d){
+        window.location.reload();
+      },
+      dataType: 'json'
+    });
+  });
+</script>
+
+{% for block in section.blocks %}
+{% case block.type %}
+{% when 'carousel' %}  
+<script type="text/javascript">  
+  function collectionSidebarCarousel(){
+    var dataSectionType = $('[data-section-type="collection-sidebar-carousel-section"]');
+    var id = dataSectionType.attr('data-section-id');
+    var ItemsPerView = +dataSectionType.attr('data-item-per-view');    
+    var ItemsSpace = +dataSectionType.attr('data-item-space');
+    var autoHeight = +dataSectionType.attr('data-auto-height') || false;    
+    var Autoplay = +dataSectionType.attr('data-autoplay') * 1000;
+    var mobileSlides = +dataSectionType.attr('data-small-screen-items') || 1;
+    var initAutoplay = Autoplay ? {    delay: Autoplay  } : false;    
+    var swiper = new Swiper('#swiper-' + id + '-slider', {  
+      pagination: {
+        el: '#swiper-' + id + '-pagination',
+        clickable: true
+      },
+      navigation: {
+        nextEl: '#swiper-' + id + '-next',
+        prevEl: '#swiper-' + id + '-prev'
+      },
+      loop: false,
+      slidesPerView: ItemsPerView,         
+      spaceBetween: ItemsSpace,
+      autoHeight: autoHeight,    
+      simulateTouch: true,
+      autoplay: initAutoplay    
+    });
+  }
+  $(document).ready(function(){    
+    collectionSidebarCarousel();
+  })
+  $(document)
+  .on('shopify:section:load', collectionSidebarCarousel)
+  .on('shopify:section:unload', collectionSidebarCarousel)
+
+</script>
+{% endcase %}
+{% endfor %}
+
+{% schema %}
+{
+"name": "Collection Page",
+"class": "main-collection-template",
+"settings": [
+{
+"type": "checkbox",
+"id": "full",
+"label": "Show Full width"
+},
+{
+"type": "checkbox",
+"id": "spacing_both_ends",
+"label": "Enable Right & Left Spacing (Works only on Fullwidth)",
+"default": false
+},
+{
+"type": "text",
+"id": "padding",
+"label": "Style value (Padding)",
+"default":"0,0",
+"info":"Top(px),Bottom(px)"
+},
+{
+"type": "text",
+"id": "margin",
+"label": "Style value (Margin)",
+"default":"0,0",
+"info":"Top(px),Bottom(px)"
+},
+{
+"type": "checkbox",
+"id": "show_collection_image",
+"label": "Show collection image",
+"default": true
+},
+{
+"type": "checkbox",
+"id": "collections_sort_enable",
+"label": "Enable collection sorting",
+"default": true
+},
+{
+"type": "checkbox",
+"id": "collections_view_enable",
+"label": "Enable collection view",
+"default": true
+},
+{
+"type": "checkbox",
+"id": "collections_custom_cols",
+"label": "Custom columns",
+"default": true
+},
+{
+"type": "select",
+"id": "grid",
+"label": "Products per row",
+"default": "4",
+"options": [
+{
+"value": "2",
+"label": "2"
+},
+{
+"value": "3",
+"label": "3"
+},
+{
+"value": "4",
+"label": "4"
+},
+{
+"value": "5",
+"label": "5"
+}
+]
+},
+{
+"type": "select",
+"id": "rows",
+"label": "Rows per page",
+"default": "3",
+"options": [
+{
+"value": "2",
+"label": "2"
+},
+{
+"value": "3",
+"label": "3"
+},
+{
+"value": "4",
+"label": "4"
+},
+{
+"value": "5",
+"label": "5"
+}
+]
+}
+],
+"blocks": [    
+{
+"type": "image",
+"limit": 1,
+"name": "Image",
+"settings": [
+{
+"type": "text",
+"id": "title",
+"label": "Title",
+"default": "Heading"
+},
+{
+"type": "image_picker",
+"id": "image",
+"label": "Image"
+},
+{
+"type": "text",
+"id": "link_text",
+"label": "Link Text",
+"default": "Shop Now"
+},
+{
+"type": "url",
+"id": "link",
+"label": "Link"
+}
+]
+},
+{
+"type": "carousel",
+"name": "Product Carousel",
+"limit": 5,
+"settings": [
+{
+"type": "text",
+"id": "title",
+"label": "Heading"
+},
+{
+"type": "collection",
+"id": "collection",
+"label": "Collection"
+},
+{
+"type": "range",
+"id": "limit",
+"min": 1,
+"max": 5,
+"step": 1,
+"label": "Limit",
+"default": 5
+}
+]
+},
+{
+"type": "collection",
+"name": "Product List",
+"limit": 5,
+"settings": [
+{
+"type": "text",
+"id": "title",
+"label": "Heading"
+},
+{
+"type": "collection",
+"id": "collection",
+"label": "Collection"
+},
+{
+"type": "range",
+"id": "limit",
+"min": 1,
+"max": 5,
+"step": 1,
+"label": "Limit",
+"default": 2
+}
+]
+},
+{
+"type": "menu",
+"name": "Menu",
+"settings": [
+{
+"type": "text",
+"id": "filter_title",
+"label": "Title",
+"default": "Custom Menu"
+},
+{
+"type": "link_list",
+"id": "linklist",
+"label": "Menu"
+}
+]
+},
+{
+"type": "collection_filter",
+"name": "Collection Filter",
+"limit": 1,
+"settings": [
+]
+}
+]
+}
+{% endschema %}

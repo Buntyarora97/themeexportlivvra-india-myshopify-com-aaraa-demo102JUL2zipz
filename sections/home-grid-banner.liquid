@@ -1,0 +1,1199 @@
+{% if section.blocks.size > 0 %}
+{% case section.settings.grid %}
+{% when '1' %}
+{% when '2' %}
+{%- assign column = 'two-column' -%}
+{% when '3' %}
+{%- assign column = 'three-column' -%}              
+{% when '4' %}
+{%- assign column = 'four-column' -%}              
+{% when '5' %}
+{%- assign column = 'five-column' -%}
+{% when '6' %}
+{%- assign column = 'six-column' -%}
+{% else %}
+{%- assign column = 'three-column' -%}
+{% endcase %} 
+
+{% if section.settings.block_banner_style == 'grid' %}
+{% assign grid_style = 'grid-style' %}
+{% elsif section.settings.block_banner_style == 'list' %}
+{% assign list_style = 'list-style' %}
+{% elsif section.settings.block_banner_style == 'overlay' %}
+{% assign overlay_style = 'overlay-style' %}
+{% endif %}
+
+{% if section.settings.enable_overlay %}
+{% assign section_overlay = "dt-sc-overlay" %}
+{% endif %}
+
+{% assign listWidth = section.settings.content_width | split: '/' %}
+{%- assign leftColumn = listWidth[0] -%}
+{%- assign rightColumn = listWidth[1] -%}  
+
+{% assign listWidth = section.settings.lap_content_width | split: '/' %}
+{% assign lap_leftColumn = listWidth[0] %}
+{% assign lap_rightColumn = listWidth[1] %}
+
+{% if section.settings.show_background_image %}
+{% assign lazyScript = "lazyload" %}
+{% endif %}
+
+<div 
+  class="dt-sc-section-wrapper {{ lazyScript }} {{ section_overlay }} 
+  {% if section.settings.background_style == 'parallax' %} parallax-initiated{% endif %}" 
+  {% if section.settings.background_style == 'parallax' %} data-speed="2" data-style="parallax"{% endif %} 
+  style="{% render 'bg-color-image-padding' %} background-size: {{- section.settings.background_size -}}; 
+  {% if section.settings.background_style == 'fixed' %}background-attachment: fixed;{% endif %} 
+  background-repeat: {% if section.settings.background_size == 'repeat' %}repeat{% else %}no-repeat;{% endif %}" 
+  {% include 'bg_image' %}
+  data-section-id="{{ section.id }}"
+>
+  <div class="{% render 'container-settings' %}">
+    <div class="row {{ section.settings.custom_class_name }} swiper-container">
+      {% render 'section-heading', class: section.id %}
+      
+      <div class="dt-sc-grid-banner-section swiper-wrapper dt-sc-column 
+      {% if section.settings.enable_box_shadow %}dt-sc-box-shadow{% endif %} 
+      {% if section.settings.equal_height %}dt-sc-equal-height{% endif %} 
+      {% unless section.settings.block_banner_style == 'list' %}{{ column }}{% endunless %}">
+        
+        {% for block in section.blocks %}
+          {% if block.settings.overlay_style == 'use_overlay' %}
+            {% assign overlay_class = 'with-overlay' %}
+          {% elsif block.settings.overlay_style == 'use_gradient_overlay' %}
+            {% assign overlay_class = 'with-gradient-overlay' %}
+          {% endif %}
+          
+          <div class="swiper-slide 
+          {% if block.settings.block_title != blank or block.settings.block_sub_title != blank or block.settings.block_description != blank or block.settings.block_button_link != blank or block.settings.block_image != blank %}
+          {{ overlay_class }}{% endif %}">
+            {% render 'grid-block-content', block: block, grid_style: grid_style, list_style: list_style, overlay_style: overlay_style, overlay_class: overlay_class, leftColumn: leftColumn, rightColumn: rightColumn %}
+          </div>
+        {% endfor %}
+        
+      </div> 
+    </div> 
+  </div> 
+</div> 
+{% endif %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('[data-section-id]');
+    sections.forEach((section) => {
+      const swiperContainer = section.querySelector('.swiper-container');
+      if (swiperContainer) {
+        const swiper = new Swiper(swiperContainer, {
+          loop: false,
+          spaceBetween: 10,
+
+          navigation: {
+            nextEl: section.querySelector('.swiper-button-next'),
+            prevEl: section.querySelector('.swiper-button-prev'),
+          },
+
+          pagination: {
+            el: section.querySelector('.swiper-pagination'),
+            clickable: true,
+          },
+
+          breakpoints: {
+            320: {
+              slidesPerView: 1,
+              spaceBetween: 5,
+            },
+            768: {
+              slidesPerView: 2,
+              spaceBetween: 10,
+            },
+            1024: {
+              slidesPerView: 3,
+              spaceBetween: 15,
+            },
+            1200: {
+              slidesPerView: 3,
+              spaceBetween: 20,
+            },
+          },
+        });
+      }
+    });
+  });
+</script>
+<style type="text/css">
+  
+  {% assign margin = section.settings.margin | split: ',' %}
+  {% assign margin_top = margin[0] %}
+  {% assign margin_bottom = margin[1] %} 
+  {% assign padding = section.settings.padding | split: ',' %}
+  {% assign padding_top = padding[0] %}
+  {% assign padding_bottom = padding[1] %} 
+  
+   @media only screen and (min-width: 1200px) {
+    #shopify-section-{{section.id}}.home-grid-banner .dt-sc-section-wrapper { margin-top:{{margin_top}}px; margin-bottom:{{margin_bottom}}px;padding-top:{{padding_top}}px; padding-bottom:{{padding_bottom}}px; }
+  }
+
+  @media only screen and (max-width: 1199px) {
+    #shopify-section-{{section.id}}.home-grid-banner .dt-sc-section-wrapper { margin-top:{{margin_top | divided_by: 2 }}px; margin-bottom:{{margin_bottom | divided_by: 2}}px;padding-top:{{padding_top | divided_by: 2}}px; padding-bottom:{{padding_bottom | divided_by: 2}}px;}
+  }
+
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section { grid-gap: {{ section.settings.column_gap }}px; } 
+
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-heading .dt-sc-main-heading { color: var(--DTColor_Heading);color:{{ section.settings.section_heading_color }}; } 
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-heading .dt-sc-sub-heading { color: var(--DTColor_Heading);color:{{ section.settings.section_sub_heading_color }}; } 
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-heading .dt-sc-heading-description { color: var(--DTColor_Body);color:{{ section.settings.section_description_color }}; } 
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-heading .dt-sc-btn { 
+    background: var(--DT_Button_BG_Color);  background:{{ section.settings.section_button_bg_color }}; 
+      color: var(--DT_Button_Text_Color); color:{{ section.settings.section_button_text_color }}; }
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-heading .dt-sc-btn:hover { 
+    background: var(--DT_Button_BG_Hover_Color); background:{{ section.settings.section_button_hover_bg_color }}; 
+      color: var(--DT_Button_Text_Hover_Color); color:{{ section.settings.section_button_hover_text_color }};
+        }
+
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-overlay:before { color: var(--DTTertiaryColor); 
+    color: {{ section.settings.background_color }};    
+    background: currentcolor; 
+    opacity: {{ section.settings.overlay_transparency }}; }
+
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner,
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-box-shadow .dt-sc-grid-banner .dt-sc-grid-banner-inner,
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner .dt-sc-grid-banner-content .dt-sc-grid-banner-inner
+  { border-radius: var(--DTRadius); border-radius: {{ section.settings.border_radius }}px; }
+
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-box-shadow .dt-sc-grid-banner { box-shadow: var(--DTboxShadow); }
+
+  {% for block in section.blocks %} 
+
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}},
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-grid-banner-content .dt-sc-grid-banner-inner { 
+    background-color: var(--DTTertiaryColor); background-color: {{ block.settings.block_banner_bg }};
+      }
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}}.list-style .dt-sc-grid-banner-content .dt-sc-grid-banner-inner { 
+    background-color: var(--DTTertiaryColor); background-color: {{ block.settings.block_content_box_bg }};
+      }
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-main-title { color: var(--DTColor_Heading); color:{{ block.settings.block_heading_color }}; } 
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-sub-title { color: var(--DTColor_Heading); color: {{ block.settings.block_sub_heading_color }}; } 
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-description { color: var(--DTColor_Body); color:{{ block.settings.block_description_color }}; } 
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-btn { 
+    background: var(--DT_Button_BG_Color); background:{{ block.settings.block_button_bg_color }};
+      color: var(--DT_Button_Text_Color); color:{{ block.settings.block_button_text_color }}; }
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-btn:hover { 
+    background: var(--DT_Button_BG_Hover_Color); background:{{ block.settings.block_button_hover_bg_color }};
+      color: var(--DT_Button_Text_Hover_Color); color:{{ block.settings.block_button_hover_text_color }}; }
+
+  {% if block.settings.enable_button_link_2 %}
+
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-btn.secondary { 
+    background: var(--DT_Button_BG_Color);
+      background:{{ block.settings.block_button_bg_color_2 }};
+      color: var(--DT_Button_Text_Color);
+        color:{{ block.settings.block_button_text_color_2 }}; }
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-btn.secondary:hover { 
+    background: var(--DT_Button_BG_Hover_Color);
+      background:{{ block.settings.block_button_hover_bg_color_2 }};
+      color: var(--DT_Button_Text_Hover_Color); 
+        color:{{ block.settings.block_button_hover_text_color_2 }}; }
+  
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} .multiple-buttons{ display: flex;  flex-wrap: wrap; margin: 0 -10px;}
+
+  {% endif %}
+
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.{{block.type}}-{{block.id}} .with-overlay:before { 
+    background: var(--DTTertiaryColor); background:{{ block.settings.overlay_color }}; 
+      }
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.{{block.type}}-{{block.id}} .with-gradient-overlay:before {
+
+    background-image: linear-gradient({{ section.settings.rotation_degree}}deg, {{ settings.tertiary_color | color_modify: 'alpha', 0 }}, {{ settings.tertiary_color }});
+    background-image: linear-gradient({{ block.settings.rotation_degree}}deg, {{ block.settings.overlay_color | color_modify: 'alpha', 0 }}, {{ block.settings.overlay_color }});
+  }
+
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.{{block.type}}-{{block.id}}:hover .with-overlay:before,
+  #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.{{block.type}}-{{block.id}}:hover .with-gradient-overlay:before {
+    opacity: {{ block.settings.overlay_opacity }};
+  }
+  
+
+  {% endfor %}  
+
+
+  .dt-sc-grid-banner-section .dt-sc-grid-banner .dt-sc-grid-banner-content.center { margin: auto; }
+  .dt-sc-grid-banner-section .dt-sc-grid-banner .dt-sc-grid-banner-content.center-left,
+  .dt-sc-grid-banner-section .dt-sc-grid-banner .dt-sc-grid-banner-content.center-right { margin-top: auto; margin-bottom: auto; }
+
+  .dt-sc-grid-banner-section .dt-sc-grid-banner .dt-sc-grid-banner-content.top-center,
+  .dt-sc-grid-banner-section .dt-sc-grid-banner .dt-sc-grid-banner-content.top-left,
+  .dt-sc-grid-banner-section .dt-sc-grid-banner .dt-sc-grid-banner-content.top-right { margin-top:0; margin-bottom: auto; }  
+
+  .dt-sc-grid-banner-section .dt-sc-grid-banner .dt-sc-grid-banner-content.bottom-center,
+  .dt-sc-grid-banner-section .dt-sc-grid-banner .dt-sc-grid-banner-content.bottom-left,
+  .dt-sc-grid-banner-section .dt-sc-grid-banner .dt-sc-grid-banner-content.bottom-right { margin-top: auto; margin-bottom: 0; }
+  
+ 
+  
+  
+
+
+  @media (min-width: 1541px) {
+    #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.list-style .dt-sc-grid-banner-image { 
+      width: {{leftColumn}}%; }
+    #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.list-style .dt-sc-grid-banner-content { 
+      width: {{rightColumn}}%; }
+
+    #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style {
+      min-height: {{ section.settings.overlay_style_height }}px;
+    }
+    
+  }
+
+  @media (max-width: 1540px) {
+    #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.list-style .dt-sc-grid-banner-image { 
+      width: {{lap_leftColumn}}%; }
+    #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.list-style .dt-sc-grid-banner-content { 
+      width: {{lap_rightColumn}}%; }
+
+    #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style {
+      min-height: {{ section.settings.overlay_style_height_laptop }}px;
+    }
+  }
+  
+  @media only screen and (min-width: 1200px) {
+    #shopify-section-{{section.id}}.home-grid-banner .dt-sc-section-wrapper { margin-top:{{margin_top}}px; margin-bottom:{{margin_bottom}}px;padding-top:{{padding_top}}px; padding-bottom:{{padding_bottom}}px; }
+  }
+
+  @media only screen and (max-width: 1199px) {
+    #shopify-section-{{section.id}}.home-grid-banner .dt-sc-section-wrapper { margin-top:{{margin_top | divided_by: 2 }}px; margin-bottom:{{margin_bottom | divided_by: 2}}px;padding-top:{{padding_top | divided_by: 2}}px; padding-bottom:{{padding_bottom | divided_by: 2}}px;}
+  }
+
+
+  @media (max-width: 767px) {
+
+    #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.list-style { flex-wrap: wrap; }
+
+    #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.list-style .dt-sc-grid-banner-image,
+    #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.list-style .dt-sc-grid-banner-content { 
+      width: 100%; height: auto; }
+
+    #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style {
+      min-height: {{ section.settings.overlay_style_height_mobile }}px;
+    }
+  }
+  
+  
+#shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner-content a.dt-sc-btn.dt-sc-main-title {
+    display: block  ;
+    padding:0  ;
+    text-decoration:none;
+}
+ 
+
+#shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner-content a.dt-sc-btn.dt-sc-main-title:before, #shopify-section-{{section.id}}.home-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner-content a.dt-sc-btn.dt-sc-main-title:after {
+    content: unset;
+}
+
+ 
+/*   Custom Style */
+  
+  
+   {% for block in section.blocks %} 
+  
+  .custom-grid-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-grid-banner-inner:after,
+  .custom-grid-banner-one .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-grid-banner-inner:after
+  {
+    content: '';
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0) 0 0%, {{ block.settings.block_banner_bg}} 60% 10%);
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+  }
+/*   .custom-grid-banner .dt-sc-grid-banner.{{block.type}}-{{block.id}} h2.dt-sc-main-title {text-decoration-color: {{block.settings.underline_color | color_modify: 'alpha', 0.6}};} */
+  .custom-grid-banner .dt-sc-grid-banner-inner {width: 100%;}
+  .custom-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner .dt-sc-grid-banner-content{padding:10px;}
+  .custom-grid-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content .dt-sc-grid-banner-inner,
+  .custom-grid-banner-one .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content .dt-sc-grid-banner-inner{padding: 70px 20px 40px;background: transparent !important;}
+/*   
+  .custom-grid-banner h2.dt-sc-main-title,.custom-grid-banner-one    h2.dt-sc-main-title{font-size: var(--DTFontSize_H2);font-weight: 500;text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-thickness: 10px;
+    text-underline-offset: -6px;    
+    text-decoration-skip-ink: none;
+    transition: var(--DTBaseTransition);} */
+
+
+  .custom-grid-banner  .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-grid-banner-inner,
+  .custom-grid-banner-one  .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-grid-banner-inner,
+   .dt-sc-grid-banner.{{block.type}}-{{block.id}} h2.dt-sc-main-title span
+  {
+    position: relative;
+      background: linear-gradient(to bottom, {{block.settings.underline_color | color_modify: 'alpha', 0.6}} 0%, {{block.settings.underline_color | color_modify: 'alpha', 0.6}} 98%);
+    background-size: 100% 10px;
+    background-repeat: no-repeat;
+    background-position: left 80%;
+    transition: all cubic-bezier(.47,1.21,.47,1.21) .3s;
+}
+  
+  @media(max-width:1199px) and (min-width:768px)
+  {
+    #shopify-section-{{section.id}}.home-grid-banner .custom-grid-banner  .dt-sc-grid-banner-section.dt-sc-column.three-column{grid-template-columns: repeat(2,1fr);}
+    #shopify-section-{{section.id}}.home-grid-banner .custom-grid-banner  .dt-sc-grid-banner-section.dt-sc-column.three-column > *:last-child {
+      width: 100%;
+      max-width: 50%;
+      grid-column: 1/3;
+      margin: 0 auto;
+    }
+    .row.custom-grid-banner .dt-sc-grid-banner-section.dt-sc-column.three-column {
+      grid-template-columns: repeat(2,1fr);
+    }
+
+    .row.custom-grid-banner .dt-sc-grid-banner-section.dt-sc-column.three-column > *:last-child {
+      width: 100%;
+      max-width: 50%;
+      grid-column: 1/3;
+      margin: 0 auto;
+    }
+  }
+  .dt-sc-grid-banner.{{block.type}}-{{block.id}} h2.dt-sc-main-title span:after{
+
+    background:{{block.settings.underline_color | color_modify: 'alpha', 0.6}};
+
+  }
+  .dt-sc-grid-banner.{{block.type}}-{{block.id}} a.dt-sc-main-title:hover h2.dt-sc-main-title span{ background-size: 100% 5px;}
+  {% endfor %}
+   h2.dt-sc-main-title  {    
+    text-decoration-color:transparent;
+  }
+/*  a.dt-sc-main-title:hover h2.dt-sc-main-title span:after{
+    opacity:1;
+    bottom:15px; 
+  }
+    a.dt-sc-main-title h2.dt-sc-main-title span:after{ 
+    content:"";
+    width:100%;
+    height:10px;
+    position:absolute;
+    bottom:5px;
+    opacity:1;
+    left:0;
+    z-index:-1;     
+    transition:all cubic-bezier(.47,1.21,.47,1.21) .3s;
+  } */
+
+   @media (min-width: 1541px) {
+    
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo_2_grid .dt-sc-grid-banner-section .dt-sc-grid-banner.list-style .dt-sc-grid-banner-content { max-width: 640px; margin: auto; }
+    
+    {% for block in section.blocks %} 
+     
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo_2_grid .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-description { margin: 40px 0 20px;}
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo_2_grid .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-btn { margin: 50px 10px 0; }
+    {% endfor %} 
+
+  }
+  @media (max-width: 1541px) {
+    
+    {% for block in section.blocks %} 
+    
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo_2_grid .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-btn { margin: 20px 10px 0px; }
+    
+    {% endfor %} 
+
+  }
+  
+  @media (max-width: 767px) {
+
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo_2_grid .dt-sc-grid-banner.list-style .dt-sc-grid-banner-content .dt-sc-grid-banner-inner,
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo_2_grid .dt-sc-grid-banner .dt-sc-grid-banner-content { padding: 20px 0;}
+
+  }
+  
+  @media (max-width: 576px) {
+
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo_2_grid .dt-sc-grid-banner-section .dt-sc-grid-banner.list-style.dt-sc-reverse-columns { flex-direction: inherit; } 
+    
+    {% for block in section.blocks %} 
+
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo_2_grid .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-btn { font-size: calc(var(--DTFontSizeBase) * .75); }
+
+    {% endfor %}
+
+  }
+
+  
+  
+ /*  Demo 4  Custom Css   */
+  {% for block in section.blocks %} 
+  #shopify-section-{{section.id}}.home-grid-banner  .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-grid-banner-content .dt-sc-btn{ background:transparent}
+  #shopify-section-{{section.id}}.home-grid-banner  .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-grid-banner-content .dt-sc-btn:hover{ background:transparent}
+  #shopify-section-{{section.id}}.home-grid-banner  .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-grid-banner-content .dt-sc-btn:before{
+    background: var(--DTPrimaryColor);
+      background: {{ block.settings.block_button_bg_color  }}
+
+      }
+  #shopify-section-{{section.id}}.home-grid-banner  .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-grid-banner-content .dt-sc-btn:hover:before{
+    background: var(--DTPrimaryColor);
+      background: {{ block.settings.block_button_hover_bg_color  }}
+
+      }
+  {% endfor %}
+ #shopify-section-{{section.id}}.home-grid-banner   .dt-sc-grid-banner-content .dt-sc-grid-banner-inner.text-end .dt-sc-btn{ margin-top:30px}
+  #shopify-section-{{section.id}}.home-grid-banner   .dt-sc-grid-banner-content .dt-sc-grid-banner-inner.text-start .dt-sc-btn{margin-top:30px}
+  
+    #shopify-section-{{section.id}}.home-grid-banner  .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style{position:relative;z-index:1}
+  #shopify-section-{{section.id}}.home-grid-banner  .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-image img {
+    object-fit: contain;
+    object-position: 50px 0;
+  }
+
+  #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-inner {
+    background: transparent !important;
+  }
+
+  #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner  .dt-sc-scroll-txt.top-right {
+    position: absolute;
+     
+/*     right: 0; */
+    z-index: -1;
+    animation: marqueeScroll 30s infinite linear;
+  }
+  #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner.demo-4-custom-overlay-2 .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-image img {
+    object-position: right 0 ;
+  }
+ 
+  #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner    .dt-sc-scroll-txt{bottom: 0;}
+  #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner.demo-4-custom-overlay-2 .dt-sc-grid-banner-content.top-left {margin-right: auto;margin-left: 0 ; max-width: 55%;}
+  #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner    .dt-sc-scroll-txt.top-left {
+    position: absolute;
+    
+/*     right: 0; */
+    z-index: -1;
+    animation: marqueeScrollAlternate 30s infinite linear;
+  }
+  
+  #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner .dt-sc-scroll-txt h3 {
+    font-size: 250px;
+    white-space: nowrap;
+    font-weight: bold;
+    text-transform:uppercase;
+  }
+  {% for block in section.blocks %} 
+  #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner  .dt-sc-grid-banner.{{block.type}}-{{block.id}} .dt-sc-scroll-txt h3{color:{{ block.settings.scroll_txt_color }}; }
+  {% endfor %}
+  #shopify-section-{{section.id}}.home-grid-banner  .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-content .dt-sc-grid-banner-inner  .dt-sc-main-title span {
+    font-size: var(--DTFontSize_H1);
+    font-weight: 400;
+  }
+
+  #shopify-section-{{section.id}}.home-grid-banner  .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-content {
+    max-width: 40%;
+    margin-left: auto;
+    margin-top:70px;
+    padding:0px 50px 30px;
+  }
+
+  #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-content .dt-sc-grid-banner-inner  .dt-sc-main-title {
+    font-size: calc(var(--DTFontSize_H1) + 5px);
+    font-weight: bold;
+  }
+
+  #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-content .dt-sc-grid-banner-inner   .dt-sc-sub-title {
+    font-family: var(--DTFontTypo_Custom);
+    font-size: var(--DTFontSize_H4);
+  }
+
+
+ 
+
+  
+  @media(max-width:1540px) and (min-width:1200px) {
+   #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-image img{object-position: 0px 0;}
+   #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner .dt-sc-scroll-txt{    bottom: -40px;}
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-content{max-width:65%}
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-content .dt-sc-grid-banner-inner  .dt-sc-main-title {
+      font-size:  var(--DTFontSize_H1);
+    }
+    #shopify-section-{{section.id}}.home-grid-banner  .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-content .dt-sc-grid-banner-inner  .dt-sc-main-title span {
+      font-size:calc(var(--DTFontSize_H1) - 5px)}
+    #shopify-section-{{section.id}}.home-grid-banner  .row.demo-4-custom-overlay-banner  .dt-sc-grid-banner-content .dt-sc-grid-banner-inner{    padding: 30px 10px;}
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner.demo-4-custom-overlay-2 .dt-sc-grid-banner-content.top-left{max-width:65%}
+  }
+  
+  @media(max-width:1199px){
+    #shopify-section-{{section.id}}.home-grid-banner  .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-inner.text-end > *,
+    #shopify-section-{{section.id}}.home-grid-banner  .row.demo-4-custom-overlay-banner.demo-4-custom-overlay-banner .dt-sc-grid-banner-inner.text-start > *{
+      text-align: center !important;
+      justify-content: center !important;
+    }
+
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner  .dt-sc-grid-banner-inner.text-end,
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner.demo-4-custom-overlay-2  .dt-sc-grid-banner-inner.text-start {
+      text-align: center ;
+      margin-right:0
+    }
+     #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-content{padding:0px 10px;}
+     #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-content{margin-top:0}
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-content,
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner.demo-4-custom-overlay-2 .dt-sc-grid-banner-content
+    {max-width:100% !important;justify-content: center; margin-right:0!important}
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-section .dt-sc-grid-banner .with-overlay:before{opacity:.85}
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-image img{object-fit:cover; object-position:center center}
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner.demo-4-custom-overlay-2  .dt-sc-collection-banner-content[class*=-left] .dt-sc-collection-banner-inner{margin-right:0}
+  }
+  
+  @media(max-width:767px){
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-image img{object-fit:cover; object-position:center center}
+  }
+  @media(max-width:576px){
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner .dt-sc-grid-banner-section .dt-sc-grid-banner.overlay-style .dt-sc-grid-banner-content .dt-sc-grid-banner-inner{padding:0}
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner   .dt-sc-grid-banner-content .dt-sc-grid-banner-inner .dt-sc-main-title span{font-size:30px}
+    #shopify-section-{{section.id}}.home-grid-banner .row.demo-4-custom-overlay-banner  .dt-sc-grid-banner-content .dt-sc-grid-banner-inner .dt-sc-main-title{font-size:35px}
+  }
+
+  @-webkit-keyframes marqueeScroll {
+  from {
+    left: 100%;
+  }
+ to {
+   left: -170%;
+  }
+}
+  
+  @-webkit-keyframes marqueeScrollAlternate {
+ from {
+     right: 100%;
+  }
+  to {
+    right: -140%;
+  }
+}
+ 
+
+</style>
+
+{% schema %}
+{
+"name": "Grid banner", 
+"class": "index-section home-grid-banner",
+"max_blocks": 10,
+"settings": [  
+{
+"type": "checkbox",
+"id": "full",
+"label": "Show Full width"
+},
+{
+"type": "checkbox",
+"id": "spacing_both_ends",
+"label": "Enable Right & Left Spacing (Works only on Fullwidth)",
+"default": false
+},
+{
+"type": "text",
+"id": "padding",
+"label": "Style value (Padding)",
+"default":"0,0",
+"info":"Top(px),Bottom(px)"
+},
+{
+"type": "text",
+"id": "margin",
+"label": "Style value (Margin)",
+"default":"0,0",
+"info":"Top(px),Bottom(px)"
+},
+{
+"type": "checkbox",
+"id": "show_background_image",
+"label": "Enable Background image"
+},
+{
+"type": "image_picker",
+"id": "background_image",
+"label": "Background image",
+"info": "Size: 1920x1280"
+},
+
+{
+"type": "select",
+"id": "background_style",
+"label": "Background Style",
+"default": "none",
+"options": [
+{
+"value": "fixed",
+"label": "Fixed"
+},
+{
+"value": "parallax",
+"label": "Parallax"
+},
+{
+"value": "none",
+"label": "None"
+}
+]
+},
+{
+"type": "select",
+"id": "background_size",
+"label": "Background Size",
+"info": "This will not apply for parallax",
+"default": "auto",
+"options": [
+{
+"value": "auto",
+"label": "Auto"
+},
+{
+"value": "cover",
+"label": "Cover"
+},
+{
+"value": "contain",
+"label": "Contain"
+},
+{
+"value": "repeat",
+"label": "Repeat"
+}
+]
+},
+{
+"type": "checkbox",
+"id": "enable_overlay",
+"label": "Enable Background Color (Used as Background Image Overlay Color too)"
+},
+{
+"type": "color",
+"id": "background_color",
+"label":"Background color"
+},
+{
+"type": "text",
+"id": "overlay_transparency",
+"label": "Overlay Transparency (0.01 to 1)",
+"default": "0.5"
+},
+{
+"type": "text",
+"id": "section_heading",
+"label": "Main Heading",
+"default": "Grid Banner"
+},  
+{
+"type": "text",
+"id": "section_sub_heading",
+"label": "Sub Heading",
+"default": "Sub Heading"
+},  
+{
+"type": "text",
+"id": "section_description",
+"label": "Description",
+"default": "Use this text to share the information which you like!."
+},  
+{
+"type": "text",
+"id": "section_button_text",
+"label": "Link text"
+},
+{
+"type": "url",
+"id": "section_button_link",
+"label": "Link URL"
+},
+
+{
+"type": "header",
+"content": "Section Color settings"
+},
+{
+"type": "color",
+"id": "section_heading_color",
+"label": "Heading color"
+},    
+{
+"type": "color",
+"id": "section_sub_heading_color",
+"label": "Sub heading color"
+},   
+{
+"type": "color",
+"id": "section_description_color",
+"label": "Description color"
+},  
+{
+"type": "color",
+"id": "section_button_bg_color",
+"label": "Button bg color"
+},   
+{
+"type": "color",
+"id": "section_button_text_color",
+"label": "Button text color"
+},   
+{
+"type": "color",
+"id": "section_button_hover_bg_color",
+"label": "Button hover bg color"
+},   
+{
+"type": "color",
+"id": "section_button_hover_text_color",
+"label": "Button hover text color"
+},
+{
+"type": "select",
+"id": "heading_position",
+"label": "Heading Position",
+"options": [
+{
+"value": "text-center",
+"label": "Center"
+},
+{
+"value": "text-start",
+"label": "Left"
+},
+{
+"value": "text-end",
+"label": "right"
+}
+]
+},
+{
+"type": "header",
+"content": "Display Settings"
+},
+{
+"type": "select",
+"id": "block_banner_style",
+"label": "Banner Style",
+"options": [
+{
+"value": "grid",
+"label": "Grid"
+},
+{
+"value": "list",
+"label": "List"
+},
+{
+"value": "overlay",
+"label": "Overlay"
+}
+]
+},
+{
+"type": "text",
+"id": "column_gap",
+"label": "Column Gap - Leave empty for Default Gap (in px)",
+"default":"30"
+},
+{
+"type": "select",
+"id": "grid",
+"label": "Item per row (Select '1' for List Style)",
+"default": "2",
+"options": [
+{
+"value": "1",
+"label": "1"
+},
+{
+"value": "2",
+"label": "2"
+},
+{
+"value": "3",
+"label": "3"
+},
+{
+"value": "4",
+"label": "4"
+},
+{
+"value": "5",
+"label": "5"
+},
+{
+"value": "6",
+"label": "6"
+}
+]
+},
+  {
+  "id": "slides_per_view",
+  "type": "number",
+  "label": "Items per row"
+},
+{
+"type": "text",
+"id": "border_radius",
+"label": "Grid Border Radius(Leave empty for Theme Default Border Radius)",
+"default":"0",
+"info": "Units not needed"
+},
+{
+"type": "checkbox",
+"id": "enable_box_shadow",
+"label": "Enable Box Shadow",
+"default": false
+},
+{
+"type": "checkbox",
+"id": "equal_height",
+"label": "Enable Equal Height (Only for Grid Style)",
+"default": false
+},
+{
+"type": "header",
+"content": "List Style Content Widths"
+}, 
+{
+"type": "text",
+"id": "content_width",
+"label": "Desktop",
+"default":"50/50"
+},
+{
+"type": "text",
+"id": "lap_content_width",
+"label": "Content Width - Laptop (Small Screen)",
+"default":"40/60"
+},
+{
+"type": "header",
+"content": "Overlay Style Height"
+}, 
+{	
+"type": "range",	
+"id": "overlay_style_height",	
+"label": "Minimum Height",
+"min": 200,	
+"max": 1000,	
+"step": 10,	
+"default": 600,	
+"unit": "px"	
+},
+{	
+"type": "range",	
+"id": "overlay_style_height_laptop",	
+"label": "Minimum Height - Laptop (Small Screens)",
+"min": 200,	
+"max": 1000,	
+"step": 10,	
+"default": 500,	
+"unit": "px"	
+},
+{	
+"type": "range",	
+"id": "overlay_style_height_mobile",	
+"label": "Minimum Height (Mobile)",
+"min": 200,	
+"max": 1000,	
+"step": 10,	
+"default": 400,	
+"unit": "px"	
+},
+{
+"type": "header",
+"content": "Custom class"
+},
+{
+"type": "text",
+"id": "custom_class_name",
+"label": "Add your custom class name here"
+}
+],
+"blocks": [
+{
+"type": "content",
+"name": "Block",    
+"settings": [  
+
+{
+"type": "image_picker",
+"id": "block_image",
+"label": "Image",
+"info": "Size: 1280x820"
+},
+{
+"type": "checkbox",
+"id": "show_image",
+"label": "Show image",
+"default": true
+},
+{
+"type": "text",
+"id": "block_title",
+"label": "Title",
+"default": "Title"
+},
+{
+"type":"color",
+"id":"underline_color",
+"label":"Underline Color"
+},
+{
+"type": "text",
+"id": "block_sub_title",
+"label": "Sub title",
+"default": "Sub title"
+},  
+{
+"type": "text",
+"id": "block_description",
+"label": "Description",
+"default": "Short description"
+},  
+{
+"type": "checkbox",
+"id": "show_scroll_txt",
+"label": "Show Scroll Text",
+"default": false
+},
+{
+"type": "text",
+"id": "block_scroll_txt",
+"label": "Scroll Text",
+"default": "Scroll Text"
+}, 
+{
+"type": "text",
+"id": "block_button_text",
+"label": "Link text"
+},
+{
+"type": "url",
+"id": "block_button_link",
+"label": "Link URL"
+},
+{
+"type": "checkbox",
+"id": "use_title_link",
+"label": "Use Link to Heading"
+},
+{
+"type": "checkbox",
+"id": "enable_button_link_2",
+"label": "Show image",
+"default": false
+},
+{
+"type": "text",
+"id": "block_button_text_2",
+"label": "Link text-2"
+},
+{
+"type": "url",
+"id": "block_button_link_2",
+"label": "Link URL-2"
+},
+
+{
+"type": "select",
+"id": "block_text_align",
+"label": "Text alignment",
+"options": [
+{
+"value": "text-center",
+"label": "center"
+},
+{
+"value": "text-start",
+"label": "Left"
+},
+{
+"value": "text-end",
+"label": "right"
+}
+]
+},
+{
+"type": "select",
+"id": "content_position",
+"label": "Content position (Not for Grid Style)",
+"options": [
+{
+"value": "top-left",
+"label": "Top Left"
+},
+{
+"value": "top-center",
+"label": "Top Center"
+},
+{
+"value": "top-right",
+"label": "Top Right"
+},
+{
+"value": "center-left",
+"label": "Center left"
+},
+{
+"value": "center",
+"label": "Center"
+},
+{
+"value": "center-right",
+"label": "Center right"
+},
+{
+"value": "bottom-left",
+"label": "Bottom left"
+},
+{
+"value": "bottom-center",
+"label": "Bottom center"
+},
+{
+"value": "bottom-right",
+"label": "Bottom right"
+}     
+],
+"default": "center"
+},
+{
+"type": "header",
+"content": "Reverse Columns (Not for overlay style)"
+}, 
+{
+"type": "checkbox",
+"id": "reverse_column",
+"label": "Content reverse",
+"default": false
+},
+{
+"type": "header",
+"content": "Block Color settings"
+},   
+{
+"type": "color",
+"id": "block_banner_bg",
+"label": "Banner BG"
+},
+{
+"type": "color",
+"id": "block_content_box_bg",
+"label": "Content Box BG (Only for for List Style)"
+},
+{
+"type": "color",
+"id": "block_heading_color",
+"label": "Heading color"
+},    
+{
+"type": "color",
+"id": "block_sub_heading_color",
+"label": "Sub heading color"
+},  
+{
+"type": "color",
+"id": "scroll_txt_color",
+"label": "Scroll Text color"
+}, 
+{
+"type": "color",
+"id": "block_description_color",
+"label": "Description color"
+},  
+{
+"type": "color",
+"id": "block_button_bg_color",
+"label": "Button bg color"
+},   
+{
+"type": "color",
+"id": "block_button_text_color",
+"label": "Button text color"
+},   
+{
+"type": "color",
+"id": "block_button_hover_bg_color",
+"label": "Button hover bg color"
+},   
+{
+"type": "color",
+"id": "block_button_hover_text_color",
+"label": "Button hover text color"
+},
+
+  
+{
+"type": "color",
+"id": "block_button_bg_color_2",
+"label": "Secondary Button bg color"
+},   
+{
+"type": "color",
+"id": "block_button_text_color_2",
+"label": "Secondary Button text color"
+},   
+{
+"type": "color",
+"id": "block_button_hover_bg_color_2",
+"label": "Secondary Button hover bg color"
+},   
+{
+"type": "color",
+"id": "block_button_hover_text_color_2",
+"label": "Secondary Button hover text color"
+},
+
+{
+"type": "header",
+"content": "Overlay Settings"
+},
+{
+"type": "select",
+"id": "overlay_style",
+"label": "Overlay Style",
+"options": [
+{
+"value": "use_overlay",
+"label": "Normal Overlay"
+},
+{
+"value": "use_gradient_overlay",
+"label": "Gradient Overlay"
+}
+]
+},
+{
+"type": "color",
+"id": "overlay_color",
+"label": "Overlay color"
+},
+{
+"type": "text",
+"id": "overlay_opacity",
+"label": "Overlay Opacity (0.01 to 1)",
+"default": "0.5"
+},
+{
+"type": "text",
+"id": "rotation_degree",
+"label": "Gradient Position (0 to 360) - Only for Gradient Overlay",
+"default": "180"
+}
+]
+}
+],
+"presets": [
+{
+"name": "Grid banner",
+"category": "Grid banners",
+"blocks": [        
+{
+"type": "content"
+},
+{
+"type": "content"
+}
+]
+}
+]
+}
+{% endschema %}
