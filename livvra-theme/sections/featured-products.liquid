@@ -1,359 +1,219 @@
-<section class="featured-products section section-cream" id="featuredProducts">
-  <div class="container">
-    <div class="section-header" data-animate="fade-up">
-      <span class="section-label">Our Products</span>
-      <h2 class="section-title">Featured <span>Products</span></h2>
-      <div class="divider">
-        <div class="divider-line"></div>
-        <span class="divider-icon">🌿</span>
-        <div class="divider-line"></div>
+<style>
+.featured-products-section {
+  background: #fff; padding: 60px 30px;
+}
+.fp-section-title-wrap { text-align:center; margin-bottom:30px; }
+.fp-heading {
+  font-family: 'Playfair Display', serif; font-size: 36px;
+  color: #1E3D1A; font-weight: 700; margin-bottom: 5px;
+}
+.fp-subheading {
+  font-size: 13px; color: #888; font-weight: 500;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+/* Category Tabs */
+.fp-tabs {
+  display: flex; justify-content: center; gap: 12px;
+  margin-bottom: 35px; flex-wrap: wrap;
+}
+.fp-tab {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border: 2px solid #E0D5BC;
+  background: #fff; border-radius: 30px; cursor: pointer;
+  font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 500;
+  color: #333; transition: .25s;
+}
+.fp-tab .fp-tab-icon { font-size: 18px; }
+.fp-tab.active { background: #2D5A27; color: #fff; border-color: #2D5A27; }
+.fp-tab:hover:not(.active) { border-color: #2D5A27; color: #2D5A27; }
+
+/* Product Grid */
+.fp-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 20px;
+  max-width: 1100px; margin: 0 auto;
+}
+
+/* Product Card */
+.fp-product-card {
+  background: #fff; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07); transition: .3s;
+  border: 1px solid #E0D5BC; cursor: pointer;
+}
+.fp-product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 35px rgba(0,0,0,0.13); }
+.fp-img-wrap {
+  position: relative; height: 245px; overflow: hidden; background: #F5F0E0;
+}
+.fp-img-wrap img { width:100%; height:100%; object-fit:cover; transition:.5s; }
+.fp-product-card:hover .fp-img-wrap img { transform:scale(1.06); }
+.fp-sale-corner {
+  position: absolute; top: 12px; left: 12px;
+  background: #2D5A27; color: #fff; padding: 4px 10px;
+  border-radius: 5px; font-size: 11px; font-weight: 700; letter-spacing: .5px;
+}
+.fp-variant-tag {
+  position: absolute; bottom: 10px; left: 10px;
+  background: rgba(255,255,255,0.92); color: #333;
+  padding: 3px 10px; border-radius: 4px; font-size: 11px;
+  font-weight: 600; border: 1px solid #E0D5BC;
+}
+.fp-card-info { padding: 14px 16px 16px; }
+.fp-star-row { display:flex; align-items:center; gap:5px; margin-bottom:6px; }
+.fp-stars { color: #F5A623; font-size: 13px; }
+.fp-review-cnt { font-size: 11px; color: #999; }
+.fp-name {
+  font-size: 13px; font-weight: 700; color: #2C2C2C;
+  text-transform: uppercase; letter-spacing: .3px; margin-bottom: 8px; line-height:1.3;
+}
+.fp-price-row { display:flex; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+.fp-price-now { font-size: 16px; font-weight: 700; color: #1E3D1A; }
+.fp-price-was { font-size: 13px; color: #aaa; text-decoration: line-through; }
+.fp-off-badge {
+  font-size: 11px; font-weight: 700; color: #E53E3E;
+  background: #FFF0F0; padding: 2px 6px; border-radius: 3px;
+}
+.fp-add-btn {
+  display: block; width: 100%; padding: 11px; background: #2D5A27; color: #fff;
+  border: none; border-radius: 7px; font-family: 'Poppins', sans-serif;
+  font-size: 13px; font-weight: 600; cursor: pointer; letter-spacing: .5px;
+  text-transform: uppercase; transition: .3s;
+}
+.fp-add-btn:hover { background: #1E3D1A; }
+.fp-sold-btn {
+  display: block; width: 100%; padding: 11px;
+  background: #e0d5bc; color: #888; border: none; border-radius: 7px;
+  font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600;
+  cursor: not-allowed; text-transform: uppercase; letter-spacing: .5px;
+}
+</style>
+
+<section class="featured-products-section">
+  <div class="fp-section-title-wrap">
+    <h2 class="fp-heading">Featured Products</h2>
+    <p class="fp-subheading">Shop By Categories</p>
+  </div>
+
+  <div class="fp-tabs">
+    <button class="fp-tab active" data-filter="all">
+      <span class="fp-tab-icon">🏆</span> Bestseller
+    </button>
+    <button class="fp-tab" data-filter="beauty">
+      <span class="fp-tab-icon">✨</span> Beauty & Skin
+    </button>
+    <button class="fp-tab" data-filter="supplement">
+      <span class="fp-tab-icon">💎</span> Supplements
+    </button>
+    <button class="fp-tab" data-filter="oil">
+      <span class="fp-tab-icon">💧</span> Oils
+    </button>
+    <button class="fp-tab" data-filter="protein">
+      <span class="fp-tab-icon">💪</span> Protein
+    </button>
+  </div>
+
+  <div class="fp-grid" id="fpGrid">
+
+    {% for product in collections.all.products limit: 8 %}
+    <div class="fp-product-card"
+         data-filter="{{ product.tags | join: ',' | downcase }}">
+      <div class="fp-img-wrap">
+        {% if product.compare_at_price > product.price %}
+          <div class="fp-sale-corner">Sale</div>
+        {% endif %}
+        {% if product.images.first %}
+          <img src="{{ product.images.first | img_url: '500x' }}" alt="{{ product.title }}">
+        {% else %}
+          <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500&q=80" alt="{{ product.title }}">
+        {% endif %}
+        {% if product.variants.first.title != 'Default Title' %}
+          <span class="fp-variant-tag">{{ product.variants.first.title }}</span>
+        {% endif %}
       </div>
-      <p class="section-subtitle">Discover our range of authentic Ayurvedic products crafted with ancient wisdom and modern science</p>
+      <div class="fp-card-info">
+        <div class="fp-star-row">
+          <span class="fp-stars">★★★★★</span>
+          <span class="fp-review-cnt">{{ product.metafields.reviews.rating_count | default: '100+' }} reviews</span>
+        </div>
+        <div class="fp-name">{{ product.title }}</div>
+        <div class="fp-price-row">
+          <span class="fp-price-now">₹{{ product.price | money_without_currency }}/-</span>
+          {% if product.compare_at_price > product.price %}
+            <span class="fp-price-was">₹{{ product.compare_at_price | money_without_currency }}</span>
+            <span class="fp-off-badge">
+              -{{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}% OFF
+            </span>
+          {% endif %}
+        </div>
+        {% if product.available %}
+          <button class="fp-add-btn" onclick="addToCart('{{ product.variants.first.id }}')">Add to Cart</button>
+        {% else %}
+          <button class="fp-sold-btn" disabled>Sold Out</button>
+        {% endif %}
+      </div>
     </div>
-
-    <!-- Category Filter Tabs -->
-    <div class="product-filter-tabs" data-animate="fade-up">
-      <button class="filter-tab active" data-filter="all">
-        <span class="tab-emoji">🌟</span> All Products
-      </button>
-      <button class="filter-tab" data-filter="beauty">
-        <span class="tab-emoji">✨</span> Beauty & Skin
-      </button>
-      <button class="filter-tab" data-filter="wellness">
-        <span class="tab-emoji">🌿</span> Wellness
-      </button>
-      <button class="filter-tab" data-filter="protein">
-        <span class="tab-emoji">💪</span> Protein
-      </button>
-      <button class="filter-tab" data-filter="combo">
-        <span class="tab-emoji">🎁</span> Combo Deals
-      </button>
-    </div>
-
-    <!-- Products Grid -->
-    <div class="products-grid grid-4 stagger-children" id="productsGrid">
-
-      <!-- Product 1: Kumkumadi Beauty Oil -->
-      <div class="product-card" data-animate="fade-up" data-delay="100" data-category="beauty">
-        <div class="product-card-img">
-          <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=500&q=80" 
-               alt="LIVVRA Kumkumadi Beauty Oil" loading="lazy"
-               onerror="this.src='https://placehold.co/500x500/e8f5ee/0D4A2D?text=Kumkumadi+Oil'">
-          <div class="product-card-badge">
-            <span class="badge badge-bestseller">Bestseller</span>
-            <span class="badge badge-offer">40% OFF</span>
-          </div>
-          <div class="product-card-actions">
-            <button class="card-action-btn" title="Wishlist">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-              </svg>
-            </button>
-            <button class="card-action-btn" title="Quick View">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-              </svg>
-            </button>
-          </div>
+    {% else %}
+    <!-- Placeholder when no products loaded yet -->
+    {% assign demo_products = "Kumkumadi Beauty Oil|beauty oil|1299|1799|30ml|4.9|1049,Nabhyam Amrit Oil|oil wellness|999|1299|50ml|4.7|387,Gold Shilajit Resin|supplement|2199|2999|20g|4.9|217,Yeast Protein Chocolate|protein|1799|2299|500g|4.7|32,Dy-B-Fuel Ras|supplement|1499|1999|100ml|4.8|89,Gold Shilajit Combo|supplement|3999|5499|Combo|4.9|67,Yeast Protein Combo|protein|3499|4599|3 Jars|4.8|45,Dy-B-Fuel Combo|supplement|2999|3999|Combo|4.8|38" | split: "," %}
+    {% for pd in demo_products %}
+      {% assign info = pd | split: "|" %}
+      <div class="fp-product-card" data-cats="{{ info[1] }}">
+        <div class="fp-img-wrap">
+          <div class="fp-sale-corner">Sale</div>
+          <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500&q=80" alt="{{ info[0] }}">
+          <span class="fp-variant-tag">{{ info[4] }}</span>
         </div>
-        <div class="product-card-body">
-          <p class="product-card-category">Beauty & Skincare</p>
-          <h3 class="product-card-title">LIVVRA Kumkumadi Beauty Oil (10ml)</h3>
-          <div class="product-card-rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-count">(842 reviews)</span>
+        <div class="fp-card-info">
+          <div class="fp-star-row">
+            <span class="fp-stars">★★★★★</span>
+            <span class="fp-review-cnt">{{ info[6] }} reviews</span>
           </div>
-          <div class="product-card-price">
-            <span class="price-current">₹699</span>
-            <span class="price-original">₹1,199</span>
-            <span class="price-discount">40% OFF</span>
+          <div class="fp-name">{{ info[0] }}</div>
+          <div class="fp-price-row">
+            <span class="fp-price-now">₹{{ info[2] }}/-</span>
+            <span class="fp-price-was">₹{{ info[3] }}</span>
           </div>
-          <a href="/products/kumkumadi-beauty-oil" class="btn-add-cart">Add to Cart</a>
+          <button class="fp-add-btn">Add to Cart</button>
         </div>
       </div>
-
-      <!-- Product 2: Gold Shilajit -->
-      <div class="product-card" data-animate="fade-up" data-delay="200" data-category="wellness">
-        <div class="product-card-img">
-          <img src="https://images.unsplash.com/photo-1609205807107-a9cf2a65b2e3?w=500&q=80" 
-               alt="LIVVRA Gold Shilajit Resin" loading="lazy"
-               onerror="this.src='https://placehold.co/500x500/f5e9c8/C9A84C?text=Shilajit+Resin'">
-          <div class="product-card-badge">
-            <span class="badge badge-new">New</span>
-            <span class="badge badge-offer">35% OFF</span>
-          </div>
-          <div class="product-card-actions">
-            <button class="card-action-btn" title="Wishlist">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-              </svg>
-            </button>
-            <button class="card-action-btn" title="Quick View">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-        <div class="product-card-body">
-          <p class="product-card-category">Wellness & Vitality</p>
-          <h3 class="product-card-title">LIVVRA Gold Shilajit Resin 75% Fulvic Acid (20g)</h3>
-          <div class="product-card-rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-count">(1,204 reviews)</span>
-          </div>
-          <div class="product-card-price">
-            <span class="price-current">₹1,299</span>
-            <span class="price-original">₹1,999</span>
-            <span class="price-discount">35% OFF</span>
-          </div>
-          <a href="/products/livvra-gold-shilajit-resin" class="btn-add-cart">Add to Cart</a>
-        </div>
-      </div>
-
-      <!-- Product 3: Nabhyam Oil -->
-      <div class="product-card" data-animate="fade-up" data-delay="300" data-category="wellness">
-        <div class="product-card-img">
-          <img src="https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=500&q=80" 
-               alt="Livvra Nabhyam Amrit Oil" loading="lazy"
-               onerror="this.src='https://placehold.co/500x500/e8f5ee/0D4A2D?text=Nabhyam+Oil'">
-          <div class="product-card-badge">
-            <span class="badge badge-sale">Sale</span>
-          </div>
-          <div class="product-card-actions">
-            <button class="card-action-btn" title="Wishlist">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-        <div class="product-card-body">
-          <p class="product-card-category">Wellness & Navel Care</p>
-          <h3 class="product-card-title">Livvra Nabhyam Amrit Oil - Ayurvedic Navel Care Oil (30ml)</h3>
-          <div class="product-card-rating">
-            <span class="stars">★★★★☆</span>
-            <span class="rating-count">(567 reviews)</span>
-          </div>
-          <div class="product-card-price">
-            <span class="price-current">₹549</span>
-            <span class="price-original">₹799</span>
-            <span class="price-discount">31% OFF</span>
-          </div>
-          <a href="/products/livvra-nabhyam-amrit-oil" class="btn-add-cart">Add to Cart</a>
-        </div>
-      </div>
-
-      <!-- Product 4: Dy-B-Fuel Ras -->
-      <div class="product-card" data-animate="fade-up" data-delay="400" data-category="wellness">
-        <div class="product-card-img">
-          <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&q=80" 
-               alt="LIVVRA Dy-B-Fuel Ras" loading="lazy"
-               onerror="this.src='https://placehold.co/500x500/e8f5ee/0D4A2D?text=Dy-B-Fuel+Ras'">
-          <div class="product-card-badge">
-            <span class="badge badge-sale">Sale</span>
-          </div>
-          <div class="product-card-actions">
-            <button class="card-action-btn" title="Wishlist">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-        <div class="product-card-body">
-          <p class="product-card-category">Blood Sugar Support</p>
-          <h3 class="product-card-title">LIVVRA Dy-B-Fuel Ras - Blood Sugar Support (1000ml)</h3>
-          <div class="product-card-rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-count">(389 reviews)</span>
-          </div>
-          <div class="product-card-price">
-            <span class="price-current">₹1,499</span>
-            <span class="price-original">₹2,299</span>
-            <span class="price-discount">35% OFF</span>
-          </div>
-          <a href="/products/livvra-dy-b-fuel-ras" class="btn-add-cart">Add to Cart</a>
-        </div>
-      </div>
-
-      <!-- Product 5: Yeast Protein Chocolate -->
-      <div class="product-card" data-animate="fade-up" data-delay="100" data-category="protein">
-        <div class="product-card-img">
-          <img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=500&q=80" 
-               alt="LIVVRA Yeast Protein Chocolate" loading="lazy"
-               onerror="this.src='https://placehold.co/500x500/2D1B00/FFF?text=Yeast+Protein'">
-          <div class="product-card-badge">
-            <span class="badge badge-bestseller">Bestseller</span>
-          </div>
-          <div class="product-card-actions">
-            <button class="card-action-btn" title="Wishlist">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-        <div class="product-card-body">
-          <p class="product-card-category">Protein & Fitness</p>
-          <h3 class="product-card-title">LIVVRA Yeast-Based Protein - Chocolate Flavour (1kg)</h3>
-          <div class="product-card-rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-count">(723 reviews)</span>
-          </div>
-          <div class="product-card-price">
-            <span class="price-current">₹2,499</span>
-            <span class="price-original">₹3,799</span>
-            <span class="price-discount">34% OFF</span>
-          </div>
-          <a href="/products/livvra-yeast-protein-chocolate" class="btn-add-cart">Add to Cart</a>
-        </div>
-      </div>
-
-      <!-- Product 6: Yeast Protein Mango -->
-      <div class="product-card" data-animate="fade-up" data-delay="200" data-category="protein">
-        <div class="product-card-img">
-          <img src="https://images.unsplash.com/photo-1559181567-c3190ca9d222?w=500&q=80" 
-               alt="LIVVRA Yeast Protein Mango" loading="lazy"
-               onerror="this.src='https://placehold.co/500x500/FFF3E0/E65100?text=Mango+Protein'">
-          <div class="product-card-badge">
-            <span class="badge badge-new">New</span>
-          </div>
-          <div class="product-card-actions">
-            <button class="card-action-btn" title="Wishlist">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-        <div class="product-card-body">
-          <p class="product-card-category">Protein & Fitness</p>
-          <h3 class="product-card-title">LIVVRA Yeast-Based Protein - Mango Flavour (1kg)</h3>
-          <div class="product-card-rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-count">(312 reviews)</span>
-          </div>
-          <div class="product-card-price">
-            <span class="price-current">₹2,499</span>
-            <span class="price-original">₹3,799</span>
-            <span class="price-discount">34% OFF</span>
-          </div>
-          <a href="/products/livvra-yeast-protein-mango" class="btn-add-cart">Add to Cart</a>
-        </div>
-      </div>
-
-      <!-- Product 7: Shilajit Combo -->
-      <div class="product-card" data-animate="fade-up" data-delay="300" data-category="combo">
-        <div class="product-card-img">
-          <img src="https://images.unsplash.com/photo-1609205807107-a9cf2a65b2e3?w=500&q=80" 
-               alt="LIVVRA Gold Shilajit Combo" loading="lazy"
-               onerror="this.src='https://placehold.co/500x500/f5e9c8/C9A84C?text=Shilajit+Combo'">
-          <div class="product-card-badge">
-            <span class="badge badge-offer">35% OFF</span>
-          </div>
-          <div class="product-card-actions">
-            <button class="card-action-btn" title="Wishlist">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-        <div class="product-card-body">
-          <p class="product-card-category">Combo Pack</p>
-          <h3 class="product-card-title">LIVVRA Gold Shilajit Resin - 2 Pack Combo (20g x 2) 35% OFF</h3>
-          <div class="product-card-rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-count">(198 reviews)</span>
-          </div>
-          <div class="product-card-price">
-            <span class="price-current">₹2,399</span>
-            <span class="price-original">₹3,999</span>
-            <span class="price-discount">40% OFF</span>
-          </div>
-          <a href="/products/livvra-gold-shilajit-combo" class="btn-add-cart">Add to Cart</a>
-        </div>
-      </div>
-
-      <!-- Product 8: Protein Combo -->
-      <div class="product-card" data-animate="fade-up" data-delay="400" data-category="combo">
-        <div class="product-card-img">
-          <img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=500&q=80" 
-               alt="LIVVRA Protein Combo" loading="lazy"
-               onerror="this.src='https://placehold.co/500x500/0a1a2e/FFF?text=Protein+Combo'">
-          <div class="product-card-badge">
-            <span class="badge badge-offer">35% OFF</span>
-          </div>
-          <div class="product-card-actions">
-            <button class="card-action-btn" title="Wishlist">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-        <div class="product-card-body">
-          <p class="product-card-category">Combo Pack</p>
-          <h3 class="product-card-title">LIVVRA Yeast Protein - 2 Pack Combo (1kg x 2) 35% OFF</h3>
-          <div class="product-card-rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-count">(156 reviews)</span>
-          </div>
-          <div class="product-card-price">
-            <span class="price-current">₹4,499</span>
-            <span class="price-original">₹7,599</span>
-            <span class="price-discount">41% OFF</span>
-          </div>
-          <a href="/products/livvra-yeast-protein-combo" class="btn-add-cart">Add to Cart</a>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="text-center mt-40" data-animate="fade-up">
-      <a href="/collections/all" class="btn btn-secondary btn-lg">View All Products →</a>
-    </div>
+    {% endfor %}
+    {% endfor %}
   </div>
 </section>
 
-<style>
-.product-filter-tabs {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-bottom: 48px;
+<script>
+(function(){
+  const tabs = document.querySelectorAll('.fp-tab');
+  const cards = document.querySelectorAll('.fp-product-card');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', function(){
+      tabs.forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+      const filter = this.dataset.filter;
+      cards.forEach(card => {
+        const cats = (card.dataset.cats || card.dataset.filter || '').toLowerCase();
+        if (filter === 'all' || cats.includes(filter)) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+})();
+
+function addToCart(variantId) {
+  fetch('/cart/add.js', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({id: variantId, quantity: 1})
+  }).then(r => r.json()).then(() => {
+    window.location.href = '/cart';
+  }).catch(e => console.log(e));
 }
-.filter-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 22px;
-  border-radius: 50px;
-  border: 2px solid var(--border);
-  background: #fff;
-  color: var(--text-secondary);
-  font-family: 'Poppins', sans-serif;
-  font-size: 13.5px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.25s ease;
+</script>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": []
 }
-.filter-tab:hover {
-  border-color: var(--green-dark);
-  color: var(--green-dark);
-  background: var(--green-light);
-}
-.filter-tab.active {
-  background: var(--green-dark);
-  border-color: var(--green-dark);
-  color: #fff;
-  box-shadow: 0 4px 16px rgba(13,74,45,0.3);
-}
-.tab-emoji { font-size: 16px; }
-.products-grid { margin-bottom: 0; }
-.product-card.hidden { display: none; }
-.mt-40 { margin-top: 40px; }
-.text-center { text-align: center; }
-</style>
+{% endschema %}
