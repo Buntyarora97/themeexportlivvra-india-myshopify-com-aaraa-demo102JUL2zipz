@@ -1,0 +1,787 @@
+
+<section
+  id="bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb"
+  class="bp4-section"
+  style="
+    --bp-bg: #fffbeb;
+    --bp-heading-color: #664522;
+    --bp-card-bg: #fffdf1;
+    --bp-card-border-color: #664522;
+    --bp-title-color: #664522;
+    --bp-text-color: #616725;
+    --bp-line-color: #ac9465;
+    --bp-number-bg: #a5734f;
+    --bp-number-color: #fff0a0;
+    --bp-image-bg: rgba(0,0,0,0);
+    --bp-image-border-color: #d69a51;
+  "
+>
+  
+
+  
+    <div class="bp4-mobile-heading-wrap">
+      
+        <img
+          class="bp4-mobile-heading-image"
+          src="//kasutam.com/cdn/shop/files/procces_mobile_07dee668-bf65-40da-8c95-5c2c48fb223c.svg?v=1777023745&width=2000"
+          alt="The Traditional Journey of Our Ghee"
+          loading="lazy"
+        >
+      
+    </div>
+
+    <div class="bp4-mobile-heading-spacer" aria-hidden="true"></div>
+  
+
+  <div class="bp4-wrapper">
+    <div class="bp4-left">
+      
+        <div class="bp4-desktop-heading bp4-animated-heading">
+          <p>The Traditional<br/>Journey Of Our<br/>Ghee</p>
+        </div>
+      
+    </div>
+
+    <div class="bp4-right">
+      <div class="bp4-steps">
+        
+          <div class="bp4-step" style="--bp-step-index: 0;" >
+            <div class="bp4-marker-col">
+              <span class="bp4-marker bp4-marker--image">
+                
+                  <img
+                    src="//kasutam.com/cdn/shop/files/1_b062e056-1c79-4c8e-b0f8-0abc1aab79c3.svg?v=1778669349&width=1000"
+                    alt="Milking with care"
+                    loading="lazy"
+                  >
+                
+              </span>
+            </div>
+
+            <div class="bp4-card">
+              
+                <div class="bp4-image-box">
+                  <div class="bp4-image bp4-image--circle">
+                    <img
+                      src="//kasutam.com/cdn/shop/files/Untitled_-_2025-01-28T120645.818.webp?v=1777024719&width=1000"
+                      alt="Milking with care"
+                      loading="lazy"
+                    >
+                  </div>
+                </div>
+              
+
+              <div class="bp4-copy">
+                
+                  <h3>Milking with care</h3>
+                
+
+                
+                  <p>A2 Desi Cows are Milked by Hand, Honoring Ancient Ayurvedic traditions for purity and authenticity.</p>
+                
+              </div>
+            </div>
+          </div>
+        
+          <div class="bp4-step" style="--bp-step-index: 1;" >
+            <div class="bp4-marker-col">
+              <span class="bp4-marker bp4-marker--image">
+                
+                  <img
+                    src="//kasutam.com/cdn/shop/files/2_948ef497-72ef-4f84-ab5f-e625c9c53c11.svg?v=1778669350&width=1000"
+                    alt="Heating Milk and Preparing Curd"
+                    loading="lazy"
+                  >
+                
+              </span>
+            </div>
+
+            <div class="bp4-card">
+              
+                <div class="bp4-image-box">
+                  <div class="bp4-image bp4-image--circle">
+                    <img
+                      src="//kasutam.com/cdn/shop/files/2.webp?v=1777116675&width=1000"
+                      alt="Heating Milk and Preparing Curd"
+                      loading="lazy"
+                    >
+                  </div>
+                </div>
+              
+
+              <div class="bp4-copy">
+                
+                  <h3>Heating Milk and Preparing Curd</h3>
+                
+
+                
+                  <p>Heat A2 milk in a clay pot, add curd culture, and let it ferment into rich curd.</p>
+                
+              </div>
+            </div>
+          </div>
+        
+          <div class="bp4-step" style="--bp-step-index: 2;" >
+            <div class="bp4-marker-col">
+              <span class="bp4-marker bp4-marker--image">
+                
+                  <img
+                    src="//kasutam.com/cdn/shop/files/3_ebf6ac5b-adaa-4545-87d9-cb2ca738a232.svg?v=1778669350&width=1000"
+                    alt="Traditionally wood churned"
+                    loading="lazy"
+                  >
+                
+              </span>
+            </div>
+
+            <div class="bp4-card">
+              
+                <div class="bp4-image-box">
+                  <div class="bp4-image bp4-image--circle">
+                    <img
+                      src="//kasutam.com/cdn/shop/files/3.webp?v=1777116725&width=1000"
+                      alt="Traditionally wood churned"
+                      loading="lazy"
+                    >
+                  </div>
+                </div>
+              
+
+              <div class="bp4-copy">
+                
+                  <h3>Traditionally wood churned</h3>
+                
+
+                
+                  <p>The curd is churned using a wooden bilona, extracting rich and wholesome butter.</p>
+                
+              </div>
+            </div>
+          </div>
+        
+          <div class="bp4-step" style="--bp-step-index: 3;" >
+            <div class="bp4-marker-col">
+              <span class="bp4-marker bp4-marker--image">
+                
+                  <img
+                    src="//kasutam.com/cdn/shop/files/4_3573f6f7-6832-4b15-b060-22c560a8a5b2.svg?v=1778669350&width=1000"
+                    alt="Slow Cooking the Butter"
+                    loading="lazy"
+                  >
+                
+              </span>
+            </div>
+
+            <div class="bp4-card">
+              
+                <div class="bp4-image-box">
+                  <div class="bp4-image bp4-image--circle">
+                    <img
+                      src="//kasutam.com/cdn/shop/files/4.webp?v=1777116750&width=1000"
+                      alt="Slow Cooking the Butter"
+                      loading="lazy"
+                    >
+                  </div>
+                </div>
+              
+
+              <div class="bp4-copy">
+                
+                  <h3>Slow Cooking the Butter</h3>
+                
+
+                
+                  <p>This process evaporates water content and converts the butter into aromatic golden ghee.</p>
+                
+              </div>
+            </div>
+          </div>
+        
+          <div class="bp4-step" style="--bp-step-index: 4;" >
+            <div class="bp4-marker-col">
+              <span class="bp4-marker bp4-marker--image">
+                
+                  <img
+                    src="//kasutam.com/cdn/shop/files/5_91956ce0-5255-4c20-8201-2e7af4614aa3.svg?v=1778669349&width=1000"
+                    alt="Filtering and Packaging"
+                    loading="lazy"
+                  >
+                
+              </span>
+            </div>
+
+            <div class="bp4-card">
+              
+                <div class="bp4-image-box">
+                  <div class="bp4-image bp4-image--circle">
+                    <img
+                      src="//kasutam.com/cdn/shop/files/5.webp?v=1777116789&width=1000"
+                      alt="Filtering and Packaging"
+                      loading="lazy"
+                    >
+                  </div>
+                </div>
+              
+
+              <div class="bp4-copy">
+                
+                  <h3>Filtering and Packaging</h3>
+                
+
+                
+                  <p>Once cooled, the pure Bilona A2 Ghee is carefully packaged to preserve its freshness and rich aroma.</p>
+                
+              </div>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb {
+    width: 100% !important;
+    background-color: var(--bp-bg) !important;
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+    overflow: visible !important;
+    position: relative !important;
+    font-family: inherit !important;
+    z-index: 1;
+
+    
+      background-image: url('//kasutam.com/cdn/shop/files/process_2aaae2af-3e21-4c0a-844f-06401bac837e.svg?v=1777018628&width=2400') !important;
+      background-size: cover !important;
+      background-position: center center !important;
+      background-repeat: no-repeat !important;
+    
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb *,
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb *::before,
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb *::after {
+    box-sizing: border-box !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-desktop-floating-image {
+    display: block !important;
+    position: absolute !important;
+    width: 1040px !important;
+    max-width: none !important;
+    height: auto !important;
+    top: 0px !important;
+    left: 0px !important;
+    transform: translateY(0px) !important;
+    opacity: 1.0 !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    user-select: none !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-mobile-heading-wrap {
+    display: none !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-mobile-heading-spacer {
+    display: none !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-wrapper {
+    width: 100% !important;
+    max-width: 2000px !important;
+    margin: 0 auto !important;
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+    display: grid !important;
+    grid-template-columns: 37% minmax(0, 1fr) !important;
+    gap: 100px !important;
+    align-items: stretch !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-left {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    min-height: 100% !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-desktop-heading,
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-desktop-heading * {
+    color: var(--bp-heading-color) !important;
+    font-size: 48px !important;
+    line-height: 1.0 !important;
+    font-weight: 800 !important;
+    letter-spacing: 0px !important;
+    text-transform: capitalize !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-desktop-heading {
+    max-width: 520px !important;
+    transform: translateY(0px) !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-desktop-heading p,
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-mobile-heading-text p {
+    margin: 0 !important;
+  }
+
+  
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-animated-heading {
+      opacity: 0 !important;
+      clip-path: inset(0 100% 0 0) !important;
+      transition:
+        clip-path 2500ms cubic-bezier(0.22, 0.61, 0.36, 1) 100ms,
+        opacity 300ms ease 100ms !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb.bp4-in-view .bp4-animated-heading {
+      opacity: 1 !important;
+      clip-path: inset(0 0 0 0) !important;
+    }
+  
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-steps {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+    width: 100% !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-steps::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 0px !important;
+    bottom: 0px !important;
+    left: calc(98px / 2) !important;
+    transform: translateX(-50%) !important;
+    border-left: 6px dotted var(--bp-line-color) !important;
+    z-index: 0 !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-step {
+    position: relative !important;
+    z-index: 2 !important;
+    display: grid !important;
+    grid-template-columns: 98px minmax(0, 1fr) !important;
+    column-gap: 6px !important;
+    align-items: stretch !important;
+    width: 100% !important;
+  }
+
+  
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-step {
+      opacity: 0 !important;
+      transition:
+        opacity 1300ms ease,
+        transform 1300ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+      transition-delay: calc(var(--bp-step-index) * 150ms) !important;
+    }
+
+    
+      #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-step {
+        transform: translateX(46px) !important;
+      }
+    
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-step.bp4-step-visible {
+      opacity: 1 !important;
+      transform: translate(0, 0) scale(1) !important;
+    }
+  
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-marker-col {
+    min-height: 188px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-marker {
+    width: 78px !important;
+    height: 78px !important;
+    border-radius: 999px !important;
+    background: var(--bp-number-bg) !important;
+    color: var(--bp-number-color) !important;
+    border: 2px solid var(--bp-line-color) !important;
+    font-size: 48px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: visible !important;
+    position: relative !important;
+    z-index: 5 !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-marker--image {
+    background: transparent !important;
+    border: 0 !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-marker--image img {
+    width: 66px !important;
+    height: 66px !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-card {
+    min-height: 188px !important;
+    width: 100% !important;
+    background: var(--bp-card-bg) !important;
+    border: 2px solid var(--bp-card-border-color) !important;
+    border-radius: 38px !important;
+    padding: 26px 34px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 28px !important;
+    overflow: hidden !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-image-box {
+    width: 130px !important;
+    flex: 0 0 130px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-image {
+    width: 130px !important;
+    height: 130px !important;
+    background: var(--bp-image-bg) !important;
+    border: 0px solid var(--bp-image-border-color) !important;
+    overflow: hidden !important;
+    transform: rotate(0deg) !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-image--circle {
+    border-radius: 999px !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-image--blob {
+    border-radius: 40% 60% 54% 46% / 47% 44% 56% 53% !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-image--rounded {
+    border-radius: 24px !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-image--square {
+    border-radius: 0 !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    display: block !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-copy {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: 620px !important;
+    text-align: left !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-copy h3 {
+    margin: 0 0 14px !important;
+    color: var(--bp-title-color) !important;
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+    font-weight: 800 !important;
+    letter-spacing: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+  }
+
+  #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-copy p {
+    margin: 0 !important;
+    color: var(--bp-text-color) !important;
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+    font-weight: 400 !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+  }
+
+  @media screen and (max-width: 989px) {
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb {
+      background-image: none !important;
+      padding-top: 40px !important;
+      padding-bottom: 40px !important;
+      overflow: hidden !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-desktop-floating-image {
+      display: none !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-wrapper {
+      display: block !important;
+      max-width: 100% !important;
+      padding-left: 20px !important;
+      padding-right: 20px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-left {
+      display: none !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-mobile-heading-wrap {
+      display: block !important;
+      padding-left: 20px !important;
+      padding-right: 20px !important;
+      margin-bottom: 36px !important;
+      text-align: center !important;
+    }
+
+    
+      #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-mobile-heading-wrap {
+        width: 100vw !important;
+        margin-left: calc(50% - 50vw) !important;
+        margin-right: calc(50% - 50vw) !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+    
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-mobile-heading-image {
+      display: block !important;
+      width: 132% !important;
+      max-width: 1500px !important;
+      height: auto !important;
+      margin: 0 auto !important;
+      transform: translateY(62px) !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-mobile-heading-text,
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-mobile-heading-text * {
+      color: var(--bp-heading-color) !important;
+      font-size: 42px !important;
+      line-height: 1.1 !important;
+      font-weight: 800 !important;
+      letter-spacing: 0px !important;
+      text-transform: capitalize !important;
+      text-align: center !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-steps {
+      gap: 34px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-steps::before {
+      left: calc(88px / 2) !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-step {
+      grid-template-columns: 88px minmax(0, 1fr) !important;
+      column-gap: 14px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-marker-col {
+      min-height: 184px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-marker {
+      width: 72px !important;
+      height: 72px !important;
+      font-size: 42px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-marker--image img {
+      width: 72px !important;
+      height: 72px !important;
+      max-width: none !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-card {
+      min-height: 184px !important;
+      border-width: 2px !important;
+      border-radius: 32px !important;
+      padding: 18px 18px !important;
+      gap: 16px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-image-box {
+      width: 120px !important;
+      flex: 0 0 120px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-image {
+      width: 120px !important;
+      height: 120px !important;
+      transform: rotate(0deg) !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-copy {
+      max-width: none !important;
+      text-align: left !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-copy h3 {
+      font-size: 26px !important;
+      line-height: 1.2 !important;
+      margin-bottom: 10px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-copy p {
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb {
+      padding-top: 30px !important;
+      padding-bottom: 40px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-wrapper {
+      padding-left: 6px !important;
+      padding-right: 6px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-mobile-heading-spacer {
+      display: block !important;
+      height: 26px !important;
+      width: 100% !important;
+      flex: 0 0 auto !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-mobile-heading-wrap {
+      padding-left: 6px !important;
+      padding-right: 6px !important;
+    }
+
+    
+      #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-mobile-heading-wrap {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+    
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-mobile-heading-text,
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-mobile-heading-text * {
+      font-size: 33px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-steps {
+      gap: 10px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-steps::before {
+      left: calc(54px / 2) !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-step {
+      grid-template-columns: 54px minmax(0, 1fr) !important;
+      column-gap: 7px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-marker-col {
+      min-height: 176px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-marker {
+      width: 44px !important;
+      height: 44px !important;
+      font-size: 30px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-marker--image img {
+      width: 39px !important;
+      height: 39px !important;
+      max-width: none !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-card {
+      min-height: 176px !important;
+      border-width: 2px !important;
+      border-radius: 28px !important;
+      padding: 8px 12px !important;
+      gap: 10px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-image-box {
+      width: 82px !important;
+      flex: 0 0 82px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-image {
+      width: 82px !important;
+      height: 82px !important;
+      transform: rotate(0deg) !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-copy h3 {
+      font-size: 18px !important;
+      line-height: 1.15 !important;
+      margin-bottom: 14px !important;
+    }
+
+    #bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb .bp4-copy p {
+      font-size: 12px !important;
+      line-height: 1.45 !important;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var sectionId = 'bilona-process-template--21907417366751__traditional_ghee_journey_7eKKDb';
+
+    function initBilonaProcess() {
+      var section = document.getElementById(sectionId);
+      if (!section) return;
+
+      var steps = section.querySelectorAll('.bp4-step');
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              section.classList.add('bp4-in-view');
+              steps.forEach(function (step) {
+                step.classList.add('bp4-step-visible');
+              });
+              observer.unobserve(section);
+            }
+          });
+        }, {
+          threshold: 0.18
+        });
+
+        observer.observe(section);
+      } else {
+        section.classList.add('bp4-in-view');
+        steps.forEach(function (step) {
+          step.classList.add('bp4-step-visible');
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initBilonaProcess);
+    } else {
+      initBilonaProcess();
+    }
+
+    document.addEventListener('shopify:section:load', function (event) {
+      if (event.target && event.target.querySelector('#' + sectionId)) {
+        initBilonaProcess();
+      }
+    });
+  })();
+</script>

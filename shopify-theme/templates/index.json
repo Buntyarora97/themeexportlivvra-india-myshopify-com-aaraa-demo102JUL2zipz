@@ -42,7 +42,57 @@
         }
       },
       "block_order": ["slide_1", "slide_2"]
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "settings": {
+        "title": "Featured Products"
+      }
+    },
+    "herbs-section": {
+      "type": "herbs-section",
+      "blocks": {
+        "herb_1":  { "type": "herb", "settings": { "initials": "AW", "name": "Ashwagandha",    "benefit": "Adaptogen & Energy"    } },
+        "herb_2":  { "type": "herb", "settings": { "initials": "GL", "name": "Giloy",          "benefit": "Immunity Booster"      } },
+        "herb_3":  { "type": "herb", "settings": { "initials": "TU", "name": "Tulsi",          "benefit": "Sacred Healer"         } },
+        "herb_4":  { "type": "herb", "settings": { "initials": "KE", "name": "Saffron (Kesar)","benefit": "Skin Brightener"       } },
+        "herb_5":  { "type": "herb", "settings": { "initials": "AM", "name": "Amla",           "benefit": "Vitamin C Rich"        } },
+        "herb_6":  { "type": "herb", "settings": { "initials": "NE", "name": "Neem",           "benefit": "Antibacterial"         } },
+        "herb_7":  { "type": "herb", "settings": { "initials": "TR", "name": "Triphala",       "benefit": "Digestive Health"      } },
+        "herb_8":  { "type": "herb", "settings": { "initials": "BR", "name": "Brahmi",         "benefit": "Brain Tonic"           } },
+        "herb_9":  { "type": "herb", "settings": { "initials": "SH", "name": "Shilajit",       "benefit": "Vitality & Strength"   } },
+        "herb_10": { "type": "herb", "settings": { "initials": "AR", "name": "Arjuna",         "benefit": "Heart Health"          } },
+        "herb_11": { "type": "herb", "settings": { "initials": "GU", "name": "Gudmar",         "benefit": "Blood Sugar"           } },
+        "herb_12": { "type": "herb", "settings": { "initials": "MJ", "name": "Manjistha",      "benefit": "Blood Purifier"        } }
+      },
+      "block_order": ["herb_1","herb_2","herb_3","herb_4","herb_5","herb_6","herb_7","herb_8","herb_9","herb_10","herb_11","herb_12"],
+      "settings": {
+        "eyebrow": "NATURE'S PHARMACY",
+        "title": "Powered by Ancient Herbs"
+      }
+    },
+    "process-section": {
+      "type": "process-section",
+      "blocks": {
+        "step_1": { "type": "step", "settings": { "icon": "\ud83c\udf3f", "title": "Sourcing Pure Herbs", "description": "Authentic Ayurvedic herbs sourced directly from certified organic farms across the Himalayas and Indian subcontinent \u2014 ensuring purity from root to bottle." } },
+        "step_2": { "type": "step", "settings": { "icon": "\ud83d\udd25", "title": "Traditional Extraction Methods", "description": "Following classical Ayurvedic texts, herbs are processed using time-tested extraction methods \u2014 kwath, arka, and cold-press \u2014 to preserve full potency of active compounds." } },
+        "step_3": { "type": "step", "settings": { "icon": "\ud83d\udd2c", "title": "Scientific Formulation", "description": "Each formula is crafted in our GMP-certified facility, standardizing key actives for consistent, measurable results every time." } },
+        "step_4": { "type": "step", "settings": { "icon": "\u2705", "title": "Quality & Safety Testing", "description": "Every batch undergoes rigorous FSSAI-compliant testing for heavy metals, microbials, and potency before approval." } },
+        "step_5": { "type": "step", "settings": { "icon": "\ud83d\udce6", "title": "Care-filled Packaging", "description": "Packed in premium, airtight containers that protect the integrity and freshness of each Ayurvedic formulation \u2014 from our facility to your hands." } }
+      },
+      "block_order": ["step_1","step_2","step_3","step_4","step_5"],
+      "settings": {
+        "eyebrow": "OUR FORMULATION PROCESS",
+        "title": "The Ancient Craft\nBehind Every\nLIVVRA Product",
+        "animate": true
+      }
     }
   },
-  "order": ["announcement-bar", "hero-banner"]
+  "order": [
+    "announcement-bar",
+    "hero-banner",
+    "featured-products",
+    "herbs-section",
+    "process-section"
+  ]
 }

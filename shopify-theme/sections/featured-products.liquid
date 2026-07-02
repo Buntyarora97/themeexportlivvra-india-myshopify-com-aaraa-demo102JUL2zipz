@@ -1,0 +1,177 @@
+<section class="featured-products-section">
+  <div class="container">
+
+    <div class="fp-layout">
+
+      <!-- Left Sidebar: Categories -->
+      <aside class="fp-sidebar">
+        <ul class="fp-cat-list">
+          <li class="fp-cat-item active" data-filter="all">
+            All Products
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </li>
+          <li class="fp-cat-item" data-filter="beauty">
+            Beauty & Skincare
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </li>
+          <li class="fp-cat-item" data-filter="wellness">
+            Wellness Oils
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </li>
+          <li class="fp-cat-item" data-filter="vitality">
+            Vitality & Energy
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </li>
+          <li class="fp-cat-item" data-filter="bloodsugar">
+            Blood Sugar Support
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </li>
+          <li class="fp-cat-item" data-filter="protein">
+            Protein & Fitness
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </li>
+          <li class="fp-cat-item" data-filter="combo">
+            Combo Packs
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Right: Products -->
+      <div class="fp-main">
+        <div class="fp-header">
+          <p class="fp-label" id="fpLabel">ALL PRODUCTS PICKS</p>
+          <div class="fp-nav">
+            <button class="fp-nav-btn" id="fpPrev">&#8249;</button>
+            <button class="fp-nav-btn" id="fpNext">&#8250;</button>
+          </div>
+        </div>
+
+        <div class="fp-products-wrap">
+          <div class="fp-products-track" id="fpTrack">
+            {% assign featured = collections.all.products %}
+            {% for product in featured %}
+            <div class="fp-product-card" data-tags="{{ product.tags | join: ',' | downcase }}">
+              <a href="{{ product.url }}" class="fp-card-link">
+                <div class="fp-card-img-wrap">
+                  {% if product.featured_image %}
+                    <img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.title }}" loading="lazy" class="fp-card-img">
+                  {% else %}
+                    <div class="fp-card-img-placeholder">🌿</div>
+                  {% endif %}
+                  {% if product.compare_at_price > product.price %}
+                    {% assign save_pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price %}
+                    <span class="fp-badge">{{ save_pct }}% OFF</span>
+                  {% endif %}
+                </div>
+
+                <div class="fp-card-body">
+                  <p class="fp-card-name">{{ product.title }}</p>
+                  <div class="fp-card-stars">
+                    ★★★★★
+                    <span class="fp-card-reviews">{{ product.metafields.reviews.rating_count | default: '–' }} reviews</span>
+                  </div>
+                  <div class="fp-card-pricing">
+                    {% if product.compare_at_price > product.price %}
+                      <div class="fp-mrp-row">
+                        <span class="fp-mrp-label">MRP</span>
+                        <span class="fp-mrp-val">{{ product.compare_at_price | money }}</span>
+                        {% assign pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price %}
+                        <span class="fp-pct-off">{{ pct }}% OFF</span>
+                      </div>
+                    {% endif %}
+                    <div class="fp-offer-row">
+                      <span class="fp-offer-label">Offer price</span>
+                      <span class="fp-offer-price">{{ product.price | money }}</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <div class="fp-card-footer">
+                {% if product.available %}
+                  <a href="{{ product.url }}" class="fp-atc-btn">SELECT OPTION</a>
+                {% else %}
+                  <button class="fp-atc-btn fp-soldout" disabled>SOLD OUT</button>
+                {% endif %}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="fp-bottom-label section-title" style="margin-top:40px;">
+      <p>Shop By Categories</p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function() {
+  var catItems = document.querySelectorAll('.fp-cat-item');
+  var label    = document.getElementById('fpLabel');
+  var track    = document.getElementById('fpTrack');
+  var prevBtn  = document.getElementById('fpPrev');
+  var nextBtn  = document.getElementById('fpNext');
+
+  var catLabels = {
+    all: 'ALL PRODUCTS PICKS',
+    beauty: 'BEAUTY & SKINCARE',
+    wellness: 'WELLNESS OILS',
+    vitality: 'VITALITY & ENERGY',
+    bloodsugar: 'BLOOD SUGAR SUPPORT',
+    protein: 'PROTEIN & FITNESS',
+    combo: 'COMBO PACKS'
+  };
+
+  catItems.forEach(function(item) {
+    item.addEventListener('click', function() {
+      catItems.forEach(function(i) { i.classList.remove('active'); });
+      item.classList.add('active');
+      var filter = item.dataset.filter;
+      if (label) label.textContent = catLabels[filter] || 'PRODUCTS';
+      scrollPos = 0;
+      applyScroll();
+    });
+  });
+
+  var scrollPos = 0;
+  var cardWidth = 280;
+
+  function applyScroll() {
+    if (track) track.style.transform = 'translateX(-' + scrollPos + 'px)';
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', function() {
+    scrollPos = Math.max(0, scrollPos - cardWidth);
+    applyScroll();
+  });
+  if (nextBtn) nextBtn.addEventListener('click', function() {
+    var max = Math.max(0, track.scrollWidth - track.parentElement.offsetWidth);
+    scrollPos = Math.min(max, scrollPos + cardWidth);
+    applyScroll();
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Featured Products"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Products"
+    }
+  ]
+}
+{% endschema %}

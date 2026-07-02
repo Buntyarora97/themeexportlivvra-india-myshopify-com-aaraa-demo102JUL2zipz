@@ -2,15 +2,15 @@
   <div class="header-inner container">
 
     <nav class="header-left">
-      <div class="header-nav-item dropdown-trigger">
-        <span>Products</span>
+      <!-- Products Mega Menu Trigger -->
+      <div class="header-nav-item mega-trigger" id="megaTrigger">
+        <span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="margin-right:4px;vertical-align:-1px;"><rect x="1" y="1" width="5" height="5" rx="1" fill="currentColor"/><rect x="8" y="1" width="5" height="5" rx="1" fill="currentColor"/><rect x="1" y="8" width="5" height="5" rx="1" fill="currentColor"/><rect x="8" y="8" width="5" height="5" rx="1" fill="currentColor"/></svg>
+          Products
+        </span>
         <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <div class="dropdown-menu">
-          {% for link in linklists[section.settings.main_menu].links %}
-            <a href="{{ link.url }}">{{ link.title }}</a>
-          {% endfor %}
-        </div>
       </div>
+
       {% if section.settings.show_our_story %}
       <a href="{{ section.settings.our_story_url }}" class="header-nav-item">{{ section.settings.our_story_label }}</a>
       {% endif %}
@@ -38,9 +38,228 @@
         <span class="cart-count">{{ cart.item_count }}</span>
       </a>
     </div>
-
   </div>
 
+  <!-- ===== MEGA MENU ===== -->
+  <div class="mega-menu" id="megaMenu">
+    <div class="mega-menu-inner container">
+
+      <!-- Left: Categories -->
+      <div class="mega-cats">
+        <p class="mega-cats-label">Shop by Category</p>
+        <ul class="mega-cat-list">
+          <li class="mega-cat-item active" data-cat="all">
+            <span>All Products</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </li>
+          <li class="mega-cat-item" data-cat="beauty">
+            <span>✨ Beauty & Skincare</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </li>
+          <li class="mega-cat-item" data-cat="wellness">
+            <span>🌿 Wellness Oils</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </li>
+          <li class="mega-cat-item" data-cat="vitality">
+            <span>⚡ Vitality & Energy</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </li>
+          <li class="mega-cat-item" data-cat="bloodsugar">
+            <span>🩸 Blood Sugar Support</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </li>
+          <li class="mega-cat-item" data-cat="protein">
+            <span>💪 Protein & Fitness</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </li>
+          <li class="mega-cat-item" data-cat="combo">
+            <span>🎁 Combo Packs</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right: Products -->
+      <div class="mega-products">
+        <div class="mega-products-header">
+          <span class="mega-products-title" id="megaProductsTitle">ALL PRODUCTS PICKS</span>
+          <div class="mega-products-nav">
+            <button class="mega-nav-btn" id="megaPrev">&#8249;</button>
+            <button class="mega-nav-btn" id="megaNext">&#8250;</button>
+          </div>
+        </div>
+        <div class="mega-products-grid" id="megaProductsGrid">
+          <!-- All Products -->
+          <div class="mega-cat-products active" data-cat="all">
+            {% assign all_products = collections.all.products | limit: 8 %}
+            {% for product in all_products %}
+            <a href="{{ product.url }}" class="mega-product-card">
+              <div class="mega-product-img-wrap">
+                {% if product.featured_image %}
+                  <img src="{{ product.featured_image | image_url: width: 300 }}" alt="{{ product.title }}" loading="lazy">
+                {% else %}
+                  <div class="mega-product-placeholder">🌿</div>
+                {% endif %}
+                {% if product.compare_at_price > product.price %}
+                  <span class="mega-product-badge">{{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}% OFF</span>
+                {% endif %}
+              </div>
+              <p class="mega-product-name">{{ product.title | truncate: 45 }}</p>
+              <div class="mega-product-price">
+                <span class="mega-price-current">{{ product.price | money }}</span>
+                {% if product.compare_at_price > product.price %}
+                  <span class="mega-price-old">{{ product.compare_at_price | money }}</span>
+                {% endif %}
+              </div>
+            </a>
+            {% endfor %}
+          </div>
+
+          <!-- Beauty & Skincare -->
+          <div class="mega-cat-products" data-cat="beauty">
+            {% assign beauty_col = collections['beauty-skincare'] %}
+            {% if beauty_col %}
+              {% for product in beauty_col.products limit: 4 %}
+              <a href="{{ product.url }}" class="mega-product-card">
+                <div class="mega-product-img-wrap">
+                  {% if product.featured_image %}<img src="{{ product.featured_image | image_url: width: 300 }}" alt="{{ product.title }}" loading="lazy">{% else %}<div class="mega-product-placeholder">✨</div>{% endif %}
+                  {% if product.compare_at_price > product.price %}<span class="mega-product-badge">{{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}% OFF</span>{% endif %}
+                </div>
+                <p class="mega-product-name">{{ product.title | truncate: 45 }}</p>
+                <div class="mega-product-price">
+                  <span class="mega-price-current">{{ product.price | money }}</span>
+                  {% if product.compare_at_price > product.price %}<span class="mega-price-old">{{ product.compare_at_price | money }}</span>{% endif %}
+                </div>
+              </a>
+              {% endfor %}
+            {% else %}
+              <div class="mega-empty-cat">
+                <p>Beauty & Skincare products will appear here once added to this collection in Shopify.</p>
+                <a href="/collections/all" class="mega-view-all-btn">Browse All Products →</a>
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Wellness Oils -->
+          <div class="mega-cat-products" data-cat="wellness">
+            {% assign wellness_col = collections['wellness-oils'] %}
+            {% if wellness_col %}
+              {% for product in wellness_col.products limit: 4 %}
+              <a href="{{ product.url }}" class="mega-product-card">
+                <div class="mega-product-img-wrap">
+                  {% if product.featured_image %}<img src="{{ product.featured_image | image_url: width: 300 }}" alt="{{ product.title }}" loading="lazy">{% else %}<div class="mega-product-placeholder">🌿</div>{% endif %}
+                  {% if product.compare_at_price > product.price %}<span class="mega-product-badge">{{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}% OFF</span>{% endif %}
+                </div>
+                <p class="mega-product-name">{{ product.title | truncate: 45 }}</p>
+                <div class="mega-product-price">
+                  <span class="mega-price-current">{{ product.price | money }}</span>
+                  {% if product.compare_at_price > product.price %}<span class="mega-price-old">{{ product.compare_at_price | money }}</span>{% endif %}
+                </div>
+              </a>
+              {% endfor %}
+            {% else %}
+              <div class="mega-empty-cat"><p>Wellness Oil products will appear here once added to this collection.</p><a href="/collections/all" class="mega-view-all-btn">Browse All →</a></div>
+            {% endif %}
+          </div>
+
+          <!-- Vitality -->
+          <div class="mega-cat-products" data-cat="vitality">
+            {% assign vitality_col = collections['vitality-energy'] %}
+            {% if vitality_col %}
+              {% for product in vitality_col.products limit: 4 %}
+              <a href="{{ product.url }}" class="mega-product-card">
+                <div class="mega-product-img-wrap">
+                  {% if product.featured_image %}<img src="{{ product.featured_image | image_url: width: 300 }}" alt="{{ product.title }}" loading="lazy">{% else %}<div class="mega-product-placeholder">⚡</div>{% endif %}
+                  {% if product.compare_at_price > product.price %}<span class="mega-product-badge">{{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}% OFF</span>{% endif %}
+                </div>
+                <p class="mega-product-name">{{ product.title | truncate: 45 }}</p>
+                <div class="mega-product-price">
+                  <span class="mega-price-current">{{ product.price | money }}</span>
+                  {% if product.compare_at_price > product.price %}<span class="mega-price-old">{{ product.compare_at_price | money }}</span>{% endif %}
+                </div>
+              </a>
+              {% endfor %}
+            {% else %}
+              <div class="mega-empty-cat"><p>Vitality & Energy products will appear here.</p><a href="/collections/all" class="mega-view-all-btn">Browse All →</a></div>
+            {% endif %}
+          </div>
+
+          <!-- Blood Sugar -->
+          <div class="mega-cat-products" data-cat="bloodsugar">
+            {% assign bs_col = collections['blood-sugar-support'] %}
+            {% if bs_col %}
+              {% for product in bs_col.products limit: 4 %}
+              <a href="{{ product.url }}" class="mega-product-card">
+                <div class="mega-product-img-wrap">
+                  {% if product.featured_image %}<img src="{{ product.featured_image | image_url: width: 300 }}" alt="{{ product.title }}" loading="lazy">{% else %}<div class="mega-product-placeholder">🩸</div>{% endif %}
+                  {% if product.compare_at_price > product.price %}<span class="mega-product-badge">{{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}% OFF</span>{% endif %}
+                </div>
+                <p class="mega-product-name">{{ product.title | truncate: 45 }}</p>
+                <div class="mega-product-price">
+                  <span class="mega-price-current">{{ product.price | money }}</span>
+                  {% if product.compare_at_price > product.price %}<span class="mega-price-old">{{ product.compare_at_price | money }}</span>{% endif %}
+                </div>
+              </a>
+              {% endfor %}
+            {% else %}
+              <div class="mega-empty-cat"><p>Blood Sugar Support products will appear here.</p><a href="/collections/all" class="mega-view-all-btn">Browse All →</a></div>
+            {% endif %}
+          </div>
+
+          <!-- Protein -->
+          <div class="mega-cat-products" data-cat="protein">
+            {% assign protein_col = collections['protein-fitness'] %}
+            {% if protein_col %}
+              {% for product in protein_col.products limit: 4 %}
+              <a href="{{ product.url }}" class="mega-product-card">
+                <div class="mega-product-img-wrap">
+                  {% if product.featured_image %}<img src="{{ product.featured_image | image_url: width: 300 }}" alt="{{ product.title }}" loading="lazy">{% else %}<div class="mega-product-placeholder">💪</div>{% endif %}
+                  {% if product.compare_at_price > product.price %}<span class="mega-product-badge">{{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}% OFF</span>{% endif %}
+                </div>
+                <p class="mega-product-name">{{ product.title | truncate: 45 }}</p>
+                <div class="mega-product-price">
+                  <span class="mega-price-current">{{ product.price | money }}</span>
+                  {% if product.compare_at_price > product.price %}<span class="mega-price-old">{{ product.compare_at_price | money }}</span>{% endif %}
+                </div>
+              </a>
+              {% endfor %}
+            {% else %}
+              <div class="mega-empty-cat"><p>Protein & Fitness products will appear here.</p><a href="/collections/all" class="mega-view-all-btn">Browse All →</a></div>
+            {% endif %}
+          </div>
+
+          <!-- Combo -->
+          <div class="mega-cat-products" data-cat="combo">
+            {% assign combo_col = collections['combo-packs'] %}
+            {% if combo_col %}
+              {% for product in combo_col.products limit: 4 %}
+              <a href="{{ product.url }}" class="mega-product-card">
+                <div class="mega-product-img-wrap">
+                  {% if product.featured_image %}<img src="{{ product.featured_image | image_url: width: 300 }}" alt="{{ product.title }}" loading="lazy">{% else %}<div class="mega-product-placeholder">🎁</div>{% endif %}
+                  {% if product.compare_at_price > product.price %}<span class="mega-product-badge">{{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}% OFF</span>{% endif %}
+                </div>
+                <p class="mega-product-name">{{ product.title | truncate: 45 }}</p>
+                <div class="mega-product-price">
+                  <span class="mega-price-current">{{ product.price | money }}</span>
+                  {% if product.compare_at_price > product.price %}<span class="mega-price-old">{{ product.compare_at_price | money }}</span>{% endif %}
+                </div>
+              </a>
+              {% endfor %}
+            {% else %}
+              <div class="mega-empty-cat"><p>Combo Pack products will appear here.</p><a href="/collections/all" class="mega-view-all-btn">Browse All →</a></div>
+            {% endif %}
+          </div>
+        </div>
+        <div class="mega-view-all-wrap">
+          <a href="/collections/all" class="mega-view-all">View All Products →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="mega-overlay" id="megaOverlay"></div>
+
+  <!-- Search Bar -->
   <div class="search-bar-wrap" id="search-bar">
     <div class="container">
       <form action="/search" method="get" class="search-form">
@@ -54,43 +273,78 @@
   </div>
 </header>
 
+<script>
+(function() {
+  var trigger  = document.getElementById('megaTrigger');
+  var menu     = document.getElementById('megaMenu');
+  var overlay  = document.getElementById('megaOverlay');
+  var catItems = document.querySelectorAll('.mega-cat-item');
+  var catProds = document.querySelectorAll('.mega-cat-products');
+  var title    = document.getElementById('megaProductsTitle');
+
+  var catTitles = {
+    all:        'ALL PRODUCTS PICKS',
+    beauty:     'BEAUTY & SKINCARE',
+    wellness:   'WELLNESS OILS',
+    vitality:   'VITALITY & ENERGY',
+    bloodsugar: 'BLOOD SUGAR SUPPORT',
+    protein:    'PROTEIN & FITNESS',
+    combo:      'COMBO PACKS'
+  };
+
+  function openMenu() {
+    menu.classList.add('open');
+    overlay.classList.add('active');
+    trigger.classList.add('active');
+  }
+  function closeMenu() {
+    menu.classList.remove('open');
+    overlay.classList.remove('active');
+    trigger.classList.remove('active');
+  }
+
+  trigger.addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (menu.classList.contains('open')) closeMenu(); else openMenu();
+  });
+  overlay.addEventListener('click', closeMenu);
+  document.addEventListener('click', function(e) {
+    if (!menu.contains(e.target) && !trigger.contains(e.target)) closeMenu();
+  });
+
+  catItems.forEach(function(item) {
+    item.addEventListener('click', function() {
+      var cat = item.dataset.cat;
+      catItems.forEach(function(i) { i.classList.remove('active'); });
+      catProds.forEach(function(p) { p.classList.remove('active'); });
+      item.classList.add('active');
+      var target = document.querySelector('.mega-cat-products[data-cat="' + cat + '"]');
+      if (target) target.classList.add('active');
+      if (title) title.textContent = catTitles[cat] || 'PRODUCTS';
+    });
+  });
+
+  /* Search toggle */
+  var searchToggle = document.querySelector('.search-toggle');
+  var searchBar    = document.getElementById('search-bar');
+  var searchClose  = document.getElementById('search-close');
+  if (searchToggle && searchBar) {
+    searchToggle.addEventListener('click', function() { searchBar.classList.toggle('open'); });
+    searchClose.addEventListener('click', function() { searchBar.classList.remove('open'); });
+  }
+})();
+</script>
+
 {% schema %}
 {
   "name": "Header",
   "settings": [
-    {
-      "type": "image_picker",
-      "id": "logo",
-      "label": "Logo Image"
-    },
-    {
-      "type": "link_list",
-      "id": "main_menu",
-      "label": "Main Menu",
-      "default": "main-menu"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_our_story",
-      "label": "Show 'Our Story' link",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "our_story_label",
-      "label": "Our Story Label",
-      "default": "Our story"
-    },
-    {
-      "type": "url",
-      "id": "our_story_url",
-      "label": "Our Story URL"
-    }
+    { "type": "image_picker", "id": "logo", "label": "Logo Image" },
+    { "type": "link_list", "id": "main_menu", "label": "Main Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "show_our_story", "label": "Show 'Our Story' link", "default": true },
+    { "type": "text", "id": "our_story_label", "label": "Our Story Label", "default": "Our story" },
+    { "type": "url", "id": "our_story_url", "label": "Our Story URL" }
   ],
-  "presets": [
-    {
-      "name": "Header"
-    }
-  ]
+  "presets": [{ "name": "Header" }]
 }
 {% endschema %}
