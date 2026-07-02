@@ -1,0 +1,85 @@
+<section class="section cart-page-section">
+  <div class="container">
+    <h1 class="page-title">Your Cart</h1>
+
+    {% if cart.item_count > 0 %}
+    <div class="cart-page-grid">
+      <div class="cart-items-col">
+        {% form 'cart', cart %}
+          {% for item in cart.items %}
+          <div class="cart-page-item">
+            <a href="{{ item.url }}" class="cart-item-img-link">
+              <img src="{{ item.image | img_url: '120x' }}" alt="{{ item.title }}" class="cart-item-img" loading="lazy">
+            </a>
+            <div class="cart-item-details">
+              <a href="{{ item.url }}" class="cart-item-name">{{ item.product.title }}</a>
+              {% unless item.variant.title == 'Default Title' %}
+                <p class="cart-item-variant">{{ item.variant.title }}</p>
+              {% endunless %}
+              <p class="cart-item-price">{{ item.price | money }}</p>
+              <div class="cart-item-qty">
+                <label for="updates_{{ item.key }}">Qty</label>
+                <div class="qty-control">
+                  <button type="button" class="qty-btn" onclick="updateQty('{{ item.key }}', {{ item.quantity | minus: 1 }})">−</button>
+                  <input type="number" id="updates_{{ item.key }}" name="updates[{{ item.key }}]" value="{{ item.quantity }}" min="0" class="qty-input">
+                  <button type="button" class="qty-btn" onclick="updateQty('{{ item.key }}', {{ item.quantity | plus: 1 }})">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="cart-item-total">
+              <p>{{ item.line_price | money }}</p>
+              <a href="/cart/change?id={{ item.key }}&quantity=0" class="cart-remove">Remove</a>
+            </div>
+          </div>
+          {% endfor %}
+        {% endform %}
+      </div>
+
+      <div class="cart-summary-col">
+        <div class="cart-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal ({{ cart.item_count }} items)</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span>{% if cart.total_price >= 50000 %}FREE{% else %}₹80{% endif %}</span>
+          </div>
+          {% if cart.total_price < 50000 %}
+          <p class="free-shipping-nudge">Add ₹{{ 50000 | minus: cart.total_price | money }} more for FREE shipping!</p>
+          {% endif %}
+          <div class="summary-row summary-total">
+            <span>Total</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <a href="/checkout" class="btn-checkout">Proceed to Checkout →</a>
+          <a href="/collections/all" class="btn-continue">Continue Shopping</a>
+          <div class="cart-trust">
+            <span>🔒 Secure Checkout</span>
+            <span>📦 COD Available</span>
+            <span>🔄 Easy Returns</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="cart-empty-page">
+      <div style="font-size:72px">🛒</div>
+      <h2>Your cart is empty</h2>
+      <p>Looks like you haven't added anything yet.</p>
+      <a href="/collections/all" class="btn-primary">Start Shopping</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "section",
+  "class": "section-main-cart",
+  "settings": [],
+  "presets": []
+}
+{% endschema %}

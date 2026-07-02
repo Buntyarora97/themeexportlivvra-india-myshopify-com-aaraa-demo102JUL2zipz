@@ -1,0 +1,61 @@
+<section class="section collection-page-section">
+  <div class="container">
+    <div class="page-header-inner">
+      <p class="breadcrumb"><a href="/">Home</a> / {{ collection.title }}</p>
+      <h1 class="page-title">{{ collection.title }}</h1>
+      {% if collection.description != blank %}
+        <p class="page-desc">{{ collection.description }}</p>
+      {% endif %}
+    </div>
+
+    <div class="collection-toolbar">
+      <p class="collection-count">{{ collection.products_count }} products</p>
+      <div class="collection-sort">
+        <label for="SortBy">Sort by</label>
+        <select name="sort_by" id="SortBy" class="sort-select" onchange="window.location.search = 'sort_by='+this.value">
+          {% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+          <option value="manual" {% if sort_by == 'manual' %}selected{% endif %}>Featured</option>
+          <option value="price-ascending" {% if sort_by == 'price-ascending' %}selected{% endif %}>Price: Low to High</option>
+          <option value="price-descending" {% if sort_by == 'price-descending' %}selected{% endif %}>Price: High to Low</option>
+          <option value="title-ascending" {% if sort_by == 'title-ascending' %}selected{% endif %}>A–Z</option>
+          <option value="created-descending" {% if sort_by == 'created-descending' %}selected{% endif %}>Newest</option>
+          <option value="best-selling" {% if sort_by == 'best-selling' %}selected{% endif %}>Best Selling</option>
+        </select>
+      </div>
+    </div>
+
+    {% if collection.products.size > 0 %}
+      <div class="products-grid products-grid--{{ section.settings.columns }}">
+        {% paginate collection.products by section.settings.products_per_page %}
+          {% for product in collection.products %}
+            {% render 'product-card', product: product %}
+          {% endfor %}
+
+          {% if paginate.pages > 1 %}
+          <div class="pagination" style="grid-column:1/-1">
+            {{ paginate | default_pagination }}
+          </div>
+          {% endif %}
+        {% endpaginate %}
+      </div>
+    {% else %}
+      <div class="collection-empty">
+        <p>No products found in this collection.</p>
+        <a href="/collections/all" class="btn-primary">View All Products</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Products",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": [
+    { "type": "range", "id": "products_per_page", "min": 8, "max": 48, "step": 4, "label": "Products per page", "default": 12 },
+    { "type": "select", "id": "columns", "label": "Columns (Desktop)", "options": [{"value":"2","label":"2"},{"value":"3","label":"3"},{"value":"4","label":"4"}], "default": "3" }
+  ],
+  "presets": []
+}
+{% endschema %}

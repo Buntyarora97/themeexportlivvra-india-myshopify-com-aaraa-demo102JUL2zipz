@@ -1,0 +1,142 @@
+<section class="section product-page-section">
+  <div class="container">
+    <p class="breadcrumb">
+      <a href="/">Home</a> /
+      {% if product.collections.first %}
+        <a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a> /
+      {% endif %}
+      <span>{{ product.title }}</span>
+    </p>
+
+    <div class="product-page-grid">
+      <!-- Images -->
+      <div class="pdp-images">
+        <div class="pdp-main-img-wrap">
+          <img id="pdpMainImg" src="{{ product.featured_image | img_url: '800x' }}" alt="{{ product.title }}" loading="eager" class="pdp-main-img">
+          {% if product.images.size > 1 %}
+            <div class="pdp-badges">
+              {% for tag in product.tags %}
+                {% if tag contains 'badge:' %}
+                  <span class="pdp-badge">{{ tag | remove: 'badge:' }}</span>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+        {% if product.images.size > 1 %}
+        <div class="pdp-thumbs">
+          {% for image in product.images %}
+            <img src="{{ image | img_url: '120x' }}" alt="{{ product.title }} {{ forloop.index }}" class="pdp-thumb {% if forloop.first %}active{% endif %}" onclick="swapMainImg(this, '{{ image | img_url: '800x' }}')">
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Info -->
+      <div class="pdp-info">
+        {% if product.vendor != blank %}
+          <p class="pdp-vendor">{{ product.vendor }}</p>
+        {% endif %}
+        <h1 class="pdp-title">{{ product.title }}</h1>
+
+        {% form 'product', product, id: 'ProductForm', novalidate: 'novalidate' %}
+          <div class="pdp-price-row">
+            <span class="pdp-price" id="pdpPrice">
+              {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
+                <span class="price-current">{{ product.selected_or_first_available_variant.price | money }}</span>
+                <span class="price-compare">{{ product.selected_or_first_available_variant.compare_at_price | money }}</span>
+                <span class="price-badge">
+                  {{ product.selected_or_first_available_variant.compare_at_price | minus: product.selected_or_first_available_variant.price | times: 100 | divided_by: product.selected_or_first_available_variant.compare_at_price }}% OFF
+                </span>
+              {% else %}
+                <span class="price-current">{{ product.selected_or_first_available_variant.price | money }}</span>
+              {% endif %}
+            </span>
+          </div>
+
+          {% if product.variants.size > 1 %}
+          <div class="pdp-variants">
+            {% for option in product.options_with_values %}
+              <div class="variant-group">
+                <label class="variant-label">{{ option.name }}</label>
+                <div class="variant-pills">
+                  {% for value in option.values %}
+                    <label class="variant-pill">
+                      <input type="radio" name="option{{ forloop.parentloop.index }}" value="{{ value }}" {% if option.selected_value == value %}checked{% endif %}>
+                      <span>{{ value }}</span>
+                    </label>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endfor %}
+            <select name="id" id="variantSelect" style="display:none">
+              {% for variant in product.variants %}
+                <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>{{ variant.title }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          {% else %}
+            <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+          {% endif %}
+
+          <div class="pdp-qty-row">
+            <label class="variant-label">Quantity</label>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="changeQty(-1)">−</button>
+              <input type="number" name="quantity" id="pdpQty" value="1" min="1" max="99" class="qty-input" readonly>
+              <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+
+          <div class="pdp-actions">
+            {% if product.available %}
+              <button type="submit" name="add" class="btn-add-cart" id="addToCartBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                Add to Cart
+              </button>
+              <button type="button" class="btn-buy-now" onclick="document.getElementById('addToCartBtn').click(); setTimeout(()=>window.location='/cart',500)">
+                Buy Now
+              </button>
+            {% else %}
+              <button type="button" class="btn-sold-out" disabled>Sold Out</button>
+            {% endif %}
+          </div>
+        {% endform %}
+
+        <div class="pdp-trust-row">
+          <span>🚚 Free shipping ₹500+</span>
+          <span>🔄 30-day returns</span>
+          <span>✅ FSSAI Certified</span>
+          <span>📦 COD Available</span>
+        </div>
+
+        <div class="pdp-description rte">
+          <h3>Description</h3>
+          {{ product.description }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    {% if recommendations.performed and recommendations.products_count > 0 %}
+    <div class="related-products">
+      <h2 class="section-title" style="margin-bottom:24px">You May Also Like</h2>
+      <div class="products-grid products-grid--4">
+        {% for product in recommendations.products %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Information",
+  "tag": "section",
+  "class": "section-main-product",
+  "settings": [],
+  "presets": []
+}
+{% endschema %}

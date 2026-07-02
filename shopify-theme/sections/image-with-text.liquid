@@ -1,0 +1,47 @@
+<section class="section image-with-text-section">
+  <div class="container">
+    <div class="iwt-grid {% if section.settings.layout == 'text_first' %}iwt-grid--reverse{% endif %}">
+      <div class="iwt-media">
+        {% if section.settings.image %}
+          <img src="{{ section.settings.image | img_url: '800x' }}" alt="{{ section.settings.heading }}" loading="lazy" class="iwt-img">
+        {% else %}
+          <div class="iwt-img-placeholder">
+            <span style="font-size:80px">🌿</span>
+          </div>
+        {% endif %}
+      </div>
+      <div class="iwt-content">
+        {% if section.settings.subheading != blank %}
+          <p class="section-eyebrow">{{ section.settings.subheading }}</p>
+        {% endif %}
+        {% if section.settings.heading != blank %}
+          <h2 class="iwt-heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+        {% if section.settings.text != blank %}
+          <div class="iwt-text rte">{{ section.settings.text }}</div>
+        {% endif %}
+        {% if section.settings.button_label != blank %}
+          <a href="{{ section.settings.button_link }}" class="btn-primary">{{ section.settings.button_label }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with Text",
+  "tag": "section",
+  "class": "section-image-with-text",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "options": [{"value":"image_first","label":"Image left"},{"value":"text_first","label":"Image right"}], "default": "image_first" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "subheading", "label": "Eyebrow Text" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button Label" },
+    { "type": "url", "id": "button_link", "label": "Button Link" }
+  ],
+  "presets": [{ "name": "Image with Text" }]
+}
+{% endschema %}

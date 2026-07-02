@@ -1,0 +1,59 @@
+<section class="section featured-products-section">
+  <div class="container">
+    {% if section.settings.heading != blank %}
+      <div class="section-head">
+        {% if section.settings.subheading != blank %}
+          <p class="section-eyebrow">{{ section.settings.subheading }}</p>
+        {% endif %}
+        <h2 class="section-title">{{ section.settings.heading }}</h2>
+      </div>
+    {% endif %}
+
+    <div class="products-grid products-grid--{{ section.settings.columns }}">
+      {% assign collection = collections[section.settings.collection] %}
+      {% if collection != blank %}
+        {% for product in collection.products limit: section.settings.products_to_show %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      {% else %}
+        {% for i in (1..4) %}
+          <div class="product-card product-card--placeholder">
+            <div class="product-card-img-wrap">
+              {{ 'product-' | append: i | placeholder_svg_tag: 'product-placeholder-img' }}
+            </div>
+            <div class="product-card-info">
+              <p class="product-card-name">Sample Ayurvedic Product</p>
+              <p class="product-card-price">₹999</p>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    {% if section.settings.button_label != blank %}
+      <div class="section-cta">
+        <a href="{{ section.settings.button_link | default: '/collections/all' }}" class="btn-outline">
+          {{ section.settings.button_label }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "tag": "section",
+  "class": "section-featured-products",
+  "settings": [
+    { "type": "text", "id": "subheading", "label": "Eyebrow Text", "default": "HANDPICKED FOR YOU" },
+    { "type": "text", "id": "heading", "label": "Section Heading", "default": "Featured Products" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_to_show", "min": 2, "max": 12, "step": 1, "label": "Products to show", "default": 4 },
+    { "type": "select", "id": "columns", "label": "Columns (Desktop)", "options": [{"value":"2","label":"2"},{"value":"3","label":"3"},{"value":"4","label":"4"}], "default": "4" },
+    { "type": "text", "id": "button_label", "label": "Button Label", "default": "View All Products →" },
+    { "type": "url", "id": "button_link", "label": "Button Link" }
+  ],
+  "presets": [{ "name": "Featured Products" }]
+}
+{% endschema %}

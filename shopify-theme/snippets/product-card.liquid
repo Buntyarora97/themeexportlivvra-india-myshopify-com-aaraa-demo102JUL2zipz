@@ -1,0 +1,53 @@
+{% assign card_product = product %}
+{% if card_product.available %}
+  {% assign compare_price = card_product.compare_at_price_max %}
+  {% assign sale_price = card_product.price %}
+  {% if compare_price > sale_price %}
+    {% assign discount_pct = compare_price | minus: sale_price | times: 100 | divided_by: compare_price %}
+  {% else %}
+    {% assign discount_pct = 0 %}
+  {% endif %}
+{% endif %}
+
+<div class="product-card" data-product-id="{{ card_product.id }}">
+  <a href="{{ card_product.url }}" class="product-card-link" aria-label="{{ card_product.title }}">
+    <div class="product-card-img-wrap">
+      {% if card_product.featured_image %}
+        <img src="{{ card_product.featured_image | img_url: '400x' }}"
+             alt="{{ card_product.title | escape }}"
+             loading="lazy"
+             width="400" height="400"
+             class="product-card-img">
+      {% else %}
+        <div class="product-card-img-placeholder">
+          <span>🌿</span>
+        </div>
+      {% endif %}
+      {% if discount_pct > 0 %}
+        <span class="product-badge">{{ discount_pct }}% OFF</span>
+      {% endif %}
+      {% unless card_product.available %}
+        <span class="product-badge product-badge--sold-out">Sold Out</span>
+      {% endunless %}
+    </div>
+  </a>
+  <div class="product-card-info">
+    <a href="{{ card_product.url }}" class="product-card-name">{{ card_product.title }}</a>
+    {% if card_product.metafields.custom.subtitle != blank %}
+      <p class="product-card-subtitle">{{ card_product.metafields.custom.subtitle }}</p>
+    {% endif %}
+    <div class="product-card-price-row">
+      <span class="product-card-price">{{ card_product.price | money }}</span>
+      {% if compare_price > sale_price %}
+        <span class="product-card-compare">{{ compare_price | money }}</span>
+      {% endif %}
+    </div>
+    {% if card_product.available %}
+      <button class="btn-card-cart" onclick="addToCartAjax('{{ card_product.variants.first.id }}', '{{ card_product.title }}', '{{ card_product.featured_image | img_url: '120x' }}', {{ card_product.price }}, event)" aria-label="Add {{ card_product.title }} to cart">
+        Add to Cart
+      </button>
+    {% else %}
+      <button class="btn-card-cart btn-card-cart--disabled" disabled>Sold Out</button>
+    {% endif %}
+  </div>
+</div>

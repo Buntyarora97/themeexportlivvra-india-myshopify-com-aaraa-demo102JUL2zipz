@@ -1,0 +1,20 @@
+<section class="section page-section">
+  <div class="container">
+    <div class="page-header-inner">
+      <h1 class="page-title">{{ page.title }}</h1>
+    </div>
+    <div class="page-content rte">
+      {{ page.content }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page",
+  "tag": "section",
+  "class": "section-main-page",
+  "settings": [],
+  "presets": []
+}
+{% endschema %}

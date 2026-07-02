@@ -1,0 +1,112 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "LIVVRA Ayurveda",
+    "theme_version": "1.0.0",
+    "theme_author": "LIVVRA India",
+    "theme_documentation_url": "https://livvraindia.com",
+    "theme_support_url": "https://livvraindia.com/pages/contact"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary Green",
+        "default": "#2d5a27"
+      },
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "Gold Accent",
+        "default": "#D4A017"
+      },
+      {
+        "type": "color",
+        "id": "color_cream",
+        "label": "Cream Background",
+        "default": "#f5f0e8"
+      }
+    ]
+  },
+  {
+    "name": "Header",
+    "settings": [
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Announcement Bar Text",
+        "default": "FREE SHIPPING ABOVE ₹500 ✦ 100% NATURAL & AYURVEDIC ✦ FSSAI CERTIFIED ✦ COD AVAILABLE ACROSS INDIA"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo Image"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 80,
+        "max": 200,
+        "step": 10,
+        "unit": "px",
+        "label": "Logo Width",
+        "default": 130
+      }
+    ]
+  },
+  {
+    "name": "Footer",
+    "settings": [
+      {
+        "type": "text",
+        "id": "footer_tagline",
+        "label": "Footer Tagline",
+        "default": "Live Better. Live Strong."
+      },
+      {
+        "type": "text",
+        "id": "footer_desc",
+        "label": "Footer Description",
+        "default": "Authentic Ayurvedic wellness crafted by DR TRIDOSHA HERBOTECH PRIVATE LIMITED. FSSAI certified, GMP manufactured products."
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp Number",
+        "default": "918958489684"
+      },
+      {
+        "type": "text",
+        "id": "phone_number",
+        "label": "Phone Number",
+        "default": "+91 8958489684"
+      },
+      {
+        "type": "text",
+        "id": "email_address",
+        "label": "Email",
+        "default": "info@livvraindia.com"
+      },
+      {
+        "type": "text",
+        "id": "instagram_url",
+        "label": "Instagram URL",
+        "default": "https://instagram.com/livvraindia"
+      },
+      {
+        "type": "text",
+        "id": "facebook_url",
+        "label": "Facebook URL",
+        "default": "https://facebook.com/livvraindia"
+      },
+      {
+        "type": "text",
+        "id": "youtube_url",
+        "label": "YouTube URL",
+        "default": "https://youtube.com/@livvraindia"
+      }
+    ]
+  }
+]

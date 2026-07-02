@@ -1,0 +1,84 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "disabled": false,
+      "settings": {}
+    },
+    "hero-banner": {
+      "type": "hero-banner",
+      "blocks": {
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "subheading": "100% PURE AYURVEDIC",
+            "heading": "Ancient Wisdom. Modern Wellness.",
+            "description": "LIVVRA brings you the finest Ayurvedic formulations — crafted from pure herbs using traditional methods for holistic health and timeless vitality.",
+            "button_label": "Shop Now",
+            "button_link": "/collections/all",
+            "bg_color": "#1a2e16",
+            "bg_color_2": "#2d5a27"
+          }
+        },
+        "slide-2": {
+          "type": "slide",
+          "settings": {
+            "subheading": "PURE HIMALAYAN SHILAJIT",
+            "heading": "75% Fulvic Acid. 7X Potency.",
+            "description": "LIVVRA Gold Shilajit Resin — enriched with Swarn Bhasma for unmatched energy, strength and vitality.",
+            "button_label": "Shop Shilajit",
+            "button_link": "/collections/shilajit",
+            "bg_color": "#3d2a00",
+            "bg_color_2": "#7a5c1e"
+          }
+        }
+      },
+      "block_order": ["slide-1", "slide-2"],
+      "settings": {}
+    },
+    "trust-strip": {
+      "type": "trust-strip",
+      "settings": {}
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "settings": {
+        "subheading": "HANDPICKED FOR YOU",
+        "heading": "Our Best Sellers",
+        "products_to_show": 4,
+        "columns": "4",
+        "button_label": "View All Products →",
+        "button_link": "/collections/all"
+      }
+    },
+    "image-with-text": {
+      "type": "image-with-text",
+      "settings": {
+        "subheading": "THE LIVVRA DIFFERENCE",
+        "heading": "5000 Years of Ayurvedic Wisdom",
+        "text": "<p>Every LIVVRA product is backed by ancient Ayurvedic texts and modern GMP-certified manufacturing. We source rare herbs directly from Himalayan farmers and process them using traditional methods to preserve their natural potency.</p><p>FSSAI licensed. GMP certified. Lab tested. 100% natural.</p>",
+        "button_label": "Our Story →",
+        "button_link": "/pages/about",
+        "layout": "image_first"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join the LIVVRA Family",
+        "subtext": "50,000+ Indians trust LIVVRA. Subscribe for exclusive offers, Ayurvedic tips & new launches.",
+        "placeholder": "Enter your email address",
+        "button_label": "Subscribe",
+        "whatsapp_show": true
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "hero-banner",
+    "trust-strip",
+    "featured-products",
+    "image-with-text",
+    "newsletter"
+  ]
+}

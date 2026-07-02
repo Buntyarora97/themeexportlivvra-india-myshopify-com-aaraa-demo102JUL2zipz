@@ -1,0 +1,81 @@
+<section class="hero-section">
+  {% if section.blocks.size > 0 %}
+  <div class="hero-slider" id="heroSlider">
+    {% for block in section.blocks %}
+      <div class="hero-slide {% if forloop.first %}active{% endif %}" {{ block.shopify_attributes }}>
+        {% if block.settings.image %}
+          <img src="{{ block.settings.image | img_url: '1400x' }}" alt="{{ block.settings.heading }}" class="hero-bg-img" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+        {% else %}
+          <div class="hero-bg-gradient" style="background:linear-gradient(135deg,{{ block.settings.bg_color }} 0%,{{ block.settings.bg_color_2 }} 100%)"></div>
+        {% endif %}
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          {% if block.settings.subheading != blank %}
+            <p class="hero-eyebrow">{{ block.settings.subheading }}</p>
+          {% endif %}
+          <h1 class="hero-heading">{{ block.settings.heading }}</h1>
+          {% if block.settings.description != blank %}
+            <p class="hero-desc">{{ block.settings.description }}</p>
+          {% endif %}
+          {% if block.settings.button_label != blank %}
+            <a href="{{ block.settings.button_link }}" class="btn-hero">{{ block.settings.button_label }}</a>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+
+    {% if section.blocks.size > 1 %}
+    <button class="hero-arrow hero-prev" onclick="heroSlide(-1)" aria-label="Previous slide">‹</button>
+    <button class="hero-arrow hero-next" onclick="heroSlide(1)" aria-label="Next slide">›</button>
+    <div class="hero-dots">
+      {% for block in section.blocks %}
+        <button class="hero-dot {% if forloop.first %}active{% endif %}" onclick="goToSlide({{ forloop.index0 }})" aria-label="Slide {{ forloop.index }}"></button>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% else %}
+  <div class="hero-slide active" style="background:linear-gradient(135deg,#1a2e16 0%,#2d5a27 100%);min-height:480px;display:flex;align-items:center">
+    <div class="hero-content" style="text-align:left;padding:60px 48px">
+      <p class="hero-eyebrow">100% PURE AYURVEDIC</p>
+      <h1 class="hero-heading">Ancient Wisdom.<br><em>Modern Wellness.</em></h1>
+      <p class="hero-desc">LIVVRA brings you the finest Ayurvedic formulations — crafted from pure herbs using traditional methods for holistic health.</p>
+      <a href="/collections/all" class="btn-hero">Shop Now</a>
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "section-hero",
+  "max_blocks": 5,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Background Image" },
+        { "type": "color", "id": "bg_color", "label": "Background Color (if no image)", "default": "#1a2e16" },
+        { "type": "color", "id": "bg_color_2", "label": "Background Gradient End", "default": "#2d5a27" },
+        { "type": "text", "id": "subheading", "label": "Eyebrow Text", "default": "100% PURE AYURVEDIC" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Ancient Wisdom. Modern Wellness." },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "LIVVRA brings you the finest Ayurvedic formulations for holistic health and timeless vitality." },
+        { "type": "text", "id": "button_label", "label": "Button Text", "default": "Shop Now" },
+        { "type": "url", "id": "button_link", "label": "Button Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "blocks": [
+        { "type": "slide" }
+      ]
+    }
+  ]
+}
+{% endschema %}

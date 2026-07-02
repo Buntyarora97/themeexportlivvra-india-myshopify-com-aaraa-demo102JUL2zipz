@@ -1,0 +1,61 @@
+<section class="section search-page-section">
+  <div class="container">
+    <div class="page-header-inner">
+      <h1 class="page-title">Search Results</h1>
+      {% if search.performed %}
+        <p class="page-desc">{{ search.results_count }} results for "{{ search.terms | escape }}"</p>
+      {% endif %}
+    </div>
+
+    <form action="/search" method="get" class="search-page-form">
+      <input type="hidden" name="type" value="product">
+      <div class="search-input-wrap">
+        <input type="text" name="q" value="{{ search.terms | escape }}" placeholder="Search products…" class="search-page-input" autofocus>
+        <button type="submit" class="btn-primary">Search</button>
+      </div>
+    </form>
+
+    {% if search.performed %}
+      {% if search.results_count > 0 %}
+        <div class="products-grid products-grid--3" style="margin-top:32px">
+          {% for result in search.results %}
+            {% if result.object_type == 'product' %}
+              {% render 'product-card', product: result %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="collection-empty">
+          <p>No products found for "{{ search.terms | escape }}". Try a different search term.</p>
+          <a href="/collections/all" class="btn-primary">View All Products</a>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+
+<style>
+.search-page-form { max-width: 600px; margin: 0 auto 40px; }
+.search-input-wrap { display: flex; gap: 12px; }
+.search-page-input {
+  flex: 1;
+  padding: 13px 18px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s;
+}
+.search-page-input:focus { border-color: var(--green); }
+</style>
+
+{% schema %}
+{
+  "name": "Search",
+  "tag": "section",
+  "class": "section-main-search",
+  "settings": [],
+  "presets": []
+}
+{% endschema %}

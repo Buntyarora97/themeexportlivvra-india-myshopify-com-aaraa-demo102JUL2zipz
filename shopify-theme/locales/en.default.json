@@ -1,0 +1,30 @@
+{
+  "general": {
+    "password_page": { "login_form_heading": "Enter store password", "login_form_password_label": "Password", "login_form_password_placeholder": "Your password", "login_form_submit": "Enter", "admin_link_html": "Are you the store owner? <a href=\"/admin\" target=\"_blank\">Log in here</a>" }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "quantity": { "label": "Quantity", "increase": "Increase quantity", "decrease": "Decrease quantity" },
+      "description": "Description"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Cart",
+      "empty": "Your cart is empty.",
+      "checkout": "Checkout",
+      "update": "Update Cart",
+      "subtotal": "Subtotal",
+      "remove": "Remove"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "open_navigation": "Open navigation",
+    "search": "Search"
+  }
+}
