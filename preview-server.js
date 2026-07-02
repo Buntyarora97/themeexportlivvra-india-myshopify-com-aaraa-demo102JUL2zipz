@@ -11,14 +11,17 @@ const PORT = 5000;
 
 // Asset filename mappings (clean name → actual file)
 const ASSET_MAP = {
-  'logo.webp':           'logo_1782983469773.webp',
-  'p-prob-resin.webp':   'imgi_147_thumb_1782983434156.webp',
-  'p-nabhyam.webp':      'imgi_148_thumb_1782983434159.webp',
-  'p-wincardio.webp':    'imgi_146_thumb_1782983434161.webp',
-  'p-combo-group.webp':  'imgi_142_thumb_1782983434162.webp',
-  'p-dybfuel.webp':      'imgi_128_thumb_1782983434163.webp',
-  'p-127.webp':          'imgi_127_thumb_1782983434163.webp',
-  'p-124.webp':          'imgi_124_thumb_1782983434164.webp',
+  'logo.webp':              'logo_1782983469773.webp',
+  'p-prob-resin.webp':      'imgi_147_thumb_1782983434156.webp',
+  'p-nabhyam.webp':         'imgi_148_thumb_1782983434159.webp',
+  'p-wincardio.webp':       'imgi_146_thumb_1782983434161.webp',
+  'p-combo-group.webp':     'imgi_142_thumb_1782983434162.webp',
+  'p-dybfuel.webp':         'imgi_128_thumb_1782983434163.webp',
+  'p-127.webp':             'imgi_127_thumb_1782983434163.webp',
+  'p-124.webp':             'imgi_124_thumb_1782983434164.webp',
+  'banner-wellness.png':    'ChatGPT_Image_Jul_2,_2026,_03_21_46_PM_1782985911649.png',
+  'banner-protein.png':     'banner_2_1782985781122.png',
+  'banner-process.png':     'banner_3_1782985781127.png',
 };
 
 const MIME = {

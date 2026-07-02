@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LIVVRA – Pure Ayurvedic Wellness</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232D5A27'/><text y='24' x='4' font-size='22' fill='%23D4A017'>L</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
 <style>
@@ -168,40 +169,35 @@ button{font-family:'Poppins',sans-serif;cursor:pointer}
 .mob-wa-btn svg{fill:#fff;width:22px;height:22px;stroke:none}
 
 /* ===================================================
-   HERO / SLIDER
+   HERO / SLIDER  — full-width real banner images
 =================================================== */
-.hero-wrapper{padding:20px 24px;background:var(--cream)}
-.hero-slider{position:relative;border-radius:18px;overflow:hidden;height:480px}
-.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}
+.hero-wrapper{padding:0;background:#111;line-height:0}
+.hero-slider{position:relative;overflow:hidden;height:520px}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;pointer-events:none}
 .hero-slide.active{opacity:1;pointer-events:all}
-.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.55)}
-.hero-content{position:relative;z-index:2;padding:60px;max-width:580px;height:100%;
-  display:flex;flex-direction:column;justify-content:center}
-.hero-tag{font-size:13px;color:rgba(255,255,255,.85);margin-bottom:8px;font-weight:400}
-.hero-h1{font-family:'Playfair Display',serif;font-size:44px;color:#fff;line-height:1.15;margin-bottom:16px}
-.hero-h1 em{font-family:'Dancing Script',cursive;color:var(--gold);font-size:56px;font-style:normal}
-.hero-p{font-size:14px;color:rgba(255,255,255,.8);line-height:1.7;margin-bottom:28px;max-width:400px}
-.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
-.btn-hero-primary{background:var(--green);color:#fff;padding:13px 30px;border-radius:7px;
-  font-weight:700;font-size:14px;transition:.3s;border:2px solid var(--green);display:inline-block}
-.btn-hero-primary:hover{background:var(--green-dark)}
-.btn-hero-ghost{border:2px solid rgba(255,255,255,.75);color:#fff;padding:13px 30px;
-  border-radius:7px;font-weight:600;font-size:14px;transition:.3s;display:inline-block}
-.btn-hero-ghost:hover{background:rgba(255,255,255,.1)}
-.hero-product-float{position:absolute;right:60px;bottom:0;height:88%;z-index:2;
-  filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
-.hero-dots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
+.hero-banner{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.hero-dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
   display:flex;gap:8px;z-index:3}
-.hero-dot{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.35);
+.hero-dot{width:24px;height:6px;border-radius:3px;background:rgba(255,255,255,.4);
   cursor:pointer;transition:.3s;border:none}
-.hero-dot.active{background:var(--gold);width:32px}
+.hero-dot.active{background:#fff;width:36px}
 .hero-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;
-  width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);
-  border:none;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;
-  cursor:pointer;transition:.2s;backdrop-filter:blur(4px)}
-.hero-arrow:hover{background:rgba(255,255,255,.4)}
-.hero-arrow.prev{left:16px}
-.hero-arrow.next{right:16px}
+  width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.25);
+  border:2px solid rgba(255,255,255,.5);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:.2s;backdrop-filter:blur(6px)}
+.hero-arrow:hover{background:rgba(0,0,0,.5);border-color:#fff}
+.hero-arrow.prev{left:20px}
+.hero-arrow.next{right:20px}
+/* hero shop-now overlay button — bottom right to avoid banner text */
+.hero-cta-overlay{position:absolute;bottom:52px;right:48px;z-index:3;display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.btn-hero-primary{background:var(--green);color:#fff;padding:12px 28px;border-radius:7px;
+  font-weight:700;font-size:14px;transition:.3s;border:2px solid var(--green);display:inline-block;line-height:1.4;
+  box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.btn-hero-primary:hover{background:var(--green-dark);transform:translateY(-2px)}
+.btn-hero-ghost{border:2px solid rgba(255,255,255,.9);color:#fff;padding:12px 28px;
+  border-radius:7px;font-weight:600;font-size:14px;transition:.3s;display:inline-block;line-height:1.4;
+  backdrop-filter:blur(8px);background:rgba(255,255,255,.15);box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.btn-hero-ghost:hover{background:rgba(255,255,255,.3)}
 
 /* ===================================================
    TRUST STRIP
@@ -281,7 +277,9 @@ button{font-family:'Poppins',sans-serif;cursor:pointer}
 .benefit-card{background:#fff;border-radius:var(--radius);padding:32px 24px;
   text-align:center;border:1px solid var(--border);box-shadow:var(--shadow);transition:.3s}
 .benefit-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.1)}
-.benefit-icon{font-size:48px;margin-bottom:14px}
+.benefit-icon{width:56px;height:56px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;
+  background:var(--cream2);border-radius:14px;padding:12px}
+.benefit-icon svg{width:100%;height:100%}
 .benefit-card h3{font-family:'Playfair Display',serif;font-size:19px;color:var(--green-dark);
   margin-bottom:10px;font-weight:700}
 .benefit-card p{font-size:13px;color:var(--text-light);line-height:1.7}
@@ -307,7 +305,25 @@ button{font-family:'Poppins',sans-serif;cursor:pointer}
 =================================================== */
 .ingr-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;text-align:center}
 .ingr-card{padding:20px 12px}
-.ingr-icon{font-size:40px;margin-bottom:10px}
+.ingr-icon-circle{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);
+  border:2px solid rgba(255,255,255,.4);color:#fff;font-size:13px;font-weight:700;letter-spacing:.5px;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+/* About grid — desktop base (mobile override in @media 480px) */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+/* Instagram section */
+.instagram-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.ig-post{aspect-ratio:1;overflow:hidden;position:relative;cursor:pointer;border-radius:6px;background:var(--cream2)}
+.ig-post img{width:100%;height:100%;object-fit:cover;transition:.4s;display:block}
+.ig-post:hover img{transform:scale(1.08)}
+.ig-overlay{position:absolute;inset:0;background:rgba(45,90,39,.55);opacity:0;transition:.3s;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.ig-post:hover .ig-overlay{opacity:1}
+.ig-overlay svg{width:28px;height:28px;fill:#fff}
+.ig-overlay span{color:#fff;font-size:11px;font-weight:600}
+.btn-ig{display:inline-flex;align-items:center;gap:10px;padding:13px 32px;
+  background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+  color:#fff;border-radius:8px;font-weight:700;font-size:14px;transition:.3s}
+.btn-ig:hover{opacity:.88;transform:translateY(-2px)}
 .ingr-card h4{font-size:12px;font-weight:700;color:#fff;letter-spacing:.3px}
 .ingr-card p{font-size:11px;color:rgba(255,255,255,.65);margin-top:4px}
 
@@ -562,15 +578,14 @@ button{font-family:'Poppins',sans-serif;cursor:pointer}
   .search-wrap{display:none}
   .header-left .nav-link{display:none}
   .mob-menu-btn{display:block}
-  .hero-slider{height:360px}
-  .hero-content{padding:30px 24px}
-  .hero-h1{font-size:30px}
-  .hero-h1 em{font-size:38px}
-  .hero-product-float{height:70%;right:20px}
+  .hero-slider{height:300px}
+  .hero-cta-overlay{bottom:28px;right:20px;left:auto}
+  .btn-hero-primary,.btn-hero-ghost{padding:9px 18px;font-size:12px}
   .product-grid,.collection-grid{grid-template-columns:repeat(2,1fr)}
-  .benefits-grid{grid-template-columns:1fr}
+  .benefits-grid{grid-template-columns:repeat(2,1fr)}
   .testimonial-grid{grid-template-columns:1fr}
   .ingr-grid{grid-template-columns:repeat(3,1fr)}
+  .instagram-grid{grid-template-columns:repeat(3,1fr)}
   .stats-row{grid-template-columns:repeat(2,1fr)}
   .footer-grid{grid-template-columns:1fr}
   .trust-strip{gap:20px}
@@ -586,12 +601,21 @@ button{font-family:'Poppins',sans-serif;cursor:pointer}
   body{padding-bottom:60px}
 }
 @media(max-width:480px){
-  .product-grid,.collection-grid{grid-template-columns:1fr}
+  .product-grid,.collection-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .pc-img-wrap{height:170px}
+  .pc-info{padding:10px 10px 12px}
+  .pc-name{font-size:11px}
+  .price-offer{font-size:14px}
+  .btn-atc{font-size:11px;padding:9px}
   .pdp-atc-row{flex-direction:column}
-  .hero-h1{font-size:24px}
-  .hero-product-float{display:none}
-  .ingr-grid{grid-template-columns:repeat(2,1fr)}
-  .sec-h2{font-size:26px}
+  .hero-slider{height:220px}
+  .hero-cta-overlay{display:none}
+  .ingr-grid{grid-template-columns:repeat(3,1fr)}
+  .sec-h2{font-size:24px}
+  .benefits-grid{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr!important;gap:24px!important}
+  .instagram-grid{grid-template-columns:repeat(3,1fr)}
+  .testimonial-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -1152,22 +1176,16 @@ function renderHome(){
   const newArrivals = PRODUCTS.slice(4,8);
   
   document.getElementById('app').innerHTML = `
-  <!-- HERO SLIDER -->
+  <!-- HERO SLIDER — real banner images -->
   <div class="hero-wrapper">
     <div class="hero-slider">
       ${heroSlides().map((s,i)=>`
         <div class="hero-slide ${i===0?'active':''}" data-idx="${i}">
-          <div class="hero-bg" style="background-image:url('${s.bg}')"></div>
-          <div class="hero-content">
-            <p class="hero-tag">${s.tag}</p>
-            <h1 class="hero-h1">${s.h1}</h1>
-            <p class="hero-p">${s.p}</p>
-            <div class="hero-btns">
-              <a href="#" class="btn-hero-primary" onclick="navigate('${s.link}');return false">${s.cta}</a>
-              <a href="#" class="btn-hero-ghost" onclick="navigate('products');return false">View All Products</a>
-            </div>
+          <img class="hero-banner" src="${s.img}" alt="${s.alt}" loading="${i===0?'eager':'lazy'}">
+          <div class="hero-cta-overlay">
+            <a href="#" class="btn-hero-primary" onclick="navigate('${s.link}');return false">${s.cta}</a>
+            <a href="#" class="btn-hero-ghost" onclick="navigate('products');return false">View All Products</a>
           </div>
-          ${s.productImg ? `<img class="hero-product-float" src="${s.productImg}" alt="${s.h1}" onerror="this.style.display='none'">` : ''}
         </div>
       `).join('')}
       <button class="hero-arrow prev" onclick="heroNav(-1)">&#8592;</button>
@@ -1195,9 +1213,15 @@ function renderHome(){
         <h2 class="sec-h2">Find Your Wellness</h2>
       </div>
       <div class="cat-tabs" style="justify-content:center;gap:14px">
-        ${[{e:'🌿',n:'Wellness Tonics'},{e:'✨',n:'Skin Care'},{e:'⚡',n:'Supplements'},{e:'💪',n:'Protein'},{e:'🌸',n:'All Products'}].map(c=>`
-          <button class="cat-tab" onclick="navigate('products');setTimeout(()=>filterCategory('${c.n}'),200)" style="padding:14px 22px">
-            <span>${c.e}</span> ${c.n}
+        ${[
+          {svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C6.5 2 4 7 4 12c0 4.4 3.6 8 8 8s8-3.6 8-8c0-5-2.5-10-8-10z"/><path d="M12 2v18M8 6l4 3.5M16 6l-4 3.5"/></svg>`,n:'Wellness Tonics'},
+          {svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>`,n:'Skin Care'},
+          {svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>`,n:'Supplements'},
+          {svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`,n:'Protein'},
+          {svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="7" height="7" rx="1"/><rect x="15" y="3" width="7" height="7" rx="1"/><rect x="2" y="14" width="7" height="7" rx="1"/><rect x="15" y="14" width="7" height="7" rx="1"/></svg>`,n:'All Products'},
+        ].map(c=>`
+          <button class="cat-tab" onclick="navigate('products');setTimeout(()=>filterCategory('${c.n}'),200)" style="padding:12px 22px">
+            <span style="width:18px;height:18px;display:inline-flex">${c.svg}</span> ${c.n}
           </button>
         `).join('')}
       </div>
@@ -1234,15 +1258,15 @@ function renderHome(){
       </div>
       <div class="benefits-grid">
         ${[
-          {e:'🌿',h:'100% Natural',p:'Every ingredient is carefully sourced from nature. No synthetic additives, preservatives or harmful chemicals.'},
-          {e:'🔬',h:'Science-Backed',p:'Ancient Ayurvedic wisdom validated by modern science. GMP manufactured in certified facilities.'},
-          {e:'🏆',h:'FSSAI Certified',p:'All products are FSSAI certified and lab tested for purity, potency and safety.'},
-          {e:'🇮🇳',h:'Made in India',p:'Proudly crafted in India using locally sourced herbs and traditional Ayurvedic formulations.'},
-          {e:'♻️',h:'Sustainable',p:'Eco-conscious packaging and sustainable sourcing practices that respect our planet.'},
-          {e:'❤️',h:'Customer First',p:'30-day hassle-free returns, COD available, and 24/7 customer support across India.'},
+          {svg:`<svg viewBox="0 0 24 24" fill="none" stroke="#2D5A27" stroke-width="1.6"><path d="M12 2C6.5 2 3 7 3 13a9 9 0 0018 0C21 7 17.5 2 12 2z"/><path d="M12 2v20"/><path d="M8 7l4 4-4 4"/><path d="M16 7l-4 4 4 4"/></svg>`,h:'100% Natural',p:'Every ingredient is carefully sourced from nature. No synthetic additives, preservatives or harmful chemicals.'},
+          {svg:`<svg viewBox="0 0 24 24" fill="none" stroke="#2D5A27" stroke-width="1.6"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>`,h:'Science-Backed',p:'Ancient Ayurvedic wisdom validated by modern science. GMP manufactured in FSSAI-certified facilities.'},
+          {svg:`<svg viewBox="0 0 24 24" fill="none" stroke="#2D5A27" stroke-width="1.6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`,h:'FSSAI Certified',p:'All products are FSSAI certified and lab tested for purity, potency and safety before packaging.'},
+          {svg:`<svg viewBox="0 0 24 24" fill="none" stroke="#2D5A27" stroke-width="1.6"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,h:'Made in India',p:'Proudly crafted in Bathinda, Punjab using locally sourced herbs and traditional Ayurvedic formulations.'},
+          {svg:`<svg viewBox="0 0 24 24" fill="none" stroke="#2D5A27" stroke-width="1.6"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>`,h:'Sustainable',p:'Eco-conscious packaging and sustainable herb-sourcing practices that respect our planet.'},
+          {svg:`<svg viewBox="0 0 24 24" fill="none" stroke="#2D5A27" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`,h:'Customer First',p:'30-day hassle-free returns, COD available, and 24/7 WhatsApp customer support across India.'},
         ].map(b=>`
           <div class="benefit-card">
-            <div class="benefit-icon">${b.e}</div>
+            <div class="benefit-icon">${b.svg}</div>
             <h3>${b.h}</h3>
             <p>${b.p}</p>
           </div>
@@ -1260,21 +1284,21 @@ function renderHome(){
       </div>
       <div class="ingr-grid">
         ${[
-          {e:'🌾',n:'Ashwagandha',d:'Adaptogen & Energy'},
-          {e:'🌱',n:'Giloy',d:'Immunity Booster'},
-          {e:'🍃',n:'Tulsi',d:'Sacred Healer'},
-          {e:'🌺',n:'Saffron (Kesar)',d:'Skin Brightener'},
-          {e:'🫐',n:'Amla',d:'Vitamin C Rich'},
-          {e:'🌿',n:'Neem',d:'Antibacterial'},
-          {e:'🍋',n:'Triphala',d:'Digestive Health'},
-          {e:'🌼',n:'Brahmi',d:'Brain Tonic'},
-          {e:'🫚',n:'Shilajit',d:'Vitality & Strength'},
-          {e:'🌰',n:'Arjuna',d:'Heart Health'},
-          {e:'🍵',n:'Gudmar',d:'Blood Sugar'},
-          {e:'✨',n:'Manjistha',d:'Blood Purifier'},
+          {abbr:'AW',n:'Ashwagandha',d:'Adaptogen & Energy'},
+          {abbr:'GL',n:'Giloy',d:'Immunity Booster'},
+          {abbr:'TU',n:'Tulsi',d:'Sacred Healer'},
+          {abbr:'KE',n:'Saffron (Kesar)',d:'Skin Brightener'},
+          {abbr:'AM',n:'Amla',d:'Vitamin C Rich'},
+          {abbr:'NE',n:'Neem',d:'Antibacterial'},
+          {abbr:'TR',n:'Triphala',d:'Digestive Health'},
+          {abbr:'BR',n:'Brahmi',d:'Brain Tonic'},
+          {abbr:'SH',n:'Shilajit',d:'Vitality & Strength'},
+          {abbr:'AR',n:'Arjuna',d:'Heart Health'},
+          {abbr:'GU',n:'Gudmar',d:'Blood Sugar'},
+          {abbr:'MJ',n:'Manjistha',d:'Blood Purifier'},
         ].map(h=>`
           <div class="ingr-card">
-            <div class="ingr-icon">${h.e}</div>
+            <div class="ingr-icon-circle">${h.abbr}</div>
             <h4>${h.n}</h4>
             <p>${h.d}</p>
           </div>
@@ -1316,6 +1340,41 @@ function renderHome(){
             </div>
           </div>
         `).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM REELS -->
+  <section class="section section-white">
+    <div class="max-w">
+      <div class="sec-head">
+        <p class="sec-sub">Follow Our Journey</p>
+        <h2 class="sec-h2">@livvraindia on Instagram</h2>
+        <p style="font-size:14px;color:var(--text-light);margin-top:8px">Real people, real results. Behind-the-scenes, Ayurvedic tips & product stories.</p>
+      </div>
+      <div class="instagram-grid">
+        ${[
+          {img:'/assets/p-dybfuel.webp',      label:'Reel'},
+          {img:'/assets/banner-wellness.png',  label:'Post'},
+          {img:'/assets/p-prob-resin.webp',    label:'Reel'},
+          {img:'/assets/banner-protein.png',   label:'Post'},
+          {img:'/assets/p-wincardio.webp',     label:'Reel'},
+          {img:'/assets/banner-process.png',   label:'Post'},
+        ].map(p=>`
+          <div class="ig-post" onclick="window.open('https://instagram.com/livvraindia','_blank')">
+            <img src="${p.img}" alt="LIVVRA Instagram ${p.label}" loading="lazy">
+            <div class="ig-overlay">
+              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>${p.label}</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div style="text-align:center;margin-top:32px">
+        <a href="https://instagram.com/livvraindia" target="_blank" class="btn-ig">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="none" stroke="#fff" stroke-width="1.5"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          Follow @livvraindia
+        </a>
       </div>
     </div>
   </section>
@@ -1371,7 +1430,7 @@ function renderHome(){
 
   <!-- ABOUT -->
   <section class="section section-white" id="about">
-    <div class="max-w" style="display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center">
+    <div class="max-w about-grid">
       <div>
         <p class="sec-sub" style="text-align:left">Our Story</p>
         <h2 class="sec-h2" style="text-align:left;margin-bottom:16px">DR TRIDOSHA HERBOTECH<br>PRIVATE LIMITED</h2>
@@ -1381,18 +1440,20 @@ function renderHome(){
         <p style="font-size:14px;color:var(--text-light);line-height:1.8;margin-bottom:24px">
           Every product carries the legacy of 5000 years of Ayurvedic wisdom, blended with modern quality standards and FSSAI certification.
         </p>
-        <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text-light)">
-          <p>📍 20062 C, Street No. 4, Jujhar Nagar, Bathinda, Punjab – 151001</p>
-          <p>📞 +91 8958489684</p>
-          <p>🏢 CIN: U21003PB2025PTC066121</p>
-          <p>🧾 GST: 03AAMCD1391C1Z1</p>
-          <p>🔰 FSSAI Lic. No. 22126646000350</p>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--text-light)">
+          <p style="display:flex;align-items:flex-start;gap:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>20062 C, Street No. 4, Jujhar Nagar, Bathinda, Punjab – 151001</p>
+          <p style="display:flex;align-items:center;gap:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" style="flex-shrink:0"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 011 1.18 2 2 0 013 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>+91 8958489684</p>
+          <p style="display:flex;align-items:center;gap:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" style="flex-shrink:0"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>CIN: U21003PB2025PTC066121</p>
+          <p style="display:flex;align-items:center;gap:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" style="flex-shrink:0"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>GST: 03AAMCD1391C1Z1</p>
+          <p style="display:flex;align-items:center;gap:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" style="flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>FSSAI Lic. No. 22126646000350</p>
         </div>
       </div>
-      <div style="background:var(--cream2);border-radius:18px;padding:40px;text-align:center">
-        <div style="font-size:80px;margin-bottom:16px">🌿</div>
-        <h3 style="font-family:'Playfair Display',serif;font-size:22px;color:var(--green-dark);margin-bottom:12px">Live Better. Live Strong.</h3>
-        <p style="font-size:13px;color:var(--text-light);line-height:1.7">Our mission is simple – to help every Indian family harness the power of Ayurveda for a healthier, more vibrant life.</p>
+      <div style="border-radius:18px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.12)">
+        <img src="/assets/banner-process.png" alt="The LIVVRA Process – Pure Ayurvedic Craftsmanship" style="width:100%;height:auto;display:block">
+        <div style="background:var(--green-dark);padding:20px 24px;text-align:center">
+          <h3 style="font-family:'Playfair Display',serif;font-size:20px;color:#fff;margin-bottom:6px">Live Better. Live Strong.</h3>
+          <p style="font-size:13px;color:rgba(255,255,255,.75)">Harnessing 5000 years of Ayurveda for modern India.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1404,10 +1465,9 @@ function renderHome(){
 
 function heroSlides(){
   return [
-    {bg:'https://images.unsplash.com/photo-1611080626919-7cf5a9dbab12?w=1200&q=80',tag:'Pure Ayurvedic Wellness',h1:'Golden <em>Purity.</em><br>Timeless <em>Tradition.</em>',p:'Experience 5000 years of Ayurvedic wisdom in every drop. 100% natural, FSSAI certified products crafted for modern India.',cta:'Shop Bestsellers',link:'products',productImg:'/assets/p-dybfuel.webp'},
-    {bg:'https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=1200&q=80',tag:'Blood Sugar Support',h1:'Dy-B-Fuel <em>Ras</em><br>18 Ayurvedic Herbs',p:'Powerful liquid Ras format with Paneer Phool & 17 more herbs. Natural support for healthy blood sugar levels.',cta:'Shop Dy-B-Fuel',link:'product/livvra-dy-b-fuel-ras',productImg:'/assets/p-dybfuel.webp'},
-    {bg:'https://images.unsplash.com/photo-1612817288484-6f916006741a?w=1200&q=80',tag:'Skin Brightening',h1:'Kumkumadi <em>Beauty</em><br>Oil with Kesar',p:'Pure saffron and rare Ayurvedic herbs for glowing, brightened skin. Your secret to natural radiance.',cta:'Shop Skin Care',link:'products',productImg:''},
-    {bg:'https://images.unsplash.com/photo-1579722820923-c26d0c2e4ba5?w=1200&q=80',tag:'Clean Protein',h1:'25g Protein<br><em>Per Scoop</em>',p:'Next-generation fermented yeast protein. 100% dairy-free, 0g added sugar. Banned Substance Free.',cta:'Shop Protein',link:'products',productImg:''},
+    {img:'/assets/banner-wellness.png', alt:'Every herb tells a story of Wellness & Ayurveda', cta:'Shop All Products', link:'products'},
+    {img:'/assets/banner-protein.png',  alt:'Clean Protein. Daily Strength. – LIVVRA Yeast Protein', cta:'Shop Protein', link:'products'},
+    {img:'/assets/banner-process.png',  alt:'The LIVVRA Process – Authentic Ayurvedic Oil Making', cta:'Shop Oils', link:'products'},
   ];
 }
 
@@ -1645,7 +1705,7 @@ function renderProductDetail(handle){
         <span class="pdp-badge pdp-badge-green">✓ FSSAI Certified</span>
         <span class="pdp-badge pdp-badge-gold">100% Natural</span>
         <span class="pdp-badge pdp-badge-red">${off}% OFF</span>
-        ${p.badge==='BESTSELLER'?'<span class="pdp-badge" style="background:#F5A623;color:#333">🏆 Bestseller</span>':''}
+        ${p.badge==='BESTSELLER'?'<span class="pdp-badge" style="background:#F5A623;color:#333">★ Bestseller</span>':''}
       </div>
       <h1 class="pdp-title">${p.name}<br><small style="font-size:16px;font-weight:400;color:var(--text-light)">${p.subtitle}</small></h1>
       <div class="pdp-star-row">
@@ -1658,7 +1718,7 @@ function renderProductDetail(handle){
           <span class="pdp-mrp">MRP ₹${p.mrp.toLocaleString('en-IN')}</span>
           <span class="pdp-off">${off}% OFF</span>
         </div>
-        <p class="pdp-savings">🎉 You save ₹${savings.toLocaleString('en-IN')}</p>
+        <p class="pdp-savings">You save ₹${savings.toLocaleString('en-IN')} on this order</p>
       </div>
       <p class="pdp-short-desc">${p.short}</p>
       <div class="qty-row">
@@ -1672,17 +1732,17 @@ function renderProductDetail(handle){
       </div>
       <div class="pdp-atc-row">
         <button class="btn-pdp-atc" onclick="addToCart('${p.handle}',currentQty)">
-          🛒 Add to Cart
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:6px"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Add to Cart
         </button>
         <a class="btn-pdp-wa" href="https://wa.me/918958489684?text=Hi%20LIVVRA!%20I'm%20interested%20in%20${encodeURIComponent(p.name)}%20(${p.size}).%20Price%20₹${p.price}" target="_blank" title="WhatsApp">
           <svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="fill:var(--green-dark)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         </a>
       </div>
       <div class="trust-badges">
-        <div class="trust-badge"><span>🚚</span><p>Free Ship ₹500+</p></div>
-        <div class="trust-badge"><span>💳</span><p>Secure Payment</p></div>
-        <div class="trust-badge"><span>↩️</span><p>30-Day Return</p></div>
-        <div class="trust-badge"><span>🏭</span><p>GMP Certified</p></div>
+        <div class="trust-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h5l3 5v3h-8V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><p>Free Shipping ₹500+</p></div>
+        <div class="trust-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><p>Secure Payment</p></div>
+        <div class="trust-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg><p>30-Day Returns</p></div>
+        <div class="trust-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><p>GMP Certified</p></div>
       </div>
       <!-- TABS -->
       <div class="pdp-tabs">
