@@ -1,0 +1,1983 @@
+
+
+<section class="video-reviews video-reviews-section" id="video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB">
+  <div
+    class="video-reviews__header"
+    style="
+      --heading-pt: 20px;
+      --heading-pb: 20px;
+      --heading-pt-mobile: 15px;
+      --heading-pb-mobile: 15px;
+    "
+  >
+    <h2
+      class="video-reviews__heading"
+      style="
+        color: #5c6945;
+        font-size: 42px;
+        font-weight: 800;
+      "
+    >
+      Featured Videos
+    </h2>
+
+    <div class="video-reviews__heading-arrows">
+      <button class="video-reviews__arrow video-reviews__arrow--prev" aria-label="Previous" style="color: #5c6945;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+
+      <button class="video-reviews__arrow video-reviews__arrow--next" aria-label="Next" style="color: #5c6945;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="video-reviews__carousel-container">
+    <div class="video-reviews__carousel" data-carousel>
+      <div class="video-reviews__track" data-track>
+        
+          
+            
+            
+            
+            
+
+            
+
+            <div
+              class="video-reviews__card"
+              
+              data-card
+              data-video-url="https://cdn.shopify.com/videos/c/o/v/14829a222c4842c48482f23f6f3eab28.mp4"
+              data-index="0"
+            >
+              <div class="video-reviews__video-wrap" data-video-container>
+                
+                  <div class="video-reviews__thumb-layer">
+                    
+                      <div class="video-reviews__thumbnail-placeholder" data-thumb>
+                        <svg width="54" height="54" viewBox="0 0 24 24" fill="rgba(255,255,255,0.65)">
+                          <path d="M8 5v14l11-7z"/>
+                        </svg>
+                      </div>
+                    
+                  </div>
+
+                  <video
+                    class="video-reviews__video"
+                    data-src="https://cdn.shopify.com/videos/c/o/v/14829a222c4842c48482f23f6f3eab28.mp4"
+                    playsinline
+                    loop
+                    muted
+                    preload="none"
+                    data-video
+                  ></video>
+
+                  <div class="video-reviews__play-indicator" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                
+
+                <div class="video-reviews__video-overlay">
+                  <div class="video-reviews__views">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    65K Views
+                  </div>
+
+                  <button class="video-reviews__heart" data-heart aria-label="Like">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="video-reviews__product-info">
+                <div class="video-reviews__product-top">
+                  
+                    <div class="video-reviews__product-img-placeholder">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="M21 15l-5-5L5 21"/>
+                      </svg>
+                    </div>
+                  
+
+                  <div class="video-reviews__product-details">
+                    
+                      <span class="video-reviews__product-title">
+                        Product Name
+                      </span>
+                    
+
+                    <div class="video-reviews__price-row">
+                      
+                        <span class="video-reviews__price">--</span>
+                      
+                    </div>
+                  </div>
+                </div>
+
+                
+                  <span
+                    class="video-reviews__buy-btn video-reviews__buy-btn--disabled"
+                    style="background: #ccc; color: #666;"
+                  >
+                    <span class="video-reviews__btn-text">Buy Now</span>
+                  </span>
+                
+              </div>
+            </div>
+          
+        
+          
+            
+            
+            
+            
+
+            
+
+            <div
+              class="video-reviews__card"
+              
+              data-card
+              data-video-url="https://cdn.shopify.com/videos/c/o/v/4cdd5e76193340e594d912e755de1d00.mp4"
+              data-index="1"
+            >
+              <div class="video-reviews__video-wrap" data-video-container>
+                
+                  <div class="video-reviews__thumb-layer">
+                    
+                      <div class="video-reviews__thumbnail-placeholder" data-thumb>
+                        <svg width="54" height="54" viewBox="0 0 24 24" fill="rgba(255,255,255,0.65)">
+                          <path d="M8 5v14l11-7z"/>
+                        </svg>
+                      </div>
+                    
+                  </div>
+
+                  <video
+                    class="video-reviews__video"
+                    data-src="https://cdn.shopify.com/videos/c/o/v/4cdd5e76193340e594d912e755de1d00.mp4"
+                    playsinline
+                    loop
+                    muted
+                    preload="none"
+                    data-video
+                  ></video>
+
+                  <div class="video-reviews__play-indicator" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                
+
+                <div class="video-reviews__video-overlay">
+                  <div class="video-reviews__views">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    55k Views
+                  </div>
+
+                  <button class="video-reviews__heart" data-heart aria-label="Like">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="video-reviews__product-info">
+                <div class="video-reviews__product-top">
+                  
+                    <a href="/products/a2-desi-cow-bilona-ghee" class="video-reviews__product-img-link">
+                      <img
+                        src="//kasutam.com/cdn/shop/files/7276d8b8-6e30-42ee-823e-1f51634463d4_ee23ada9-a83e-4c70-9c41-02495280eafe.jpg?v=1762361815&width=60"
+                        alt="A2 Desi Cow Bilona Ghee"
+                        class="video-reviews__product-img"
+                        loading="lazy"
+                      >
+                    </a>
+                  
+
+                  <div class="video-reviews__product-details">
+                    
+                      <a href="/products/a2-desi-cow-bilona-ghee" class="video-reviews__product-title">
+                        A2 Desi Cow Bilon...
+                      </a>
+                    
+
+                    <div class="video-reviews__price-row">
+                      
+                        <span class="video-reviews__price">₹1,190</span>
+
+                        
+                          <span class="video-reviews__compare-price">₹1,690</span>
+                          <span class="video-reviews__discount">-29%</span>
+                        
+                      
+                    </div>
+                  </div>
+                </div>
+
+                
+                  <a
+                    href="/products/a2-desi-cow-bilona-ghee"
+                    class="video-reviews__buy-btn"
+                    style="background: #606c38; color: #ffffff;"
+                  >
+                    <span class="video-reviews__btn-text">Buy Now</span>
+                  </a>
+                
+              </div>
+            </div>
+          
+        
+          
+            
+            
+            
+            
+
+            
+
+            <div
+              class="video-reviews__card"
+              
+              data-card
+              data-video-url="https://cdn.shopify.com/videos/c/o/v/79dbecbf01b44265aa75f18f70f02388.mp4"
+              data-index="2"
+            >
+              <div class="video-reviews__video-wrap" data-video-container>
+                
+                  <div class="video-reviews__thumb-layer">
+                    
+                      <div class="video-reviews__thumbnail-placeholder" data-thumb>
+                        <svg width="54" height="54" viewBox="0 0 24 24" fill="rgba(255,255,255,0.65)">
+                          <path d="M8 5v14l11-7z"/>
+                        </svg>
+                      </div>
+                    
+                  </div>
+
+                  <video
+                    class="video-reviews__video"
+                    data-src="https://cdn.shopify.com/videos/c/o/v/79dbecbf01b44265aa75f18f70f02388.mp4"
+                    playsinline
+                    loop
+                    muted
+                    preload="none"
+                    data-video
+                  ></video>
+
+                  <div class="video-reviews__play-indicator" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                
+
+                <div class="video-reviews__video-overlay">
+                  <div class="video-reviews__views">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    76K Views
+                  </div>
+
+                  <button class="video-reviews__heart" data-heart aria-label="Like">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="video-reviews__product-info">
+                <div class="video-reviews__product-top">
+                  
+                    <div class="video-reviews__product-img-placeholder">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="M21 15l-5-5L5 21"/>
+                      </svg>
+                    </div>
+                  
+
+                  <div class="video-reviews__product-details">
+                    
+                      <span class="video-reviews__product-title">
+                        Product Name
+                      </span>
+                    
+
+                    <div class="video-reviews__price-row">
+                      
+                        <span class="video-reviews__price">--</span>
+                      
+                    </div>
+                  </div>
+                </div>
+
+                
+                  <span
+                    class="video-reviews__buy-btn video-reviews__buy-btn--disabled"
+                    style="background: #ccc; color: #666;"
+                  >
+                    <span class="video-reviews__btn-text">Buy Now</span>
+                  </span>
+                
+              </div>
+            </div>
+          
+        
+          
+            
+            
+            
+            
+
+            
+
+            <div
+              class="video-reviews__card"
+              
+              data-card
+              data-video-url="https://cdn.shopify.com/videos/c/o/v/e0f91df324bd4eaea4ffc050a29a258d.mp4"
+              data-index="3"
+            >
+              <div class="video-reviews__video-wrap" data-video-container>
+                
+                  <div class="video-reviews__thumb-layer">
+                    
+                      <div class="video-reviews__thumbnail-placeholder" data-thumb>
+                        <svg width="54" height="54" viewBox="0 0 24 24" fill="rgba(255,255,255,0.65)">
+                          <path d="M8 5v14l11-7z"/>
+                        </svg>
+                      </div>
+                    
+                  </div>
+
+                  <video
+                    class="video-reviews__video"
+                    data-src="https://cdn.shopify.com/videos/c/o/v/e0f91df324bd4eaea4ffc050a29a258d.mp4"
+                    playsinline
+                    loop
+                    muted
+                    preload="none"
+                    data-video
+                  ></video>
+
+                  <div class="video-reviews__play-indicator" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                
+
+                <div class="video-reviews__video-overlay">
+                  <div class="video-reviews__views">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    69K Views
+                  </div>
+
+                  <button class="video-reviews__heart" data-heart aria-label="Like">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="video-reviews__product-info">
+                <div class="video-reviews__product-top">
+                  
+                    <a href="/products/a2-desi-cow-bilona-ghee-500ml" class="video-reviews__product-img-link">
+                      <img
+                        src="//kasutam.com/cdn/shop/files/800584a2-6cea-4e2e-9a4c-5279d0cb21d3.jpg?v=1747921408&width=60"
+                        alt="A2 Desi Cow Bilona Ghee 500ml"
+                        class="video-reviews__product-img"
+                        loading="lazy"
+                      >
+                    </a>
+                  
+
+                  <div class="video-reviews__product-details">
+                    
+                      <a href="/products/a2-desi-cow-bilona-ghee-500ml" class="video-reviews__product-title">
+                        A2 Desi Cow Bilon...
+                      </a>
+                    
+
+                    <div class="video-reviews__price-row">
+                      
+                        <span class="video-reviews__price">₹1,190</span>
+
+                        
+                          <span class="video-reviews__compare-price">₹1,690</span>
+                          <span class="video-reviews__discount">-29%</span>
+                        
+                      
+                    </div>
+                  </div>
+                </div>
+
+                
+                  <a
+                    href="/products/a2-desi-cow-bilona-ghee-500ml"
+                    class="video-reviews__buy-btn"
+                    style="background: #606c38; color: #ffffff;"
+                  >
+                    <span class="video-reviews__btn-text">Buy Now</span>
+                  </a>
+                
+              </div>
+            </div>
+          
+        
+          
+            
+            
+            
+            
+
+            
+
+            <div
+              class="video-reviews__card"
+              
+              data-card
+              data-video-url="https://cdn.shopify.com/videos/c/o/v/2fb1a0ed124d4a5ab827c77e89739aa4.mp4"
+              data-index="4"
+            >
+              <div class="video-reviews__video-wrap" data-video-container>
+                
+                  <div class="video-reviews__thumb-layer">
+                    
+                      <div class="video-reviews__thumbnail-placeholder" data-thumb>
+                        <svg width="54" height="54" viewBox="0 0 24 24" fill="rgba(255,255,255,0.65)">
+                          <path d="M8 5v14l11-7z"/>
+                        </svg>
+                      </div>
+                    
+                  </div>
+
+                  <video
+                    class="video-reviews__video"
+                    data-src="https://cdn.shopify.com/videos/c/o/v/2fb1a0ed124d4a5ab827c77e89739aa4.mp4"
+                    playsinline
+                    loop
+                    muted
+                    preload="none"
+                    data-video
+                  ></video>
+
+                  <div class="video-reviews__play-indicator" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                
+
+                <div class="video-reviews__video-overlay">
+                  <div class="video-reviews__views">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    76K Views
+                  </div>
+
+                  <button class="video-reviews__heart" data-heart aria-label="Like">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="video-reviews__product-info">
+                <div class="video-reviews__product-top">
+                  
+                    <a href="/products/a2-desi-cow-bilona-ghee-1-ltr" class="video-reviews__product-img-link">
+                      <img
+                        src="//kasutam.com/cdn/shop/files/COW_PDP_2_converted.webp?v=1779348268&width=60"
+                        alt="A2 Desi Cow Bilona Ghee 1 ltr"
+                        class="video-reviews__product-img"
+                        loading="lazy"
+                      >
+                    </a>
+                  
+
+                  <div class="video-reviews__product-details">
+                    
+                      <a href="/products/a2-desi-cow-bilona-ghee-1-ltr" class="video-reviews__product-title">
+                        A2 Desi Cow Bilon...
+                      </a>
+                    
+
+                    <div class="video-reviews__price-row">
+                      
+                        <span class="video-reviews__price">₹1,990</span>
+
+                        
+                          <span class="video-reviews__compare-price">₹2,790</span>
+                          <span class="video-reviews__discount">-28%</span>
+                        
+                      
+                    </div>
+                  </div>
+                </div>
+
+                
+                  <a
+                    href="/products/a2-desi-cow-bilona-ghee-1-ltr"
+                    class="video-reviews__buy-btn"
+                    style="background: #606c38; color: #ffffff;"
+                  >
+                    <span class="video-reviews__btn-text">Buy Now</span>
+                  </a>
+                
+              </div>
+            </div>
+          
+        
+          
+            
+            
+            
+            
+
+            
+
+            <div
+              class="video-reviews__card"
+              
+              data-card
+              data-video-url="https://cdn.shopify.com/videos/c/o/v/14829a222c4842c48482f23f6f3eab28.mp4"
+              data-index="5"
+            >
+              <div class="video-reviews__video-wrap" data-video-container>
+                
+                  <div class="video-reviews__thumb-layer">
+                    
+                      <div class="video-reviews__thumbnail-placeholder" data-thumb>
+                        <svg width="54" height="54" viewBox="0 0 24 24" fill="rgba(255,255,255,0.65)">
+                          <path d="M8 5v14l11-7z"/>
+                        </svg>
+                      </div>
+                    
+                  </div>
+
+                  <video
+                    class="video-reviews__video"
+                    data-src="https://cdn.shopify.com/videos/c/o/v/14829a222c4842c48482f23f6f3eab28.mp4"
+                    playsinline
+                    loop
+                    muted
+                    preload="none"
+                    data-video
+                  ></video>
+
+                  <div class="video-reviews__play-indicator" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                
+
+                <div class="video-reviews__video-overlay">
+                  <div class="video-reviews__views">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    65K Views
+                  </div>
+
+                  <button class="video-reviews__heart" data-heart aria-label="Like">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="video-reviews__product-info">
+                <div class="video-reviews__product-top">
+                  
+                    <div class="video-reviews__product-img-placeholder">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="M21 15l-5-5L5 21"/>
+                      </svg>
+                    </div>
+                  
+
+                  <div class="video-reviews__product-details">
+                    
+                      <span class="video-reviews__product-title">
+                        Product Name
+                      </span>
+                    
+
+                    <div class="video-reviews__price-row">
+                      
+                        <span class="video-reviews__price">--</span>
+                      
+                    </div>
+                  </div>
+                </div>
+
+                
+                  <span
+                    class="video-reviews__buy-btn video-reviews__buy-btn--disabled"
+                    style="background: #ccc; color: #666;"
+                  >
+                    <span class="video-reviews__btn-text">Buy Now</span>
+                  </span>
+                
+              </div>
+            </div>
+          
+        
+          
+            
+            
+            
+            
+
+            
+
+            <div
+              class="video-reviews__card"
+              
+              data-card
+              data-video-url="https://cdn.shopify.com/videos/c/o/v/a4f50cd236e54ac087b0499fde19cd77.mp4"
+              data-index="6"
+            >
+              <div class="video-reviews__video-wrap" data-video-container>
+                
+                  <div class="video-reviews__thumb-layer">
+                    
+                      <div class="video-reviews__thumbnail-placeholder" data-thumb>
+                        <svg width="54" height="54" viewBox="0 0 24 24" fill="rgba(255,255,255,0.65)">
+                          <path d="M8 5v14l11-7z"/>
+                        </svg>
+                      </div>
+                    
+                  </div>
+
+                  <video
+                    class="video-reviews__video"
+                    data-src="https://cdn.shopify.com/videos/c/o/v/a4f50cd236e54ac087b0499fde19cd77.mp4"
+                    playsinline
+                    loop
+                    muted
+                    preload="none"
+                    data-video
+                  ></video>
+
+                  <div class="video-reviews__play-indicator" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                
+
+                <div class="video-reviews__video-overlay">
+                  <div class="video-reviews__views">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    59K Views
+                  </div>
+
+                  <button class="video-reviews__heart" data-heart aria-label="Like">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="video-reviews__product-info">
+                <div class="video-reviews__product-top">
+                  
+                    <div class="video-reviews__product-img-placeholder">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="M21 15l-5-5L5 21"/>
+                      </svg>
+                    </div>
+                  
+
+                  <div class="video-reviews__product-details">
+                    
+                      <span class="video-reviews__product-title">
+                        Product Name
+                      </span>
+                    
+
+                    <div class="video-reviews__price-row">
+                      
+                        <span class="video-reviews__price">--</span>
+                      
+                    </div>
+                  </div>
+                </div>
+
+                
+                  <span
+                    class="video-reviews__buy-btn video-reviews__buy-btn--disabled"
+                    style="background: #ccc; color: #666;"
+                  >
+                    <span class="video-reviews__btn-text">Buy Now</span>
+                  </span>
+                
+              </div>
+            </div>
+          
+        
+          
+            
+            
+            
+            
+
+            
+
+            <div
+              class="video-reviews__card"
+              
+              data-card
+              data-video-url="https://cdn.shopify.com/videos/c/o/v/79dbecbf01b44265aa75f18f70f02388.mp4"
+              data-index="7"
+            >
+              <div class="video-reviews__video-wrap" data-video-container>
+                
+                  <div class="video-reviews__thumb-layer">
+                    
+                      <div class="video-reviews__thumbnail-placeholder" data-thumb>
+                        <svg width="54" height="54" viewBox="0 0 24 24" fill="rgba(255,255,255,0.65)">
+                          <path d="M8 5v14l11-7z"/>
+                        </svg>
+                      </div>
+                    
+                  </div>
+
+                  <video
+                    class="video-reviews__video"
+                    data-src="https://cdn.shopify.com/videos/c/o/v/79dbecbf01b44265aa75f18f70f02388.mp4"
+                    playsinline
+                    loop
+                    muted
+                    preload="none"
+                    data-video
+                  ></video>
+
+                  <div class="video-reviews__play-indicator" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                
+
+                <div class="video-reviews__video-overlay">
+                  <div class="video-reviews__views">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    76K Views
+                  </div>
+
+                  <button class="video-reviews__heart" data-heart aria-label="Like">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="video-reviews__product-info">
+                <div class="video-reviews__product-top">
+                  
+                    <div class="video-reviews__product-img-placeholder">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="M21 15l-5-5L5 21"/>
+                      </svg>
+                    </div>
+                  
+
+                  <div class="video-reviews__product-details">
+                    
+                      <span class="video-reviews__product-title">
+                        Product Name
+                      </span>
+                    
+
+                    <div class="video-reviews__price-row">
+                      
+                        <span class="video-reviews__price">--</span>
+                      
+                    </div>
+                  </div>
+                </div>
+
+                
+                  <span
+                    class="video-reviews__buy-btn video-reviews__buy-btn--disabled"
+                    style="background: #ccc; color: #666;"
+                  >
+                    <span class="video-reviews__btn-text">Buy Now</span>
+                  </span>
+                
+              </div>
+            </div>
+          
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="video-reviews__popup" data-popup id="video-popup-template--21907417366751__video_reviews_kasutam_x6EiTB">
+  <div class="video-reviews__popup-overlay" data-popup-close></div>
+
+  <div class="video-reviews__popup-content">
+    <button class="video-reviews__popup-close" data-popup-close aria-label="Close">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <video class="video-reviews__popup-video" data-popup-video playsinline loop controls></video>
+  </div>
+</div>
+
+<style>
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB {
+  padding: 50px 0 25px;
+  background: #fff8d7;
+  overflow: hidden;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  padding-top: var(--heading-pt);
+  padding-bottom: var(--heading-pb);
+  padding-left: 20px;
+  padding-right: 20px;
+  position: relative;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__heading {
+  font-size: 42px;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.1;
+  text-transform: capitalize;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__heading-arrows {
+  display: flex;
+  gap: 6px;
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__arrow {
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: none !important;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__arrow:hover {
+  opacity: 0.85;
+  transform: scale(1.05);
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__arrow svg {
+  width: calc(50px * 0.45);
+  height: calc(50px * 0.45);
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB {
+  --vr-gap: 14px;
+  --vr-card-w: calc((100vw - 8 * var(--vr-gap)) / 7.4);
+  --vr-hide: calc(var(--vr-card-w) * 0.8);
+  --vr-card-h: calc(var(--vr-card-w) * 2.2);
+  --vr-anim-speed: 600ms;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__carousel-container {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  overflow: hidden;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__carousel {
+  overflow: hidden;
+  margin-left: calc(var(--vr-hide) * -1);
+  margin-right: calc(var(--vr-hide) * -1);
+  width: calc(100% + var(--vr-hide) * 2);
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__track {
+  display: flex;
+  gap: var(--vr-gap);
+  padding: 10px 0 20px;
+  transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+  will-change: transform;
+}
+
+@keyframes vrFadeUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes vrZoomIn {
+  0% { opacity: 0; transform: scale(0.7); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes vrFlipIn {
+  0% { opacity: 0; transform: perspective(600px) rotateY(-30deg); }
+  100% { opacity: 1; transform: perspective(600px) rotateY(0); }
+}
+
+@keyframes vrSlideIn {
+  0% { opacity: 0; transform: translateX(-50px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__card {
+  flex-shrink: 0;
+  width: var(--vr-card-w);
+  min-width: 160px;
+  max-width: 240px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  opacity: 0;
+  transition: transform 0.35s ease;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__card.vr-animated.vr-anim-fade-up {
+  animation: vrFadeUp var(--vr-anim-speed) cubic-bezier(0.22,0.61,0.36,1) forwards;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__card.vr-animated.vr-anim-zoom {
+  animation: vrZoomIn var(--vr-anim-speed) cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__card.vr-animated.vr-anim-flip {
+  animation: vrFlipIn var(--vr-anim-speed) cubic-bezier(0.22,0.61,0.36,1) forwards;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__card.vr-animated.vr-anim-slide {
+  animation: vrSlideIn var(--vr-anim-speed) cubic-bezier(0.22,0.61,0.36,1) forwards;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: #222;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__thumb-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__thumb-image,
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__thumbnail-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__thumbnail-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: transparent;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  position: relative;
+  z-index: 2;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__video-wrap.is-frame-ready .video-reviews__video,
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__video-wrap.is-previewing .video-reviews__video {
+  opacity: 1;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__video-wrap.is-frame-ready [data-thumb],
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__video-wrap.is-previewing [data-thumb] {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__play-indicator {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__play-indicator svg {
+  width: 52px;
+  height: 52px;
+  padding: 14px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(2px);
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__video-wrap.is-previewing .video-reviews__play-indicator {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__video-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 12px;
+  z-index: 4;
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__views {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(0,0,0,0.5);
+  padding: 4px 8px;
+  border-radius: 20px;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__heart {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__heart:hover,
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__heart.liked {
+  background: rgba(239,68,68,0.9);
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__heart.liked svg {
+  fill: #fff;
+  stroke: #fff;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__product-info {
+  padding: 10px;
+  background: #fff;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__product-top {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__product-img-link {
+  flex-shrink: 0;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__product-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #eee;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__product-img-placeholder {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__product-details {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__product-title {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #333;
+  text-decoration: none;
+  line-height: 1.2;
+  margin-bottom: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB a.video-reviews__product-title:hover {
+  color: #000;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__price-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__price {
+  font-size: 13px;
+  font-weight: 700;
+  color: #222;
+  white-space: nowrap;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__compare-price {
+  font-size: 10px;
+  color: #999;
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__discount {
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+  padding: 2px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__buy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__buy-btn:hover:not(.video-reviews__buy-btn--disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+#video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__buy-btn--disabled {
+  cursor: not-allowed;
+}
+
+.video-reviews__popup {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.video-reviews__popup.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.video-reviews__popup-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  cursor: pointer;
+}
+
+.video-reviews__popup-content {
+  position: relative;
+  max-width: 400px;
+  width: 90%;
+  max-height: 90vh;
+  z-index: 1;
+}
+
+.video-reviews__popup-close {
+  position: absolute;
+  top: -50px;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.video-reviews__popup-close:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.video-reviews__popup-video {
+  width: 100%;
+  max-height: 80vh;
+  border-radius: 12px;
+  background: #000;
+}
+
+@media (max-width: 1100px) and (min-width: 768px) {
+  #video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB {
+    --vr-card-w: calc((100vw - 5 * var(--vr-gap)) / 4.4);
+    --vr-hide: calc(var(--vr-card-w) * 0.8);
+  }
+
+  #video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__heading-arrows {
+    right: 25px;
+  }
+}
+
+@media (max-width: 767px) {
+  #video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB {
+    --vr-gap: 10px;
+    --vr-card-w: calc((100vw - 3 * var(--vr-gap)) / 2.4);
+    --vr-hide: calc(var(--vr-card-w) * 0.8);
+  }
+
+  #video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__header {
+    padding-top: var(--heading-pt-mobile);
+    padding-bottom: var(--heading-pb-mobile);
+    padding-left: 16px;
+    padding-right: 16px;
+    justify-content: flex-start;
+    margin-bottom: 15px;
+  }
+
+  #video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__heading {
+    font-size: 30px !important;
+    text-align: left;
+    padding-right: 90px;
+    margin: 0;
+  }
+
+  #video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__heading-arrows {
+    right: 16px;
+  }
+
+  #video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__product-info {
+    padding: 8px;
+  }
+
+  #video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__product-top {
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  #video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__product-img,
+  #video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__product-img-placeholder {
+    width: 28px;
+    height: 28px;
+  }
+
+  #video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__product-title {
+    font-size: 10px;
+  }
+
+  #video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__price-row {
+    gap: 3px;
+  }
+
+  #video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__price {
+    font-size: 11px;
+  }
+
+  #video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__compare-price {
+    font-size: 9px;
+  }
+
+  #video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__discount {
+    font-size: 8px;
+    padding: 1px 4px;
+  }
+
+  #video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB .video-reviews__buy-btn {
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+
+  .video-reviews__popup-content {
+    max-width: 90%;
+  }
+
+  .video-reviews__popup-close {
+    top: -45px;
+    width: 36px;
+    height: 36px;
+  }
+}
+</style>
+
+<script>
+(function () {
+  var section = document.getElementById('video-reviews-template--21907417366751__video_reviews_kasutam_x6EiTB');
+  var popup = document.getElementById('video-popup-template--21907417366751__video_reviews_kasutam_x6EiTB');
+
+  if (!section) return;
+
+  var track = section.querySelector('[data-track]');
+  var prevBtn = section.querySelector('.video-reviews__arrow--prev');
+  var nextBtn = section.querySelector('.video-reviews__arrow--next');
+
+  if (!track) return;
+
+  var originalCards = Array.from(track.querySelectorAll('.video-reviews__card'));
+  var numCards = originalCards.length;
+
+  if (!numCards) return;
+
+  var popupVideo = popup ? popup.querySelector('[data-popup-video]') : null;
+
+  var currentIndex = 0;
+  var isAnimating = false;
+  var prependCount = Math.min(numCards, 6);
+  var activeInlineVideo = null;
+  var suppressClickUntil = 0;
+  var lastTouchedWrap = null;
+  var frameSeekTime = 0.1;
+
+  function markFrameReady(video) {
+    if (!video) return;
+    var wrap = video.closest('[data-video-container]');
+    video.dataset.frameReady = 'true';
+
+    if (wrap) {
+      wrap.classList.add('is-frame-ready');
+    }
+  }
+
+  function requestFrame(video) {
+    if (!video) return;
+
+    try {
+      if (video.readyState >= 1) {
+        video.currentTime = frameSeekTime;
+      }
+    } catch (err) {
+      markFrameReady(video);
+    }
+  }
+
+  function loadInlineVideo(video, renderFrameOnly) {
+    if (!video) return;
+
+    var src = video.getAttribute('data-src');
+
+    if (!src) return;
+
+    if (renderFrameOnly && !video.dataset.frameHandlersAdded) {
+      video.dataset.frameHandlersAdded = 'true';
+
+      video.addEventListener('loadedmetadata', function () {
+        requestFrame(video);
+      });
+
+      video.addEventListener('loadeddata', function () {
+        if (!video.dataset.frameReady) {
+          requestFrame(video);
+        }
+      });
+
+      video.addEventListener('seeked', function () {
+        markFrameReady(video);
+      });
+
+      video.addEventListener('canplay', function () {
+        if (!video.dataset.frameReady) {
+          markFrameReady(video);
+        }
+      });
+    }
+
+    if (!video.getAttribute('src')) {
+      video.setAttribute('src', src);
+      video.setAttribute('preload', renderFrameOnly ? 'metadata' : 'auto');
+      video.load();
+    } else if (renderFrameOnly && !video.dataset.frameReady) {
+      requestFrame(video);
+    }
+  }
+
+  function pauseInlineVideo(video, reset) {
+    if (!video) return;
+
+    var wrap = video.closest('[data-video-container]');
+
+    video.pause();
+
+    if (reset && video.dataset.frameReady) {
+      try {
+        video.currentTime = frameSeekTime;
+      } catch (err) {}
+    }
+
+    if (wrap) {
+      wrap.classList.remove('is-previewing');
+    }
+
+    if (activeInlineVideo === video) {
+      activeInlineVideo = null;
+    }
+  }
+
+  function pauseAllInlineVideos(exceptVideo) {
+    var videos = track.querySelectorAll('[data-video]');
+
+    videos.forEach(function (video) {
+      if (video !== exceptVideo) {
+        pauseInlineVideo(video, true);
+      }
+    });
+  }
+
+  function playInlinePreview(video) {
+    if (!video) return;
+
+    var wrap = video.closest('[data-video-container]');
+
+    pauseAllInlineVideos(video);
+
+    video.muted = true;
+    video.volume = 0;
+    video.controls = false;
+
+    loadInlineVideo(video, false);
+
+    if (wrap) {
+      wrap.classList.add('is-previewing');
+      wrap.classList.add('is-frame-ready');
+    }
+
+    activeInlineVideo = video;
+
+    var playPromise = video.play();
+
+    if (playPromise !== undefined) {
+      playPromise.catch(function () {});
+    }
+  }
+
+  function getVideoFromWrap(wrap) {
+    if (!wrap) return null;
+    return wrap.querySelector('[data-video]');
+  }
+
+  function cleanClonedVideo(video) {
+    if (!video) return;
+
+    video.pause();
+    video.removeAttribute('src');
+    video.setAttribute('preload', 'none');
+    video.removeAttribute('data-frame-ready');
+    video.removeAttribute('data-frame-handlers-added');
+
+    try {
+      video.load();
+    } catch (err) {}
+
+    var wrap = video.closest('[data-video-container]');
+    if (wrap) {
+      wrap.classList.remove('is-frame-ready');
+      wrap.classList.remove('is-previewing');
+    }
+  }
+
+  function setupInfinite() {
+    var cloneCount = Math.min(numCards, 6);
+
+    for (var i = 0; i < cloneCount; i++) {
+      var clone = originalCards[i].cloneNode(true);
+      clone.classList.add('vr-clone');
+
+      clone.querySelectorAll('[data-video]').forEach(function (video) {
+        cleanClonedVideo(video);
+      });
+
+      track.appendChild(clone);
+    }
+
+    for (var j = numCards - 1; j >= Math.max(0, numCards - cloneCount); j--) {
+      var clone2 = originalCards[j].cloneNode(true);
+      clone2.classList.add('vr-clone');
+
+      clone2.querySelectorAll('[data-video]').forEach(function (video) {
+        cleanClonedVideo(video);
+      });
+
+      track.insertBefore(clone2, track.firstChild);
+    }
+  }
+
+  setupInfinite();
+
+  function prepareVisibleFrames() {
+    
+      var wraps = track.querySelectorAll('[data-video-container]');
+
+      wraps.forEach(function (wrap) {
+        var video = wrap.querySelector('[data-video]');
+        if (!video) return;
+
+        var rect = wrap.getBoundingClientRect();
+        var inView = rect.right > -120 && rect.left < (window.innerWidth + 120);
+
+        if (inView) {
+          loadInlineVideo(video, true);
+        }
+      });
+    
+  }
+
+  function triggerVRCardAnimations() {
+    var vrAnimationType = 'fade-up';
+    var vrStaggerDelay = 80;
+    var allCardsForAnim = track.querySelectorAll('.video-reviews__card');
+
+    allCardsForAnim.forEach(function (card, i) {
+      var delay = i * vrStaggerDelay;
+
+      setTimeout(function () {
+        card.classList.add('vr-animated', 'vr-anim-' + vrAnimationType);
+      }, delay);
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var vrAnimationTriggered = false;
+
+    var vrObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !vrAnimationTriggered) {
+          vrAnimationTriggered = true;
+          triggerVRCardAnimations();
+          prepareVisibleFrames();
+          vrObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.15 });
+
+    vrObserver.observe(section);
+  } else {
+    triggerVRCardAnimations();
+    prepareVisibleFrames();
+  }
+
+  function getCardW() {
+    var style = getComputedStyle(track);
+    var gap = parseInt(style.gap) || 14;
+    var firstCard = track.querySelector('.video-reviews__card');
+    return firstCard ? firstCard.offsetWidth + gap : 0;
+  }
+
+  function setPosition(index, animate) {
+    var cardW = getCardW();
+    var offset = (index + prependCount) * cardW;
+
+    track.style.transition = animate ? 'transform 0.5s cubic-bezier(0.25,0.1,0.25,1)' : 'none';
+    track.style.transform = 'translateX(-' + offset + 'px)';
+  }
+
+  function goTo(index, animate) {
+    if (isAnimating && animate) return;
+
+    isAnimating = animate;
+    currentIndex = index;
+
+    pauseAllInlineVideos(null);
+    setPosition(index, animate);
+
+    if (animate) {
+      setTimeout(function () {
+        isAnimating = false;
+
+        if (currentIndex < 0) {
+          currentIndex = numCards + currentIndex;
+          setPosition(currentIndex, false);
+        } else if (currentIndex >= numCards) {
+          currentIndex = currentIndex - numCards;
+          setPosition(currentIndex, false);
+        }
+
+        prepareVisibleFrames();
+      }, 520);
+    } else {
+      prepareVisibleFrames();
+    }
+  }
+
+  setPosition(0, false);
+  setTimeout(prepareVisibleFrames, 250);
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', function () {
+      goTo(currentIndex - 1, true);
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', function () {
+      goTo(currentIndex + 1, true);
+    });
+  }
+
+  var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+
+  if (canHover) {
+    track.addEventListener('mouseover', function (e) {
+      var wrap = e.target.closest('[data-video-container]');
+
+      if (!wrap || !track.contains(wrap)) return;
+      if (wrap.contains(e.relatedTarget)) return;
+
+      var video = getVideoFromWrap(wrap);
+
+      if (video) {
+        playInlinePreview(video);
+      }
+    });
+
+    track.addEventListener('mouseout', function (e) {
+      var wrap = e.target.closest('[data-video-container]');
+
+      if (!wrap || !track.contains(wrap)) return;
+      if (wrap.contains(e.relatedTarget)) return;
+
+      var video = getVideoFromWrap(wrap);
+
+      if (video) {
+        pauseInlineVideo(video, true);
+      }
+    });
+  }
+
+  var dragStartX = 0;
+  var dragStartY = 0;
+  var isDragging = false;
+  var startOffset = 0;
+  var hasDragged = false;
+  var isHorizontal = null;
+  var clickStartX = 0;
+  var clickStartY = 0;
+
+  function isInteractiveEl(el) {
+    return el.closest('button') || el.closest('a');
+  }
+
+  function onDragStart(x, y) {
+    isDragging = true;
+    hasDragged = false;
+    isHorizontal = null;
+    dragStartX = x;
+    dragStartY = y || 0;
+    clickStartX = x;
+    clickStartY = y || 0;
+    startOffset = (currentIndex + prependCount) * getCardW();
+    track.style.transition = 'none';
+  }
+
+  function onDragMove(x, y) {
+    if (!isDragging) return false;
+
+    var dx = x - dragStartX;
+    var dy = y ? y - dragStartY : 0;
+
+    if (isHorizontal === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+      isHorizontal = Math.abs(dx) > Math.abs(dy);
+    }
+
+    if (isHorizontal) {
+      hasDragged = true;
+      track.style.transform = 'translateX(-' + (startOffset - dx) + 'px)';
+      return true;
+    }
+
+    return false;
+  }
+
+  function onDragEnd(x, y) {
+    if (!isDragging) return { wasClick: false };
+
+    isDragging = false;
+
+    var totalMoveX = Math.abs(x - clickStartX);
+    var totalMoveY = Math.abs((y || 0) - clickStartY);
+    var wasIntentionalClick = totalMoveX < 10 && totalMoveY < 10;
+
+    if (!isHorizontal) {
+      goTo(currentIndex, true);
+      return { wasClick: wasIntentionalClick };
+    }
+
+    var diff = dragStartX - x;
+    var cardW = getCardW();
+
+    if (Math.abs(diff) > cardW * 0.15) {
+      goTo(currentIndex + (diff > 0 ? 1 : -1), true);
+    } else {
+      goTo(currentIndex, true);
+    }
+
+    setTimeout(function () {
+      hasDragged = false;
+      isHorizontal = null;
+    }, 150);
+
+    return { wasClick: false };
+  }
+
+  track.addEventListener('touchstart', function (e) {
+    var wrap = e.target.closest('[data-video-container]');
+
+    if (wrap && track.contains(wrap) && !isInteractiveEl(e.target)) {
+      var video = getVideoFromWrap(wrap);
+
+      if (video) {
+        playInlinePreview(video);
+
+        if (lastTouchedWrap !== wrap) {
+          lastTouchedWrap = wrap;
+          suppressClickUntil = Date.now() + 700;
+        } else {
+          suppressClickUntil = 0;
+        }
+      }
+    }
+
+    if (isInteractiveEl(e.target)) return;
+
+    onDragStart(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+
+  track.addEventListener('touchmove', function (e) {
+    if (!isDragging) return;
+
+    var shouldPrevent = onDragMove(e.touches[0].clientX, e.touches[0].clientY);
+
+    if (shouldPrevent) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  track.addEventListener('touchend', function (e) {
+    if (isDragging) {
+      onDragEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+    }
+  }, { passive: true });
+
+  track.addEventListener('mousedown', function (e) {
+    if (isInteractiveEl(e.target)) return;
+
+    e.preventDefault();
+    onDragStart(e.clientX, e.clientY);
+  });
+
+  document.addEventListener('mousemove', function (e) {
+    if (isDragging) {
+      onDragMove(e.clientX, e.clientY);
+    }
+  });
+
+  document.addEventListener('mouseup', function (e) {
+    if (isDragging) {
+      onDragEnd(e.clientX, e.clientY);
+    }
+  });
+
+  function openPopup(videoUrl) {
+    if (!popup || !popupVideo || !videoUrl) return;
+
+    pauseAllInlineVideos(null);
+
+    popupVideo.pause();
+    popupVideo.src = videoUrl;
+    popupVideo.muted = false;
+    popupVideo.volume = 1;
+    popupVideo.controls = true;
+
+    popup.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    popupVideo.play().catch(function () {});
+  }
+
+  function closePopup() {
+    if (!popup || !popupVideo) return;
+
+    popup.classList.remove('active');
+    document.body.style.overflow = '';
+
+    popupVideo.pause();
+    popupVideo.removeAttribute('src');
+    popupVideo.load();
+  }
+
+  section.addEventListener('click', function (e) {
+    var heartBtn = e.target.closest('[data-heart]');
+
+    if (heartBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      heartBtn.classList.toggle('liked');
+      return;
+    }
+
+    if (hasDragged) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+
+    var videoWrap = e.target.closest('[data-video-container]');
+
+    if (videoWrap && !e.target.closest('[data-heart]')) {
+      if (Date.now() < suppressClickUntil) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+
+      var card = e.target.closest('.video-reviews__card');
+
+      if (!card) return;
+
+      var videoUrl = card.getAttribute('data-video-url');
+
+      if (videoUrl) {
+        e.preventDefault();
+        e.stopPropagation();
+        openPopup(videoUrl);
+      }
+    }
+  });
+
+  if (popup) {
+    popup.querySelectorAll('[data-popup-close]').forEach(function (btn) {
+      btn.addEventListener('click', closePopup);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && popup.classList.contains('active')) {
+        closePopup();
+      }
+    });
+  }
+
+  window.addEventListener('resize', function () {
+    setPosition(currentIndex, false);
+    setTimeout(prepareVisibleFrames, 150);
+  });
+
+  if (typeof Shopify !== 'undefined' && Shopify.designMode) {
+    document.addEventListener('shopify:section:unload', function (e) {
+      if (e.detail.sectionId === 'template--21907417366751__video_reviews_kasutam_x6EiTB') {
+        track.querySelectorAll('[data-video]').forEach(function (video) {
+          video.pause();
+        });
+
+        closePopup();
+      }
+    });
+  }
+})();
+</script>
