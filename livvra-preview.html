@@ -854,6 +854,32 @@ button{font-family:'Poppins',sans-serif;cursor:pointer}
 .cert-pill{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);border-radius:40px;padding:12px 24px;color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
 .cert-pill-icon{font-size:22px}
 
+/* ── SCROLL ANIMATIONS ── */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInLeft{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:translateX(0)}}
+.anim-up,.anim-left,.anim-right,.anim-fade{opacity:0;transition:none}
+.anim-up.anim-in{animation:fadeInUp .6s ease both}
+.anim-left.anim-in{animation:fadeInLeft .6s ease both}
+.anim-right.anim-in{animation:fadeInRight .6s ease both}
+.anim-fade.anim-in{animation:fadeInUp .5s ease both}
+.anim-up[style*="animation-delay"]:not(.anim-in),.anim-left[style*="animation-delay"]:not(.anim-in){opacity:0}
+
+/* ── BLOG BODY CONTENT ── */
+.blog-body-content h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--green-dark);margin:28px 0 10px;font-weight:700}
+.blog-body-content p{margin-bottom:14px;color:var(--text-light)}
+.blog-body-content ul{padding-left:20px;margin-bottom:14px}
+.blog-body-content ul li{margin-bottom:8px;color:var(--text-light);line-height:1.7}
+.blog-body-content strong{color:var(--text);font-weight:700}
+.blog-body-content em{color:var(--green-dark);font-style:italic}
+
+/* ── POLICY CONTENT ── */
+.policy-content h3{font-family:'Playfair Display',serif;font-size:18px;color:var(--green-dark);margin:28px 0 10px;font-weight:700}
+.policy-content p{margin-bottom:12px;color:var(--text-light)}
+.policy-content ul{padding-left:20px;margin-bottom:14px}
+.policy-content ul li{margin-bottom:6px;color:var(--text-light);line-height:1.7}
+.policy-content strong{color:var(--text)}
+
 /* ===================================================
    BLOG PAGE
 =================================================== */
@@ -952,7 +978,7 @@ button{font-family:'Poppins',sans-serif;cursor:pointer}
     <!-- Center Logo -->
     <div class="header-logo">
       <a href="#" onclick="navigate('home');return false" class="logo-link">
-        <img src="/assets/logo.webp" alt="LIVVRA" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+        <img src="/assets/logo.webp" alt="LIVVRA" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline'">
         <span class="logo-text" style="display:none">🌿 LIVVRA</span>
       </a>
     </div>
@@ -986,8 +1012,8 @@ button{font-family:'Poppins',sans-serif;cursor:pointer}
         <div class="mega-prods-hdr">
           <span class="mega-prods-title" id="megaProdTitle">ALL PRODUCTS PICKS</span>
           <div class="mega-prods-nav">
-            <button class="mega-nav-b">&#8249;</button>
-            <button class="mega-nav-b">&#8250;</button>
+            <button class="mega-nav-b" onclick="megaScroll(-1)" aria-label="Previous">&#8249;</button>
+            <button class="mega-nav-b" onclick="megaScroll(1)" aria-label="Next">&#8250;</button>
           </div>
         </div>
         <div id="megaProductsGrid" style="flex:1;overflow:hidden"></div>
@@ -1394,7 +1420,7 @@ function renderCartItems(){
   footer.style.display='block'; ym.style.display='block';
   el.innerHTML = cart.map(item=>`
     <div class="cart-item">
-      <img class="ci-img" src="${item.img}" alt="${item.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <img class="ci-img" src="${item.img}" alt="${item.name}" onerror="imgFallback(this,'flex')">
       <div style="display:none;width:80px;height:80px;border-radius:8px;background:var(--cream2);align-items:center;justify-content:center;font-size:32px;flex-shrink:0">${item.emoji||'🌿'}</div>
       <div class="ci-body">
         <div class="ci-name">${item.name}</div>
@@ -1490,7 +1516,40 @@ function router(){
 /* ─────────────────────────────────────────────
    SEARCH
 ───────────────────────────────────────────── */
-function liveSearch(val){}
+function liveSearch(val){
+  const q = val.toLowerCase().trim();
+  const bar = document.getElementById('hdrSearchBar');
+  if(!bar) return;
+  let dd = document.getElementById('searchDropdown');
+  if(!q){ if(dd) dd.remove(); return; }
+  if(!dd){
+    dd = document.createElement('div');
+    dd.id = 'searchDropdown';
+    dd.style.cssText = 'position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid var(--border);border-top:none;border-radius:0 0 12px 12px;max-height:360px;overflow-y:auto;z-index:1000;box-shadow:0 8px 24px rgba(0,0,0,.12)';
+    bar.style.position = 'relative';
+    bar.appendChild(dd);
+  }
+  const results = PRODUCTS.filter(p=>
+    p.name.toLowerCase().includes(q)||
+    p.subtitle.toLowerCase().includes(q)||
+    p.category.toLowerCase().includes(q)||
+    (p.tags||[]).some(t=>t.includes(q))
+  ).slice(0,6);
+  if(!results.length){
+    dd.innerHTML = `<div style="padding:18px 20px;color:var(--text-light);font-size:14px;text-align:center">No products found for "<strong>${val}</strong>"</div>`;
+    return;
+  }
+  dd.innerHTML = results.map(p=>`
+    <div onclick="navigate('product/${p.handle}');toggleSearch()" style="display:flex;align-items:center;gap:12px;padding:10px 16px;cursor:pointer;border-bottom:1px solid var(--border);transition:.15s" onmouseover="this.style.background='var(--cream)'" onmouseout="this.style.background='#fff'">
+      <img src="${p.img}" alt="${p.name}" style="width:46px;height:46px;object-fit:cover;border-radius:8px;flex-shrink:0;background:var(--cream2)" onerror="this.style.display='none'">
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</div>
+        <div style="font-size:12px;color:var(--text-light)">${p.category} &nbsp;·&nbsp; <span style="color:var(--green);font-weight:600">₹${p.price.toLocaleString('en-IN')}</span></div>
+      </div>
+      <span style="font-size:12px;color:var(--gold);flex-shrink:0">${Math.round((1-p.price/p.mrp)*100)}% OFF</span>
+    </div>
+  `).join('') + `<div onclick="doSearch()" style="padding:12px 16px;text-align:center;font-size:13px;color:var(--green);font-weight:600;cursor:pointer;background:var(--cream);border-radius:0 0 12px 12px">See all results for "${val}" →</div>`;
+}
 function doSearch(){
   const q = document.getElementById('searchInput').value.toLowerCase();
   if(!q) return;
@@ -1584,7 +1643,7 @@ function renderHome(){
             return `
             <div class="fp-card2" data-cat="${p.category.toLowerCase().replace(' ','-')}" onclick="navigate('product/${p.handle}')">
               <div class="fp-card2-img">
-                <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
+                <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="imgFallback(this,'flex')">
                 <div class="placeholder" style="display:none">${p.emoji}</div>
                 <span class="fp-badge2">${off}% OFF</span>
               </div>
@@ -1807,7 +1866,7 @@ function renderHome(){
           return `
           <div class="vr-card">
             <div class="vr-video-wrap" onclick="window.open('https://instagram.com/livvraindia','_blank')">
-              <img src="${p.img||''}" alt="${p.name||''}" loading="lazy" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
+              <img src="${p.img||''}" alt="${p.name||''}" loading="lazy" onerror="imgFallback(this,'flex')">
               <div class="vr-placeholder" style="display:none">${item.emoji}</div>
               <div class="vr-overlay"></div>
               <div class="vr-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
@@ -1821,7 +1880,7 @@ function renderHome(){
             </div>
             <div class="vr-product-info">
               <div class="vr-prod-top">
-                <img class="vr-prod-img" src="${p.img||''}" alt="${p.name||''}" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
+                <img class="vr-prod-img" src="${p.img||''}" alt="${p.name||''}" onerror="imgFallback(this,'flex')">
                 <div class="vr-prod-img-ph" style="display:none">${item.emoji}</div>
                 <div>
                   <p class="vr-prod-name">${(p.name||'').length>28?(p.name||'').slice(0,28)+'…':(p.name||'')}</p>
@@ -1853,16 +1912,16 @@ function renderHome(){
         </button>
         <div class="reels-track" id="reelsTrack">
           ${[
-            {img:'/assets/p-dybfuel.webp',    emoji:'🩸', caption:'Managing diabetes naturally 🌿 LIVVRA Dy-B-Fuel Ras works! #Ayurveda #LIVVRA',       views:'12K', link:'https://instagram.com/livvraindia'},
-            {img:'/assets/p-shilajit.webp',   emoji:'⚡', caption:'Himalayan Gold Shilajit 75% Fulvic Acid ⚡ Pure power & stamina #Shilajit #LIVVRA',    views:'28K', link:'https://instagram.com/livvraindia'},
-            {img:'/assets/p-kumkumadi.webp',  emoji:'🌸', caption:'Kashmiri Kumkumadi for glowing skin ✨ 7 days & visible difference! #Skincare',       views:'45K', link:'https://instagram.com/livvraindia'},
-            {img:'/assets/p-nabhyam.webp',    emoji:'🫙', caption:'Ancient navel oil technique with Nabhyam Amrit 🌙 Deep healing #Ayurveda',             views:'19K', link:'https://instagram.com/livvraindia'},
-            {img:'/assets/p-wincardio.webp',  emoji:'💚', caption:'Heart health the Ayurvedic way — Wincardio Juice 💚 Dad loves it! #HeartHealth',      views:'33K', link:'https://instagram.com/livvraindia'},
-            {img:'/assets/p-yeast.webp',      emoji:'💪', caption:'Clean protein, ZERO dairy, ZERO bloating 💪 LIVVRA Yeast Protein #Fitness',            views:'21K', link:'https://instagram.com/livvraindia'},
-          ].map((r,i)=>`
+            {p:PRODUCTS.find(x=>x.handle==='livvra-dy-b-fuel-ras')||PRODUCTS[0],      emoji:'🩸', caption:'Managing diabetes naturally 🌿 LIVVRA Dy-B-Fuel Ras works! #Ayurveda #LIVVRA',       views:'12K', link:'https://instagram.com/livvraindia'},
+            {p:PRODUCTS.find(x=>x.handle==='livvra-gold-shilajit-resin')||PRODUCTS[6],emoji:'⚡', caption:'Himalayan Gold Shilajit 75% Fulvic Acid ⚡ Pure power & stamina #Shilajit #LIVVRA',    views:'28K', link:'https://instagram.com/livvraindia'},
+            {p:PRODUCTS.find(x=>x.handle==='kumkumadi-beauty-oil')||PRODUCTS[4],      emoji:'🌸', caption:'Kashmiri Kumkumadi for glowing skin ✨ 7 days & visible difference! #Skincare',       views:'45K', link:'https://instagram.com/livvraindia'},
+            {p:PRODUCTS.find(x=>x.handle==='livvra-nabhyam-amrit-oil')||PRODUCTS[5],  emoji:'🫙', caption:'Ancient navel oil technique with Nabhyam Amrit 🌙 Deep healing #Ayurveda',             views:'19K', link:'https://instagram.com/livvraindia'},
+            {p:PRODUCTS.find(x=>x.handle==='livvra-wincardio-juice')||PRODUCTS[3],    emoji:'💚', caption:'Heart health the Ayurvedic way — Wincardio Juice 💚 Dad loves it! #HeartHealth',      views:'33K', link:'https://instagram.com/livvraindia'},
+            {p:PRODUCTS.find(x=>x.handle==='livvra-yeast-protein-chocolate')||PRODUCTS[8],emoji:'💪', caption:'Clean protein, ZERO dairy, ZERO bloating 💪 LIVVRA Yeast Protein #Fitness',      views:'21K', link:'https://instagram.com/livvraindia'},
+          ].map((r,i)=>{ const img=(r.p&&r.p.img)||''; return `
             <div class="reel-card" onclick="window.open('${r.link}','_blank')">
               <div class="reel-img-wrap">
-                <img src="${r.img}" alt="LIVVRA Reel ${i+1}" loading="lazy" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
+                <img src="${img}" alt="LIVVRA Reel ${i+1}" loading="lazy" onerror="imgFallback(this,'flex')">
                 <div class="reel-img-placeholder" style="display:none">${r.emoji}</div>
                 <div class="reel-overlay"></div>
                 <div class="reel-play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
@@ -1874,7 +1933,7 @@ function renderHome(){
                 <p class="reel-caption">${r.caption}</p>
               </div>
             </div>
-          `).join('')}
+          `; }).join('')}
         </div>
         <button class="reels-nav-btn reels-nav-next" onclick="reelsScroll(1)" aria-label="Next">
           <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
@@ -2042,6 +2101,16 @@ function startHeroNew(){
   }
 }
 
+/* ── MEGA SCROLL ── */
+var megaScrollOffset = 0;
+function megaScroll(dir){
+  const grid = document.querySelector('.mega-cat-grid.active');
+  if(!grid) return;
+  const cardW = 148;
+  megaScrollOffset = Math.max(0, Math.min(megaScrollOffset + dir * cardW * 2, Math.max(0, grid.scrollWidth - grid.parentElement.offsetWidth)));
+  grid.style.cssText += ';transform:translateX(-'+megaScrollOffset+'px);transition:transform .3s ease;overflow:visible';
+}
+
 /* ── MEGA MENU JS ── */
 var megaOpen = false;
 var megaInitDone = false;
@@ -2080,7 +2149,7 @@ function buildMegaGrid(){
       const off=Math.round((1-p.price/p.mrp)*100);
       return `<div class="mega-pcard" onclick="navigate('product/${p.handle}');closeMega()">
         <div class="mega-pcard-img">
-          <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
+          <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="imgFallback(this,'flex')">
           <div class="placeholder" style="display:none">${p.emoji}</div>
           <span class="mega-pcard-badge">${off}% OFF</span>
         </div>
@@ -2140,7 +2209,16 @@ function fpScroll(delta){
 /* ── SEARCH TOGGLE ── */
 function toggleSearch(){
   const bar = document.getElementById('hdrSearchBar');
-  if(bar){ bar.classList.toggle('open'); if(bar.classList.contains('open')) bar.querySelector('input')?.focus(); }
+  if(!bar) return;
+  bar.classList.toggle('open');
+  if(bar.classList.contains('open')){
+    bar.querySelector('input')?.focus();
+  } else {
+    const inp = bar.querySelector('input');
+    if(inp) inp.value = '';
+    const dd = document.getElementById('searchDropdown');
+    if(dd) dd.remove();
+  }
 }
 
 /* ── FEATURED VIDEOS SCROLL ── */
@@ -2166,27 +2244,44 @@ function reelsScroll(dir){
 /* ─────────────────────────────────────────────
    ABOUT PAGE
 ───────────────────────────────────────────── */
+/* ── ABOUT PAGE SCROLL ANIMATIONS ── */
+function initAboutAnimations(){
+  if(!('IntersectionObserver' in window)) return;
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('anim-in'); obs.unobserve(e.target); } });
+  },{threshold:0.12});
+  document.querySelectorAll('.anim-fade,.anim-left,.anim-right,.anim-up').forEach(el=>obs.observe(el));
+}
+
 function renderAbout(){
   document.getElementById('app').innerHTML = `
+
+  <!-- ① HERO -->
   <div class="about-hero-pg">
     <p class="sec-sub" style="color:rgba(255,255,255,.6)">Who We Are</p>
     <h1>Rooted in Ayurveda.<br>Driven by Science.</h1>
     <p>LIVVRA — crafted by DR TRIDOSHA HERBOTECH PRIVATE LIMITED, bringing 5000 years of Ayurvedic wisdom to modern India.</p>
+    <div style="display:flex;justify-content:center;gap:32px;margin-top:36px;flex-wrap:wrap">
+      ${[{n:'10K+',l:'Happy Customers'},{n:'12+',l:'Products'},{n:'5000',l:'Yrs Ayurveda'},{n:'100%',l:'Natural'}].map(s=>`
+        <div style="text-align:center"><p style="font-size:28px;font-weight:800;font-family:'Playfair Display',serif;color:var(--gold)">${s.n}</p><p style="font-size:12px;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.5px">${s.l}</p></div>
+      `).join('')}
+    </div>
   </div>
 
+  <!-- ② OUR STORY -->
   <section class="about-story">
     <div class="about-story-inner">
-      <div>
+      <div class="anim-left">
         <p class="sec-sub" style="text-align:left">Our Story</p>
         <h2 class="sec-h2" style="text-align:left;margin-bottom:18px">From the Heart of Punjab<br>to Every Indian Home</h2>
         <p style="font-size:14.5px;color:var(--text-light);line-height:1.85;margin-bottom:16px">
           Founded with a mission to make authentic Ayurvedic wellness accessible to every Indian family, LIVVRA was born out of a deep respect for ancient healing traditions and a commitment to modern quality standards.
         </p>
         <p style="font-size:14.5px;color:var(--text-light);line-height:1.85;margin-bottom:16px">
-          Headquartered in Bathinda, Punjab — the heart of India's herbal belt — our GMP-certified facility brings together Ayurvedic practitioners, quality control experts and passionate wellness advocates to craft products you can truly trust.
+          Headquartered in Bathinda, Punjab — the heart of India's herbal belt — our GMP-certified facility brings together Ayurvedic practitioners, quality control experts and passionate wellness advocates.
         </p>
         <p style="font-size:14.5px;color:var(--text-light);line-height:1.85;margin-bottom:28px">
-          Every formulation begins with the finest raw herbs, sourced directly from trusted farms across India. From the saffron fields of Kashmir to the herb gardens of Kerala — LIVVRA ensures purity at every step.
+          Every formulation begins with the finest raw herbs, sourced directly from trusted farms. From the saffron fields of Kashmir to the herb gardens of Kerala — LIVVRA ensures purity at every step.
         </p>
         <div style="display:flex;flex-direction:column;gap:12px">
           ${[
@@ -2201,8 +2296,8 @@ function renderAbout(){
           `).join('')}
         </div>
       </div>
-      <div>
-        <img src="/assets/banner-process.png" alt="LIVVRA Ayurvedic Process" style="width:100%;border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.12)" onerror="this.style.background='var(--cream2)';this.alt='Process'">
+      <div class="anim-right">
+        <img src="/assets/banner-process.png" alt="LIVVRA Ayurvedic Process" style="width:100%;border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.12)" onerror="this.style.background='var(--cream2)';this.style.minHeight='280px'">
         <div style="background:var(--green-dark);border-radius:0 0 20px 20px;padding:20px 24px;text-align:center;margin-top:-4px">
           <h3 style="font-family:'Playfair Display',serif;font-size:18px;color:#fff;margin-bottom:4px">The LIVVRA Difference</h3>
           <p style="font-size:13px;color:rgba(255,255,255,.7)">Authentic formulations. Transparent labelling. Real results.</p>
@@ -2211,9 +2306,10 @@ function renderAbout(){
     </div>
   </section>
 
+  <!-- ③ CORE VALUES -->
   <section class="about-values-pg">
     <div class="max-w">
-      <div class="sec-head">
+      <div class="sec-head anim-up">
         <p class="sec-sub">What We Stand For</p>
         <h2 class="sec-h2">Our Core Values</h2>
       </div>
@@ -2225,8 +2321,8 @@ function renderAbout(){
           {icon:'💚',t:'Sustainability',d:'Ethically sourced herbs, eco-friendly packaging and a commitment to the environment in every product.'},
           {icon:'🏆',t:'Quality First',d:'GMP-certified facility, FSSAI approved. Every batch is tested before it reaches your hands.'},
           {icon:'🤝',t:'Customer Care',d:'Real humans, real support. WhatsApp us any time at +91 8958489684 — we care about your wellness journey.'},
-        ].map(v=>`
-          <div class="about-val-card">
+        ].map((v,i)=>`
+          <div class="about-val-card anim-up" style="animation-delay:${i*0.08}s">
             <div class="about-val-icon">${v.icon}</div>
             <h3>${v.t}</h3>
             <p>${v.d}</p>
@@ -2236,8 +2332,9 @@ function renderAbout(){
     </div>
   </section>
 
+  <!-- ④ CERTIFICATIONS -->
   <section class="about-certs-pg">
-    <div class="sec-head">
+    <div class="sec-head anim-up">
       <p class="sec-sub" style="color:rgba(255,255,255,.6)">Our Credentials</p>
       <h2 class="sec-h2 sec-h2-light">Certified. Trusted. Verified.</h2>
     </div>
@@ -2249,7 +2346,7 @@ function renderAbout(){
         {icon:'🇮🇳',t:'Made in India'},
         {icon:'🌿',t:'100% Natural'},
         {icon:'📜',t:'CIN Registered'},
-      ].map(c=>`<div class="cert-pill"><span class="cert-pill-icon">${c.icon}</span>${c.t}</div>`).join('')}
+      ].map(c=>`<div class="cert-pill anim-up"><span class="cert-pill-icon">${c.icon}</span>${c.t}</div>`).join('')}
     </div>
     <div style="max-width:700px;margin:32px auto 0;text-align:center">
       <p style="font-size:13px;color:rgba(255,255,255,.65);line-height:1.8">
@@ -2259,7 +2356,7 @@ function renderAbout(){
     </div>
   </section>
 
-  <!-- STATS -->
+  <!-- ⑤ STATS -->
   <section class="section" style="background:var(--green-dark)">
     <div class="max-w">
       <div class="stats-row">
@@ -2268,27 +2365,122 @@ function renderAbout(){
           {n:'12+',l:'Premium Products'},
           {n:'5000',l:'Years of Ayurveda'},
           {n:'30-Day',l:'Return Guarantee'},
-        ].map(s=>`<div class="stat-item"><p class="stat-num">${s.n}</p><p class="stat-label">${s.l}</p></div>`).join('')}
+        ].map(s=>`<div class="stat-item anim-up"><p class="stat-num">${s.n}</p><p class="stat-label">${s.l}</p></div>`).join('')}
       </div>
+    </div>
+  </section>
+
+  <!-- ⑥ OUR JOURNEY TIMELINE -->
+  <section class="section section-white">
+    <div class="max-w">
+      <div class="sec-head anim-up">
+        <p class="sec-sub">How We Got Here</p>
+        <h2 class="sec-h2">Our Journey</h2>
+      </div>
+      <div style="position:relative;max-width:720px;margin:0 auto">
+        <div style="position:absolute;left:28px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--green) 0%,var(--gold) 100%);border-radius:2px"></div>
+        ${[
+          {yr:'2024',icon:'🌱',h:'The Idea Germinates',d:'Founders of DR TRIDOSHA HERBOTECH PRIVATE LIMITED identify a gap — Indians deserve authentic Ayurvedic products without compromise.'},
+          {yr:'2025',icon:'🏭',h:'GMP Facility Established',d:'State-of-the-art manufacturing unit set up in Bathinda, Punjab, with FSSAI licence and GMP certification secured.'},
+          {yr:'2025',icon:'🔬',h:'First Formulations Developed',d:'Team of Ayurvedic experts and quality scientists craft the first 12 LIVVRA products using classical texts and modern science.'},
+          {yr:'2026',icon:'🚀',h:'LIVVRA Launches Online',d:'LIVVRA.com goes live. Within weeks, thousands of orders across India confirm the need for authentic, transparent Ayurvedic products.'},
+          {yr:'2026',icon:'💚',h:'10,000+ Happy Customers',d:'Organic growth driven entirely by real results and word-of-mouth. 4.8-star average rating across all products.'},
+          {yr:'Future',icon:'🌏',h:'Expanding Across India',d:'Building a pan-India Ayurvedic wellness brand — on marketplaces, in clinics, and directly to your home.'},
+        ].map((s,i)=>`
+          <div class="anim-left" style="display:flex;gap:24px;margin-bottom:36px;align-items:flex-start;animation-delay:${i*0.1}s">
+            <div style="position:relative;z-index:1;width:56px;height:56px;border-radius:50%;background:var(--green-dark);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;box-shadow:0 4px 16px rgba(45,90,39,.3)">${s.icon}</div>
+            <div style="background:var(--cream);border-radius:14px;padding:18px 20px;flex:1;border:1.5px solid var(--border)">
+              <span style="font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.8px">${s.yr}</span>
+              <h3 style="font-size:16px;font-weight:700;color:var(--text);margin:4px 0 6px">${s.h}</h3>
+              <p style="font-size:13.5px;color:var(--text-light);line-height:1.7">${s.d}</p>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑦ FEATURED PRODUCTS SHOWCASE -->
+  <section class="section" style="background:var(--cream)">
+    <div class="max-w">
+      <div class="sec-head anim-up">
+        <p class="sec-sub">What We Make</p>
+        <h2 class="sec-h2">Our Signature Range</h2>
+        <p style="font-size:14px;color:var(--text-light);margin-top:8px">Every product is a carefully crafted Ayurvedic solution for modern health challenges.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+        ${PRODUCTS.slice(0,6).map((p,i)=>{
+          const off=Math.round((1-p.price/p.mrp)*100);
+          return `
+          <div class="anim-up" style="background:#fff;border-radius:16px;overflow:hidden;border:1.5px solid var(--border);box-shadow:0 4px 16px rgba(0,0,0,.06);cursor:pointer;transition:transform .2s,box-shadow .2s" onclick="navigate('product/${p.handle}')" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(0,0,0,.12)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(0,0,0,.06)'" style="animation-delay:${i*0.07}s">
+            <div style="position:relative;background:var(--cream2);height:180px;display:flex;align-items:center;justify-content:center">
+              <img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover" onerror="imgFallback(this,'flex')">
+              <div style="display:none;font-size:54px;align-items:center;justify-content:center;width:100%;height:100%">${p.emoji}</div>
+              <div style="position:absolute;top:10px;right:10px;background:var(--green);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px">${off}% OFF</div>
+            </div>
+            <div style="padding:14px 16px">
+              <p style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;line-height:1.4">${p.name}</p>
+              <p style="font-size:12px;color:var(--text-light);margin-bottom:8px">${p.subtitle}</p>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="font-size:15px;font-weight:800;color:var(--green)">₹${p.price.toLocaleString('en-IN')}</span>
+                <span style="font-size:12px;color:var(--text-light);text-decoration:line-through">₹${p.mrp.toLocaleString('en-IN')}</span>
+              </div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div style="text-align:center;margin-top:36px">
+        <a href="#" onclick="navigate('products');return false" style="display:inline-block;padding:13px 40px;background:var(--green);color:#fff;border-radius:8px;font-weight:700;font-size:15px;transition:.2s" onmouseover="this.style.background='var(--green-dark)'" onmouseout="this.style.background='var(--green)'">View All Products →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ JOIN LIVVRA FAMILY CTA -->
+  <section class="section" style="background:linear-gradient(135deg,var(--green-dark) 0%,#1a2e16 100%)">
+    <div style="max-width:680px;margin:0 auto;text-align:center" class="anim-up">
+      <p style="font-family:'Dancing Script',cursive;font-size:22px;color:var(--gold);margin-bottom:8px">Be Part of the Wellness Revolution</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:32px;color:#fff;margin-bottom:16px">Join the LIVVRA Family</h2>
+      <p style="font-size:14.5px;color:rgba(255,255,255,.7);line-height:1.8;margin-bottom:32px">
+        50,000+ Indians have trusted LIVVRA for authentic Ayurvedic wellness. Subscribe for exclusive offers, wellness tips and new product launches.
+      </p>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+        <div style="display:flex;border-radius:8px;overflow:hidden;width:100%;max-width:440px;box-shadow:0 4px 20px rgba(0,0,0,.3)">
+          <input type="email" id="aboutNlEmail" placeholder="Enter your email address" style="flex:1;padding:14px 16px;border:none;font-family:'Poppins',sans-serif;font-size:14px;outline:none">
+          <button onclick="subscribeAboutNL()" style="padding:14px 22px;background:var(--gold);border:none;font-weight:700;font-size:14px;cursor:pointer;color:#1a2e16;transition:.2s" onmouseover="this.style.background='#c49010'" onmouseout="this.style.background='var(--gold)'">Subscribe</button>
+        </div>
+        <a href="https://wa.me/918958489684?text=Hi%20LIVVRA!%20I%20want%20to%20know%20more%20about%20your%20products." target="_blank" style="display:inline-flex;align-items:center;gap:10px;padding:13px 28px;background:#25D366;border-radius:8px;color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,.3);transition:.2s" onmouseover="this.style.background='#1da851'" onmouseout="this.style.background='#25D366'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+      <p style="margin-top:20px;font-size:12px;color:rgba(255,255,255,.45)">📞 Helpline: +91 8958489684 &nbsp;|&nbsp; ✉ info@livvraindia.com &nbsp;|&nbsp; Mon–Sat: 9AM–6PM</p>
     </div>
   </section>
 
   ${renderFooter()}
   `;
+  setTimeout(initAboutAnimations, 50);
+}
+
+function subscribeAboutNL(){
+  const e = document.getElementById('aboutNlEmail')?.value;
+  if(e){ showToast('🎉 Subscribed! Welcome to LIVVRA Family.'); document.getElementById('aboutNlEmail').value=''; }
+  else { showToast('Please enter your email address.'); }
 }
 
 /* ─────────────────────────────────────────────
    BLOG PAGE
 ───────────────────────────────────────────── */
+const BLOG_POSTS = [
+  {emoji:'🌿',tag:'Ayurveda',title:'The Ancient Secret of Kumkumadi: India\'s Golden Beauty Elixir',excerpt:'Discover the 2000-year-old Ayurvedic formula that uses rare saffron, sandalwood and precious herbs to give you radiant, glowing skin naturally.',date:'June 28, 2026',readTime:'5 min read',body:`<p>Kumkumadi Tailam (oil) is one of Ayurveda's most revered beauty formulations, documented in the classical text <em>Ashtanga Hridayam</em> over 2000 years ago. The word "Kumkumadi" literally means "beginning with Kumkuma (saffron)" — and for good reason.</p><h3>What is Kumkumadi Oil?</h3><p>It is a multi-herb infused sesame oil base, where pure Kashmiri saffron (Kesar), sandalwood, manjistha, lotus, and over 20 rare herbs are processed together using traditional Ayurvedic methods. The result is a deep golden elixir that works on every layer of skin.</p><h3>Key Benefits</h3><ul><li>Brightens complexion and reduces dark spots</li><li>Evens skin tone with the power of Kesar</li><li>Deep overnight nourishment — wake up glowing</li><li>Reduces fine lines and signs of ageing</li><li>Soothes inflammation and redness</li></ul><h3>How LIVVRA Makes It</h3><p>LIVVRA Kumkumadi Beauty Oil uses cold-pressed sesame oil as a base, enriched with genuine Kashmiri saffron strands, Chandan (sandalwood), Manjistha root, goat milk and rare Ayurvedic herbs — processed in a GMP-certified facility in Bathinda, Punjab.</p><p>Apply 3-4 drops to cleansed skin, massage in gentle circular motions for 2-3 minutes and leave overnight. Results are visible within 2 weeks of regular use.</p>`,relatedHandle:'kumkumadi-beauty-oil'},
+  {emoji:'🩸',tag:'Wellness',title:'How Ayurveda Can Help Manage Blood Sugar Levels Naturally',excerpt:'Exploring the powerful herbs like Karela, Jamun Seed and Gymnema Sylvestre that have been used for centuries to support healthy blood sugar levels.',date:'June 20, 2026',readTime:'7 min read',body:`<p>Diabetes and blood sugar management is one of the most pressing health concerns in India today — affecting over 77 million people. Ayurveda has a rich tradition of addressing blood sugar imbalance through carefully chosen herbs and lifestyle practices.</p><h3>The Ayurvedic Perspective</h3><p>In Ayurveda, diabetes is classified as "Madhumeha" — a condition of excess sweetness in the body, caused by imbalanced Kapha dosha. The treatment approach focuses on restoring metabolic balance, improving insulin sensitivity and supporting pancreatic function.</p><h3>Powerful Herbs for Blood Sugar</h3><ul><li><strong>Karela (Bitter Melon):</strong> Contains polypeptide-p that mimics insulin and lowers blood glucose naturally.</li><li><strong>Jamun Seed (Syzygium cumini):</strong> Rich in jamboline and jambosine — known to slow the conversion of starch to sugar.</li><li><strong>Gudmar (Gymnema Sylvestre):</strong> Called the "Sugar Destroyer" — blocks sweet taste receptors and improves insulin secretion.</li><li><strong>Paneer Phool (Withania Coagulans):</strong> The cornerstone of Dy-B-Fuel Ras, known to stimulate pancreatic cells.</li><li><strong>Methi (Fenugreek):</strong> Slows digestion and absorption of carbohydrates, improving post-meal blood sugar response.</li></ul><h3>LIVVRA Dy-B-Fuel Ras</h3><p>LIVVRA Dy-B-Fuel Ras combines 18 of these powerful herbs in a liquid Ras format for enhanced bioavailability. Take 30ml diluted in water, twice daily before meals, for best results.</p>`,relatedHandle:'livvra-dy-b-fuel-ras'},
+  {emoji:'⚡',tag:'Supplements',title:'Shilajit: The Mountain Destroyer — What You Need to Know',excerpt:'Pure Himalayan Shilajit with 75% Fulvic Acid is one of Ayurveda\'s most powerful rejuvenators. Here\'s the science behind this ancient remedy.',date:'June 14, 2026',readTime:'6 min read',body:`<p>Shilajit — called "Destroyer of Mountains" in Sanskrit — is one of the most potent substances in the entire Ayurvedic pharmacopoeia. Formed over millions of years from the decomposition of plant matter under immense pressure, it oozes from Himalayan rocks during summer months.</p><h3>What Makes Shilajit Powerful?</h3><p>The primary active compound in Shilajit is Fulvic Acid — a natural electrolyte that facilitates the transport of nutrients deep into cells, improves cellular energy production and acts as a powerful antioxidant. High-quality Shilajit contains 60-80% Fulvic Acid.</p><h3>Proven Benefits</h3><ul><li>Boosts ATP (cellular energy) production significantly</li><li>Improves testosterone levels and reproductive health in men</li><li>Enhances muscle strength, recovery and endurance</li><li>Supports brain function and reduces cognitive decline</li><li>Powerful adaptogen — helps body manage physical and mental stress</li></ul><h3>LIVVRA Gold Shilajit Resin</h3><p>LIVVRA Gold Shilajit Resin is standardized to 75% Fulvic Acid — among the highest purity available in India — and enriched with Swarn Bhasma (Gold Bhasma) for 7X amplified potency. Lab-tested, FSSAI certified and GMP manufactured.</p><p>Take a pea-sized amount (300-500mg), dissolve in warm milk or water, and consume once daily on an empty stomach for best results.</p>`,relatedHandle:'livvra-gold-shilajit-resin'},
+  {emoji:'💪',tag:'Fitness',title:'Why Yeast Protein is the Future of Clean, Dairy-Free Protein',excerpt:'LIVVRA Yeast Protein delivers complete amino acids without any whey, casein or artificial additives. Learn why plant-based athletes are switching.',date:'June 8, 2026',readTime:'5 min read',body:`<p>The protein supplement industry has long been dominated by whey — a dairy by-product that causes bloating, digestive discomfort and isn't suitable for vegans or lactose-intolerant individuals. Enter Yeast Protein: the complete, clean, dairy-free protein of the future.</p><h3>What is Yeast Protein?</h3><p>Yeast Protein is derived from fermented Saccharomyces cerevisiae — the same organism used in bread and beer fermentation. Through a controlled fermentation process, the yeast produces a complete amino acid profile including all 9 essential amino acids.</p><h3>Why It's Superior to Whey</h3><ul><li><strong>Zero bloating:</strong> No lactose, no casein — perfect for sensitive stomachs</li><li><strong>Complete protein:</strong> Contains all essential amino acids including full BCAA profile</li><li><strong>Better digestibility:</strong> Fermented for superior bioavailability</li><li><strong>No artificial additives:</strong> Banned substance free, no artificial sweeteners</li><li><strong>Eco-friendly:</strong> Much lower carbon footprint than dairy protein</li></ul><h3>LIVVRA Yeast Protein</h3><p>LIVVRA Yeast Protein delivers 25g complete protein per scoop, with 5.2g BCAA + 12.02g EAA, enriched with Panax Ginseng (285.8mg), Mucuna Pruriens (285.8mg), probiotics and digestive enzymes. Available in Chocolate, Mango and Vanilla flavours.</p>`,relatedHandle:'livvra-yeast-protein-chocolate'},
+  {emoji:'💚',tag:'Heart Health',title:'5 Ayurvedic Herbs for a Stronger, Healthier Heart',excerpt:'Arjuna bark, Ashwagandha and Triphala — these powerful herbs have been proven to support cardiovascular health in traditional Ayurvedic medicine.',date:'June 2, 2026',readTime:'6 min read',body:`<p>Cardiovascular disease is the leading cause of death globally. Ayurveda has, for centuries, prescribed specific herbs and practices to maintain a healthy heart, improve circulation and manage cholesterol — long before modern medicine had the tools to understand why they work.</p><h3>Top 5 Ayurvedic Herbs for Heart Health</h3><ul><li><strong>Arjuna (Terminalia arjuna):</strong> The premier cardiac herb in Ayurveda. Arjuna bark strengthens the heart muscle, improves cardiac output and has been shown to reduce LDL cholesterol. Clinical trials published in the Journal of the Association of Physicians of India confirm its effectiveness.</li><li><strong>Ashwagandha:</strong> A powerful adaptogen that reduces cortisol (stress hormone), which is directly linked to cardiovascular disease. Also lowers blood pressure and improves endurance.</li><li><strong>Garlic (Lahsun):</strong> Allicin in garlic reduces platelet aggregation, lowers blood pressure and improves HDL/LDL ratio — all important for heart health.</li><li><strong>Rose Petals:</strong> Rich in flavonoids and antioxidants that protect blood vessel walls from oxidative stress and reduce inflammation.</li><li><strong>Tulsi (Holy Basil):</strong> An adaptogen that reduces stress-induced cardiac damage and has been shown to lower blood pressure and cholesterol.</li></ul><h3>LIVVRA Wincardio Juice</h3><p>LIVVRA Wincardio Juice combines Arjuna, Garlic, Rose petals, Ashwagandha, Tulsi and Ginger in a convenient daily liquid dose — supporting cardiovascular health the Ayurvedic way.</p>`,relatedHandle:'livvra-wincardio-juice'},
+  {emoji:'🫙',tag:'Wellness',title:'The Lost Art of Navel Oiling: Nabhyam Amrit Oil Explained',excerpt:'The navel (nabhi) is considered the center of life energy in Ayurveda. Discover how applying oil to your navel can transform your health.',date:'May 25, 2026',readTime:'4 min read',body:`<p>In Ayurveda, the navel (nabhi) is considered the seat of life — the first connection between mother and child, and a powerful gateway to the body's energy network. The ancient practice of Nabhi Chikitsa (navel therapy) has been prescribed in Ayurvedic texts for thousands of years.</p><h3>The Science Behind It</h3><p>The navel connects to 72,000 nadis (energy channels) in the body, according to Ayurvedic anatomy. Modern anatomy confirms that the navel area is rich in blood vessels and the superior mesenteric artery — making it an effective absorption site for fat-soluble compounds.</p><h3>Benefits of Nabhyam Oil Therapy</h3><ul><li>Supports deep relaxation and better sleep quality</li><li>Hydrates and nourishes abdominal skin</li><li>Supports digestive health and reduces bloating</li><li>Provides grounding — reduces anxiety and mental chatter</li><li>Improves skin around the navel</li></ul><h3>How to Use LIVVRA Nabhyam Amrit Oil</h3><p>Lie down before bedtime. Take 4-5 drops of LIVVRA Nabhyam Amrit Oil — a blend of sesame, castor, coconut, neem and brahmi oils — and apply directly to the navel. Massage in clockwise circles for 2 minutes. Leave overnight. Practice this daily for transformative results within 2-3 weeks.</p>`,relatedHandle:'livvra-nabhyam-amrit-oil'},
+];
+
 function renderBlog(){
-  const posts = [
-    {emoji:'🌿',tag:'Ayurveda',title:'The Ancient Secret of Kumkumadi: India\'s Golden Beauty Elixir',excerpt:'Discover the 2000-year-old Ayurvedic formula that uses rare saffron, sandalwood and precious herbs to give you radiant, glowing skin naturally.',date:'June 28, 2026',readTime:'5 min read'},
-    {emoji:'🩸',tag:'Wellness',title:'How Ayurveda Can Help Manage Blood Sugar Levels Naturally',excerpt:'Exploring the powerful herbs like Karela, Jamun Seed and Gymnema Sylvestre that have been used for centuries to support healthy blood sugar levels.',date:'June 20, 2026',readTime:'7 min read'},
-    {emoji:'⚡',tag:'Supplements',title:'Shilajit: The Mountain Destroyer — What You Need to Know',excerpt:'Pure Himalayan Shilajit with 75% Fulvic Acid is one of Ayurveda\'s most powerful rejuvenators. Here\'s the science behind this ancient remedy.',date:'June 14, 2026',readTime:'6 min read'},
-    {emoji:'💪',tag:'Fitness',title:'Why Yeast Protein is the Future of Clean, Dairy-Free Protein',excerpt:'LIVVRA Yeast Protein delivers complete amino acids without any whey, casein or artificial additives. Learn why plant-based athletes are switching.',date:'June 8, 2026',readTime:'5 min read'},
-    {emoji:'💚',tag:'Heart Health',title:'5 Ayurvedic Herbs for a Stronger, Healthier Heart',excerpt:'Arjuna bark, Ashwagandha and Triphala — these powerful herbs have been proven to support cardiovascular health in traditional Ayurvedic medicine.',date:'June 2, 2026',readTime:'6 min read'},
-    {emoji:'🫙',tag:'Wellness',title:'The Lost Art of Navel Oiling: Nabhyam Amrit Oil Explained',excerpt:'The navel (nabhi) is considered the center of life energy in Ayurveda. Discover how applying oil to your navel can transform your health.',date:'May 25, 2026',readTime:'4 min read'},
-  ];
   document.getElementById('app').innerHTML = `
   <div class="page-header">
     <p class="breadcrumb"><a href="#" onclick="navigate('home');return false">Home</a> / Blog</p>
@@ -2296,10 +2488,10 @@ function renderBlog(){
     <p>Ayurvedic wisdom, wellness tips & product stories</p>
   </div>
   <div class="blog-grid-pg">
-    ${posts.map(p=>`
-      <div class="blog-card-pg">
-        <div class="blog-card-pg-img">
-          <div class="blog-img-ph">${p.emoji}</div>
+    ${BLOG_POSTS.map((p,i)=>`
+      <div class="blog-card-pg" onclick="renderBlogPost(${i})" style="cursor:pointer;transition:transform .2s,box-shadow .2s" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(0,0,0,.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div class="blog-card-pg-img" style="background:linear-gradient(135deg,var(--green-dark) 0%,var(--green) 100%);display:flex;align-items:center;justify-content:center">
+          <div class="blog-img-ph" style="font-size:48px">${p.emoji}</div>
         </div>
         <div style="padding:20px">
           <span class="blog-tag">${p.tag}</span>
@@ -2307,7 +2499,7 @@ function renderBlog(){
           <p class="blog-card-excerpt">${p.excerpt}</p>
           <div class="blog-card-meta">
             <span>${p.date}</span>
-            <span class="blog-read-more">${p.readTime} →</span>
+            <span class="blog-read-more" style="color:var(--green);font-weight:600">${p.readTime} →</span>
           </div>
         </div>
       </div>
@@ -2577,7 +2769,7 @@ function renderProductCards(products){
     return `
     <div class="product-card" data-name="${p.name.toLowerCase()} ${p.subtitle.toLowerCase()}" onclick="navigate('product/${p.handle}')">
       <div class="pc-img-wrap">
-        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="imgFallback(this,'flex')">
         <div class="pc-img-placeholder" style="display:none">${p.emoji}</div>
         ${badgeHtml}
         <div class="badge-variant">${p.size}</div>
@@ -2901,7 +3093,7 @@ function renderFooter(){
     <div class="footer-main">
       <!-- LEFT: Logo + tagline + social -->
       <div class="footer-logo-col">
-        <img src="/assets/logo.webp" alt="LIVVRA" class="flogo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <img src="/assets/logo.webp" alt="LIVVRA" class="flogo-img" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block'">
         <p class="flogo-text-fb">🌿 LIVVRA</p>
         <p class="flogo-tagline">Live Better. Live Strong.</p>
         <p class="flogo-desc">Authentic Ayurvedic wellness crafted by DR TRIDOSHA HERBOTECH PRIVATE LIMITED. FSSAI certified, GMP manufactured products.</p>
@@ -2948,8 +3140,8 @@ function renderFooter(){
               <a href="#" onclick="navigate('home');return false">Home</a>
               <a href="#" onclick="navigate('about');return false">About Us</a>
               <a href="#" onclick="navigate('blog');return false">Blog</a>
-              <a href="#">Privacy Policy</a>
-              <a href="#">Return Policy</a>
+              <a href="#" onclick="renderPolicy('privacy');return false">Privacy Policy</a>
+              <a href="#" onclick="renderPolicy('return');return false">Return Policy</a>
             </div>
           </div>
           <div class="footer-nav-group">
@@ -2958,8 +3150,8 @@ function renderFooter(){
               <a href="#" onclick="navigate('contact');return false">Contact Us</a>
               <a href="https://wa.me/918958489684" target="_blank">WhatsApp Us</a>
               <a href="mailto:info@livvraindia.com">Email Us</a>
-              <a href="#">Shipping Policy</a>
-              <a href="#">Disclaimer</a>
+              <a href="#" onclick="renderPolicy('shipping');return false">Shipping Policy</a>
+              <a href="#" onclick="renderPolicy('disclaimer');return false">Disclaimer</a>
             </div>
           </div>
         </div>
@@ -3034,6 +3226,152 @@ function subscribeFooterNL(){
   if(!inp||!inp.value.includes('@')){ showToast('Please enter a valid email!'); return; }
   showToast('✓ Subscribed! Welcome to LIVVRA family!');
   inp.value = '';
+}
+
+/* ─────────────────────────────────────────────
+   BLOG POST DETAIL
+───────────────────────────────────────────── */
+function renderBlogPost(idx){
+  const posts = typeof BLOG_POSTS !== 'undefined' ? BLOG_POSTS : [];
+  const p = posts[idx];
+  if(!p){ renderBlog(); return; }
+  const related = p.relatedHandle ? PRODUCTS.find(x=>x.handle===p.relatedHandle) : null;
+  document.getElementById('app').innerHTML = `
+  <div class="page-header" style="padding:48px 24px 40px">
+    <p class="breadcrumb"><a href="#" onclick="navigate('home');return false">Home</a> / <a href="#" onclick="renderBlog();return false">Blog</a> / ${p.tag}</p>
+    <span style="display:inline-block;padding:4px 14px;background:var(--gold);color:var(--green-dark);border-radius:20px;font-size:12px;font-weight:700;margin-bottom:12px">${p.tag}</span>
+    <h1 style="max-width:700px;margin:0 auto">${p.title}</h1>
+    <p style="margin-top:12px;font-size:13px;opacity:.7">${p.date} &nbsp;·&nbsp; ${p.readTime}</p>
+  </div>
+
+  <div style="max-width:760px;margin:0 auto;padding:0 24px 60px">
+    <div style="font-size:72px;text-align:center;margin-bottom:32px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.15))">${p.emoji}</div>
+    <div class="blog-body-content" style="font-size:15px;color:var(--text);line-height:1.9">${p.body}</div>
+
+    ${related ? `
+    <div style="margin-top:48px;border:2px solid var(--green);border-radius:16px;overflow:hidden;background:var(--cream)">
+      <div style="padding:16px 20px;background:var(--green);color:#fff;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px">Featured Product</div>
+      <div style="padding:20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+        <img src="${related.img}" alt="${related.name}" style="width:90px;height:90px;object-fit:cover;border-radius:12px;flex-shrink:0;background:var(--cream2)" onerror="this.style.background='var(--cream2)';this.style.display='flex';this.alt='${related.emoji}'">
+        <div style="flex:1;min-width:200px">
+          <p style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px">${related.name}</p>
+          <p style="font-size:13px;color:var(--text-light);margin-bottom:10px">${related.subtitle}</p>
+          <div style="display:flex;gap:12px;align-items:center">
+            <span style="font-size:18px;font-weight:800;color:var(--green)">₹${related.price.toLocaleString('en-IN')}</span>
+            <span style="font-size:13px;color:var(--text-light);text-decoration:line-through">₹${related.mrp.toLocaleString('en-IN')}</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button onclick="addToCart('${related.handle}')" style="padding:11px 20px;background:var(--green);color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px">Add to Cart</button>
+          <button onclick="navigate('product/${related.handle}')" style="padding:11px 20px;border:2px solid var(--green);color:var(--green);background:transparent;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px">View Product</button>
+        </div>
+      </div>
+    </div>` : ''}
+
+    <div style="margin-top:40px;padding:24px;background:linear-gradient(135deg,var(--green-dark) 0%,var(--green) 100%);border-radius:16px;text-align:center">
+      <p style="color:#fff;font-size:14px;margin-bottom:12px">Have questions about this topic? Chat with our Ayurvedic wellness experts.</p>
+      <a href="https://wa.me/918958489684?text=Hi!%20I%20read%20your%20blog%20about%20${encodeURIComponent(p.title.slice(0,30))}&20and%20have%20a%20question." target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:11px 24px;background:#25D366;border-radius:8px;color:#fff;font-weight:700;font-size:14px;text-decoration:none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Ask on WhatsApp
+      </a>
+    </div>
+
+    <div style="margin-top:32px">
+      <a href="#" onclick="renderBlog();return false" style="color:var(--green);font-weight:600;font-size:14px">← Back to Blog</a>
+    </div>
+  </div>
+  ${renderFooter()}
+  `;
+  window.scrollTo(0,0);
+}
+
+/* ─────────────────────────────────────────────
+   POLICY PAGES
+───────────────────────────────────────────── */
+const POLICIES = {
+  privacy:{title:'Privacy Policy',updated:'July 1, 2026',body:`
+    <h3>1. Information We Collect</h3>
+    <p>When you place an order or contact us, we collect your name, phone number, email address, delivery address and payment reference. We do not store card or UPI details — payments are processed securely via Cashfree's PCI-DSS compliant gateway.</p>
+    <h3>2. How We Use Your Information</h3>
+    <p>Your information is used to process and deliver orders, send order updates via SMS/WhatsApp, provide customer support, and (with your consent) send wellness tips and promotional offers. We do not sell or rent your personal data to any third party.</p>
+    <h3>3. Data Security</h3>
+    <p>All data is transmitted over HTTPS. We implement industry-standard security measures to protect your personal information. Our payment gateway partner (Cashfree) is PCI-DSS Level 1 certified.</p>
+    <h3>4. Cookies</h3>
+    <p>We use minimal cookies to maintain your shopping cart session and improve user experience. No third-party tracking cookies are used without your consent.</p>
+    <h3>5. Your Rights</h3>
+    <p>You may request to access, correct, or delete your personal data at any time by contacting us at info@livvraindia.com or WhatsApp: +91 8958489684.</p>
+    <h3>6. Contact</h3>
+    <p>DR TRIDOSHA HERBOTECH PRIVATE LIMITED<br>20062 C, Street No. 4, Jujhar Nagar, Bathinda, Punjab – 151001<br>Email: info@livvraindia.com | Phone: +91 8958489684</p>
+  `},
+  return:{title:'Return & Refund Policy',updated:'July 1, 2026',body:`
+    <h3>30-Day Hassle-Free Returns</h3>
+    <p>We stand behind the quality of every LIVVRA product. If you are not completely satisfied, you may return your order within 30 days of delivery for a full refund or replacement — no questions asked.</p>
+    <h3>Return Conditions</h3>
+    <ul><li>Product must be returned in original packaging</li><li>At least 70% of product must remain unused</li><li>Return request must be raised within 30 days of delivery</li><li>Products damaged due to misuse are not eligible for return</li></ul>
+    <h3>How to Raise a Return</h3>
+    <p>WhatsApp us at +91 8958489684 or email info@livvraindia.com with your order ID and reason. We will arrange a reverse pickup within 2-3 business days at no cost to you.</p>
+    <h3>Refund Timeline</h3>
+    <p>Once the returned product is received and verified, refunds are processed within 5-7 business days to your original payment method. COD refunds are made via bank transfer/UPI.</p>
+    <h3>Damaged / Wrong Product</h3>
+    <p>If you receive a damaged or wrong product, please WhatsApp a photo to +91 8958489684 within 48 hours of delivery. We will send a replacement immediately at no extra charge.</p>
+  `},
+  shipping:{title:'Shipping Policy',updated:'July 1, 2026',body:`
+    <h3>Delivery Across India</h3>
+    <p>LIVVRA ships to all major cities and towns across India via trusted courier partners including Delhivery, Blue Dart and India Post.</p>
+    <h3>Shipping Charges</h3>
+    <ul><li>Orders above ₹500: <strong>FREE shipping</strong></li><li>Orders below ₹500: ₹80 flat shipping charge</li><li>COD (Cash on Delivery): Available at all pin codes at no extra charge</li></ul>
+    <h3>Delivery Timeline</h3>
+    <ul><li>Metro cities (Delhi, Mumbai, Bangalore, Hyderabad, Chennai, Kolkata): 2-3 business days</li><li>Other major cities and towns: 3-5 business days</li><li>Remote/rural areas: 5-7 business days</li></ul>
+    <h3>Order Processing</h3>
+    <p>Orders placed before 3:00 PM IST on business days (Mon-Sat) are dispatched the same day. Orders placed after 3 PM or on Sundays are dispatched the next business day.</p>
+    <h3>Tracking</h3>
+    <p>You will receive a tracking link via SMS and WhatsApp once your order is dispatched. You can also track your order by contacting us on +91 8958489684.</p>
+    <h3>Non-Delivery</h3>
+    <p>If your order is not delivered within the expected timeline, please contact us immediately. We will investigate and resolve within 24-48 hours.</p>
+  `},
+  disclaimer:{title:'Disclaimer',updated:'July 1, 2026',body:`
+    <h3>Health Disclaimer</h3>
+    <p>All LIVVRA products are Ayurvedic formulations and dietary supplements. They are not intended to diagnose, treat, cure or prevent any disease. The information provided on this website is for educational purposes only and is not a substitute for professional medical advice.</p>
+    <h3>Consult Your Doctor</h3>
+    <p>If you are pregnant, breastfeeding, have a medical condition, or are taking prescription medications, please consult your physician before using any LIVVRA product. Results may vary from person to person.</p>
+    <h3>FSSAI Compliance</h3>
+    <p>All LIVVRA products are manufactured in a GMP-certified facility and are FSSAI licensed. FSSAI Lic. No. 22126646000350. Our products comply with all applicable food safety regulations under the Food Safety and Standards Act, 2006.</p>
+    <h3>Allergen Information</h3>
+    <p>Some products may contain herbs that could cause reactions in sensitive individuals. Please read ingredient labels carefully before use. Discontinue use if you experience any adverse reaction and consult a healthcare provider.</p>
+    <h3>Website Content</h3>
+    <p>While we strive to keep information on this website accurate and up-to-date, we make no warranty as to the accuracy, completeness or fitness for a particular purpose of any content. Product images are for illustrative purposes and may vary slightly from the actual product.</p>
+    <h3>Intellectual Property</h3>
+    <p>All content on livvraindia.com including text, images, logos and brand names are the property of DR TRIDOSHA HERBOTECH PRIVATE LIMITED and may not be reproduced without written permission.</p>
+  `}
+};
+
+function renderPolicy(type){
+  const pol = POLICIES[type];
+  if(!pol){ return; }
+  document.getElementById('app').innerHTML = `
+  <div class="page-header">
+    <p class="breadcrumb"><a href="#" onclick="navigate('home');return false">Home</a> / ${pol.title}</p>
+    <h1>${pol.title}</h1>
+    <p style="font-size:13px;opacity:.7">Last updated: ${pol.updated}</p>
+  </div>
+  <div style="max-width:760px;margin:0 auto;padding:40px 24px 60px">
+    <div style="font-size:14.5px;color:var(--text);line-height:1.85" class="policy-content">${pol.body}</div>
+    <div style="margin-top:36px;padding:20px 24px;background:var(--cream);border-radius:12px;border:1.5px solid var(--border)">
+      <p style="font-size:13px;color:var(--text-light)">Questions about this policy? Contact us:</p>
+      <p style="font-size:14px;margin-top:6px"><strong>DR TRIDOSHA HERBOTECH PRIVATE LIMITED</strong></p>
+      <p style="font-size:13px;color:var(--text-light)">📞 <a href="tel:+918958489684" style="color:var(--green)">+91 8958489684</a> &nbsp;|&nbsp; ✉ <a href="mailto:info@livvraindia.com" style="color:var(--green)">info@livvraindia.com</a></p>
+    </div>
+  </div>
+  ${renderFooter()}
+  `;
+  window.scrollTo(0,0);
+}
+
+/* Safe image fallback helper */
+function imgFallback(img, displayType){
+  img.style.display='none';
+  const next = img.nextElementSibling || img.nextSibling;
+  if(next && next.style) next.style.display = displayType || 'flex';
 }
 
 // Init
