@@ -1,0 +1,189 @@
+<section class="hero-section">
+  <div class="hero-slider" id="heroSlider">
+
+    {% for block in section.blocks %}
+      {% if block.type == 'slide' %}
+      <div class="hero-slide {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+        <div class="hero-slide-inner" style="background-image: url('{{ block.settings.bg_image | image_url: width: 1600 }}');">
+          <div class="hero-overlay"></div>
+          <div class="hero-content container">
+            <div class="hero-text-col">
+              {% if block.settings.eyebrow != blank %}
+                <p class="hero-eyebrow">{{ block.settings.eyebrow }}</p>
+              {% endif %}
+              <h1 class="hero-headline">
+                {% if block.settings.headline_plain != blank %}
+                  <span class="hero-hl-plain">{{ block.settings.headline_plain }}</span>
+                {% endif %}
+                {% if block.settings.headline_script != blank %}
+                  <span class="hero-hl-script">{{ block.settings.headline_script }}</span>
+                {% endif %}
+                {% if block.settings.headline_plain_2 != blank %}
+                  <span class="hero-hl-plain">{{ block.settings.headline_plain_2 }}</span>
+                {% endif %}
+                {% if block.settings.headline_script_2 != blank %}
+                  <span class="hero-hl-script">{{ block.settings.headline_script_2 }}</span>
+                {% endif %}
+              </h1>
+              {% if block.settings.subtext != blank %}
+                <p class="hero-subtext">{{ block.settings.subtext }}</p>
+              {% endif %}
+              {% if block.settings.btn_label != blank %}
+                <a href="{{ block.settings.btn_url }}" class="hero-btn">{{ block.settings.btn_label }}</a>
+              {% endif %}
+            </div>
+            {% if block.settings.product_image != blank %}
+            <div class="hero-product-col">
+              <img src="{{ block.settings.product_image | image_url: width: 600 }}" alt="{{ block.settings.headline_plain }}" class="hero-product-img">
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    {% endfor %}
+
+    {% if section.blocks.size > 1 %}
+    <div class="hero-dots">
+      {% for block in section.blocks %}
+        {% if block.type == 'slide' %}
+        <button class="hero-dot {% if forloop.first %}active{% endif %}" data-slide="{{ forloop.index0 }}" aria-label="Slide {{ forloop.index }}"></button>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <button class="hero-arrow hero-arrow-prev" id="heroPrev" aria-label="Previous">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="hero-arrow hero-arrow-next" id="heroNext" aria-label="Next">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    {% endif %}
+
+  </div>
+</section>
+
+<script>
+(function() {
+  var slider = document.getElementById('heroSlider');
+  if (!slider) return;
+  var slides = slider.querySelectorAll('.hero-slide');
+  var dots   = slider.querySelectorAll('.hero-dot');
+  var current = 0;
+  var total = slides.length;
+  if (total <= 1) return;
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (n + total) % total;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+
+  document.getElementById('heroPrev').addEventListener('click', function() { goTo(current - 1); });
+  document.getElementById('heroNext').addEventListener('click', function() { goTo(current + 1); });
+  dots.forEach(function(d) {
+    d.addEventListener('click', function() { goTo(parseInt(d.dataset.slide)); });
+  });
+
+  var autoplay = setInterval(function() { goTo(current + 1); }, 5000);
+  slider.addEventListener('mouseenter', function() { clearInterval(autoplay); });
+  slider.addEventListener('mouseleave', function() {
+    autoplay = setInterval(function() { goTo(current + 1); }, 5000);
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "max_blocks": 5,
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "bg_image",
+          "label": "Background Image"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow Text (small top line)",
+          "default": "100% Pure Ayurvedic"
+        },
+        {
+          "type": "text",
+          "id": "headline_plain",
+          "label": "Headline Part 1 (Bold)",
+          "default": "Ancient"
+        },
+        {
+          "type": "text",
+          "id": "headline_script",
+          "label": "Headline Part 2 (Script/Italic)",
+          "default": "Wisdom."
+        },
+        {
+          "type": "text",
+          "id": "headline_plain_2",
+          "label": "Headline Part 3 (Bold)",
+          "default": "Modern"
+        },
+        {
+          "type": "text",
+          "id": "headline_script_2",
+          "label": "Headline Part 4 (Script/Italic)",
+          "default": "Wellness."
+        },
+        {
+          "type": "textarea",
+          "id": "subtext",
+          "label": "Subtext / Description",
+          "default": "LIVVRA brings you the finest Ayurvedic formulations — crafted from pure herbs using traditional methods for holistic health and timeless vitality."
+        },
+        {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Button Label",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "btn_url",
+          "label": "Button URL",
+          "default": "/collections/all"
+        },
+        {
+          "type": "image_picker",
+          "id": "product_image",
+          "label": "Product / Feature Image (right side)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "100% Pure Ayurvedic",
+            "headline_plain": "Ancient",
+            "headline_script": "Wisdom.",
+            "headline_plain_2": "Modern",
+            "headline_script_2": "Wellness.",
+            "subtext": "LIVVRA brings you the finest Ayurvedic formulations — crafted from pure herbs using traditional methods for holistic health and timeless vitality.",
+            "btn_label": "Shop Now",
+            "btn_url": "/collections/all"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

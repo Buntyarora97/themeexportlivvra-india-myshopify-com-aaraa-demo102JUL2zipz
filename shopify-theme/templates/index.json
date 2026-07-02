@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "show_announcement": true,
+        "text_1": "SHOP NOW AND SAVE UP TO 30%",
+        "text_2": "FREE SHIPPING ABOVE \u20b9500/-",
+        "text_3": "100% PURE AYURVEDIC PRODUCTS",
+        "bg_color": "#2D5A27",
+        "text_color": "#FDF5DC"
+      }
+    },
+    "hero-banner": {
+      "type": "hero-banner",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "100% Pure Ayurvedic",
+            "headline_plain": "Ancient",
+            "headline_script": "Wisdom.",
+            "headline_plain_2": "Modern",
+            "headline_script_2": "Wellness.",
+            "subtext": "LIVVRA brings you the finest Ayurvedic formulations \u2014 crafted from pure herbs using traditional methods for holistic health and timeless vitality.",
+            "btn_label": "Shop Now",
+            "btn_url": "/collections/all"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Trusted by 10,000+ Customers",
+            "headline_plain": "Pure",
+            "headline_script": "Herbs.",
+            "headline_plain_2": "True",
+            "headline_script_2": "Healing.",
+            "subtext": "Every LIVVRA product is carefully formulated with authentic Ayurvedic ingredients sourced directly from nature\u2019s finest.",
+            "btn_label": "Explore Products",
+            "btn_url": "/collections/all"
+          }
+        }
+      },
+      "block_order": ["slide_1", "slide_2"]
+    }
+  },
+  "order": ["announcement-bar", "hero-banner"]
+}
