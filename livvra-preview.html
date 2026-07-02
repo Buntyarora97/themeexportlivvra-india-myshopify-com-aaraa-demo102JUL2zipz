@@ -3,1382 +3,1970 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LIVVRA - Pure Ayurvedic Wellness</title>
+<title>LIVVRA – Pure Ayurvedic Wellness</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
 <style>
-:root {
-  --cream: #FDF5DC;
-  --cream2: #F5EDD0;
-  --green: #2D5A27;
-  --green-dark: #1E3D1A;
-  --green-light: #4A7A3D;
-  --gold: #D4A017;
-  --text: #2C2C2C;
-  --text-light: #666;
-  --border: #E0D5BC;
-  --red: #E53E3E;
-  --sale-green: #2D5A27;
+/* ===================================================
+   GLOBAL
+=================================================== */
+:root{
+  --cream:#FDF5DC; --cream2:#F5EDD0;
+  --green:#2D5A27; --green-dark:#1E3D1A; --green-light:#4A7A3D;
+  --gold:#D4A017; --gold-light:#F0C040;
+  --text:#2C2C2C; --text-light:#666; --border:#E0D5BC;
+  --red:#E53E3E; --white:#fff;
+  --radius:12px; --shadow:0 2px 16px rgba(0,0,0,0.08);
 }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+button{font-family:'Poppins',sans-serif;cursor:pointer}
 
-* { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body { font-family:'Poppins',sans-serif; background:var(--cream); color:var(--text); }
+/* ===================================================
+   ANNOUNCEMENT BAR
+=================================================== */
+.ann-bar{background:var(--green-dark);color:#fff;padding:9px 0;overflow:hidden;white-space:nowrap}
+.ann-track{display:inline-flex;animation:marquee 28s linear infinite}
+.ann-track span{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;padding:0 44px;display:inline-flex;align-items:center;gap:14px}
+.ann-track span::after{content:'✦';color:var(--gold)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* ===== MARQUEE ANNOUNCEMENT BAR ===== */
-.announcement-bar {
-  background: var(--green-dark);
-  color:#fff;
-  padding:9px 0;
-  overflow:hidden;
-  white-space:nowrap;
-}
-.marquee-track {
-  display:inline-flex;
-  animation: marquee 25s linear infinite;
-}
-.marquee-track span {
-  font-size:12px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  padding:0 40px;
-  display:inline-flex;
-  align-items:center;
-  gap:12px;
-}
-.marquee-track span::after { content:'✦'; color:var(--gold); }
-@keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+/* ===================================================
+   HEADER
+=================================================== */
+.header{background:#fff;border-bottom:2px solid var(--border);padding:0 24px;
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+  height:68px;gap:16px;position:sticky;top:0;z-index:1000;
+  box-shadow:0 2px 14px rgba(0,0,0,0.07)}
+.header-left{display:flex;align-items:center;gap:20px}
+.products-btn{display:flex;align-items:center;gap:7px;background:var(--green);color:#fff;
+  border:none;padding:9px 18px;border-radius:7px;font-size:13px;font-weight:600;transition:.2s}
+.products-btn:hover{background:var(--green-dark)}
+.nav-link{font-size:13px;font-weight:500;color:var(--text);transition:.2s}
+.nav-link:hover{color:var(--green)}
+.header-logo{text-align:center}
+.logo-link{display:inline-flex;align-items:center;gap:4px}
+.logo-link img{height:48px;width:auto;object-fit:contain}
+.logo-text{font-family:'Dancing Script',cursive;font-size:34px;color:var(--green);line-height:1}
+.header-right{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.search-wrap{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:7px;overflow:hidden;background:#fff}
+.search-wrap input{border:none;outline:none;padding:8px 14px;font-size:13px;width:180px;font-family:'Poppins',sans-serif}
+.search-wrap button{background:none;border:none;padding:8px 10px;color:var(--text-light)}
+.search-wrap button svg{width:17px;height:17px;stroke:currentColor;fill:none}
+.cart-toggle{position:relative;display:flex;align-items:center;gap:8px;background:var(--green);
+  color:#fff;border:none;padding:9px 18px;border-radius:7px;font-size:14px;font-weight:600;transition:.2s}
+.cart-toggle:hover{background:var(--green-dark)}
+.cart-toggle svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2}
+.cart-badge{background:#fff;color:var(--green);width:20px;height:20px;border-radius:50%;
+  font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:20px}
+.mob-menu-btn{display:none;background:none;border:none;padding:6px;color:var(--text)}
+.mob-menu-btn svg{width:24px;height:24px;stroke:currentColor;fill:none}
 
-/* ===== HEADER ===== */
-.header {
-  background:#fff;
-  border-bottom:2px solid var(--border);
-  padding:0 30px;
-  display:grid;
-  grid-template-columns:auto 1fr auto;
-  align-items:center;
-  height:68px;
-  gap:20px;
-  position:sticky;
-  top:0;
-  z-index:1000;
-  box-shadow:0 2px 15px rgba(0,0,0,0.08);
-}
-.header-left { display:flex; align-items:center; gap:25px; }
-.products-dropdown-btn {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  background:var(--green);
-  color:#fff;
-  border:none;
-  padding:9px 18px;
-  border-radius:6px;
-  font-family:'Poppins',sans-serif;
-  font-size:13px;
-  font-weight:600;
-  cursor:pointer;
-  transition:.2s;
-}
-.products-dropdown-btn svg { width:16px; height:16px; fill:#fff; }
-.header-account-link {
-  display:flex;
-  align-items:center;
-  gap:6px;
-  text-decoration:none;
-  color:var(--text);
-  font-size:13px;
-  font-weight:500;
-}
-.header-account-link svg { width:18px; height:18px; stroke:var(--green); fill:none; }
-.our-story-link { text-decoration:none; color:var(--text); font-size:13px; font-weight:500; }
-.our-story-link:hover { color:var(--green); }
+/* ===================================================
+   CART DRAWER
+=================================================== */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:2000;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-drawer{position:fixed;top:0;right:-420px;width:420px;max-width:100vw;height:100%;
+  background:#fff;z-index:2001;display:flex;flex-direction:column;
+  box-shadow:-4px 0 30px rgba(0,0,0,0.15);transition:right .35s cubic-bezier(.4,0,.2,1)}
+.cart-drawer.open{right:0}
+.cart-header{display:flex;align-items:center;justify-content:space-between;
+  padding:20px 24px;border-bottom:1.5px solid var(--border)}
+.cart-header h3{font-size:18px;font-weight:700;color:var(--text)}
+.cart-header span{font-size:13px;color:var(--text-light);font-weight:400}
+.cart-close{background:none;border:none;padding:6px;color:var(--text-light);
+  display:flex;align-items:center;justify-content:center;border-radius:50%;transition:.2s}
+.cart-close:hover{background:var(--cream2);color:var(--text)}
+.cart-close svg{width:20px;height:20px;stroke:currentColor;fill:none}
+.cart-items{flex:1;overflow-y:auto;padding:16px 24px}
+.cart-empty{text-align:center;padding:60px 20px;color:var(--text-light)}
+.cart-empty svg{width:60px;height:60px;stroke:var(--border);fill:none;margin:0 auto 16px}
+.cart-empty p{font-size:15px;margin-bottom:20px}
+.cart-empty a{display:inline-block;padding:11px 28px;background:var(--green);color:#fff;
+  border-radius:7px;font-weight:600;font-size:14px}
+.cart-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.cart-item:last-child{border-bottom:none}
+.ci-img{width:80px;height:80px;border-radius:8px;object-fit:cover;background:var(--cream2);flex-shrink:0}
+.ci-body{flex:1;min-width:0}
+.ci-name{font-size:13px;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:4px}
+.ci-size{font-size:11px;color:var(--text-light);margin-bottom:8px}
+.ci-price-row{display:flex;align-items:center;justify-content:space-between}
+.ci-price{font-size:15px;font-weight:700;color:var(--green-dark)}
+.ci-qty{display:flex;align-items:center;gap:8px}
+.qty-btn{width:28px;height:28px;border-radius:6px;border:1.5px solid var(--border);
+  background:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;
+  color:var(--text);transition:.2s}
+.qty-btn:hover{border-color:var(--green);color:var(--green)}
+.qty-num{font-size:14px;font-weight:600;min-width:20px;text-align:center}
+.ci-remove{background:none;border:none;color:var(--text-light);font-size:12px;
+  padding:2px 6px;border-radius:4px;transition:.2s;margin-top:6px;display:inline-flex;align-items:center;gap:4px}
+.ci-remove:hover{color:var(--red);background:#FFF0F0}
 
-/* Center Logo */
-.header-logo { text-align:center; }
-.logo-img {
-  font-family:'Dancing Script',cursive;
-  font-size:36px;
-  color:var(--green);
-  text-decoration:none;
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  line-height:1;
-}
-.logo-img .logo-leaf { color:var(--gold); font-size:28px; }
+.cart-you-may{padding:16px 24px;border-top:1.5px solid var(--border)}
+.cart-you-may h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+.ym-list{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.ym-card{flex-shrink:0;width:130px;border:1px solid var(--border);border-radius:8px;
+  overflow:hidden;background:#fff;cursor:pointer}
+.ym-card img{width:100%;height:85px;object-fit:cover;background:var(--cream2)}
+.ym-info{padding:6px 8px}
+.ym-name{font-size:10px;font-weight:600;color:var(--text);line-height:1.2;margin-bottom:2px}
+.ym-price{font-size:12px;font-weight:700;color:var(--green-dark)}
+.ym-btn{width:100%;padding:5px;font-size:10px;font-weight:600;background:var(--green);
+  color:#fff;border:none;text-transform:uppercase;letter-spacing:.3px}
 
-/* Right: Search + Cart */
-.header-right { display:flex; align-items:center; gap:15px; justify-content:flex-end; }
-.search-box {
-  display:flex;
-  align-items:center;
-  border:1.5px solid var(--border);
-  border-radius:6px;
-  overflow:hidden;
-  background:#fff;
-}
-.search-box input {
-  border:none;
-  outline:none;
-  padding:8px 14px;
-  font-size:13px;
-  width:200px;
-  font-family:'Poppins',sans-serif;
-  background:transparent;
-}
-.search-box button {
-  background:none;
-  border:none;
-  padding:8px 12px;
-  cursor:pointer;
-  color:var(--text-light);
-}
-.search-box button svg { width:18px; height:18px; stroke:currentColor; fill:none; }
-.cart-btn {
-  position:relative;
-  display:flex;
-  align-items:center;
-  gap:8px;
-  background:var(--green);
-  color:#fff;
-  border:none;
-  padding:9px 18px;
-  border-radius:6px;
-  font-family:'Poppins',sans-serif;
-  font-size:14px;
-  font-weight:600;
-  cursor:pointer;
-}
-.cart-btn svg { width:18px; height:18px; fill:none; stroke:#fff; }
-.cart-count {
-  background:#fff;
-  color:var(--green);
-  width:20px; height:20px;
-  border-radius:50%;
-  font-size:11px;
-  font-weight:700;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
+.cart-footer{padding:20px 24px;border-top:1.5px solid var(--border)}
+.free-ship-bar{margin-bottom:14px}
+.free-ship-text{display:flex;justify-content:space-between;font-size:12px;color:var(--text-light);margin-bottom:6px}
+.free-ship-text span:last-child{color:var(--green);font-weight:600}
+.progress-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:var(--green);border-radius:3px;transition:width .4s}
+.cart-subtotal{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cart-subtotal span{font-size:14px;color:var(--text-light)}
+.cart-subtotal strong{font-size:20px;font-weight:700;color:var(--text)}
+.btn-checkout{display:block;width:100%;padding:15px;background:var(--green-dark);
+  color:#fff;border:none;border-radius:9px;font-size:16px;font-weight:700;
+  letter-spacing:.5px;text-transform:uppercase;transition:.2s;text-align:center}
+.btn-checkout:hover{background:var(--green)}
+.payment-icons{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.payment-icons span{font-size:10px;background:var(--cream2);padding:3px 8px;
+  border-radius:4px;border:1px solid var(--border);color:var(--text-light);font-weight:600}
+.btn-continue{display:block;text-align:center;margin-top:10px;font-size:13px;
+  color:var(--green);text-decoration:underline}
 
-/* ===== HERO SECTION ===== */
-.hero-wrapper {
-  padding: 20px 30px;
-  background: var(--cream);
-}
-.hero-card {
-  border-radius: 20px;
-  overflow: hidden;
-  height: 480px;
-  position: relative;
-  background: linear-gradient(120deg, #2C2A1E 0%, #3D3820 40%, #4a4228 100%);
-}
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background: url('https://images.unsplash.com/photo-1611080626919-7cf5a9dbab12?w=1400&q=85') center/cover;
-  opacity: 0.55;
-}
-.hero-content {
-  position: relative;
-  z-index: 2;
-  padding: 55px 60px;
-  max-width: 580px;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.hero-tagline {
-  font-family: 'Poppins', sans-serif;
-  font-size: 16px;
-  color: rgba(255,255,255,0.85);
-  margin-bottom: 8px;
-  font-weight: 400;
-}
-.hero-headline {
-  font-size: 48px;
-  color: #fff;
-  line-height: 1.15;
-  margin-bottom: 18px;
-}
-.hero-headline .script-word {
-  font-family: 'Dancing Script', cursive;
-  color: var(--gold);
-  font-size: 58px;
-  line-height: 1;
-}
-.hero-desc {
-  font-size: 15px;
-  color: rgba(255,255,255,0.8);
-  line-height: 1.7;
-  margin-bottom: 30px;
-  max-width: 420px;
-}
-.hero-btns { display:flex; gap:14px; }
-.btn-hero-primary {
-  background: var(--green);
-  color: #fff;
-  padding: 13px 30px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 14px;
-  letter-spacing: .5px;
-  transition: .3s;
-  border: 2px solid var(--green);
-}
-.btn-hero-primary:hover { background:var(--green-dark); }
-.btn-hero-outline {
-  border: 2px solid rgba(255,255,255,0.7);
-  color: #fff;
-  padding: 13px 30px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 14px;
-  transition: .3s;
-}
-.btn-hero-outline:hover { background:rgba(255,255,255,0.1); }
-.hero-slider-dots {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 8px;
-  z-index: 3;
-}
-.hero-dot { width:22px; height:6px; border-radius:3px; background:rgba(255,255,255,0.4); }
-.hero-dot.active { background:var(--green); }
+/* ===================================================
+   TOAST
+=================================================== */
+.toast{position:fixed;bottom:90px;right:24px;z-index:3000;background:var(--green-dark);
+  color:#fff;padding:13px 20px;border-radius:9px;font-size:14px;font-weight:500;
+  box-shadow:0 8px 24px rgba(0,0,0,0.2);display:flex;align-items:center;gap:10px;
+  transform:translateY(80px);opacity:0;transition:.35s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+.toast svg{width:18px;height:18px;fill:none;stroke:#fff;flex-shrink:0}
 
-/* Product image float in hero */
-.hero-product-img {
-  position: absolute;
-  right: 80px;
-  bottom: 0;
-  height: 90%;
-  z-index: 2;
-  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.4));
-}
+/* ===================================================
+   MOBILE BOTTOM BAR
+=================================================== */
+.mob-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:1500;
+  background:var(--green-dark);border-top:2px solid var(--gold);
+  height:60px;padding:0 10px;align-items:center;justify-content:space-around}
+.mob-bar-item{display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:#fff;font-size:10px;font-weight:500;padding:6px 12px;text-decoration:none;
+  cursor:pointer;border:none;background:none;font-family:'Poppins',sans-serif;
+  position:relative;transition:.2s}
+.mob-bar-item:hover,.mob-bar-item.active{color:var(--gold)}
+.mob-bar-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+.mob-bar-badge{position:absolute;top:2px;right:6px;background:var(--gold);color:var(--green-dark);
+  width:16px;height:16px;border-radius:50%;font-size:9px;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+.mob-wa-btn{background:var(--gold);border-radius:50%;width:42px;height:42px;margin-top:-16px;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,0.3)}
+.mob-wa-btn svg{fill:#fff;width:22px;height:22px;stroke:none}
 
-/* ===== TRUST STRIP ===== */
-.trust-strip {
-  background: var(--green);
-  padding: 14px 30px;
-  display: flex;
-  justify-content: center;
-  gap: 50px;
-}
-.trust-item { display:flex; align-items:center; gap:10px; }
-.trust-item svg { width:22px; height:22px; fill:#fff; flex-shrink:0; }
-.trust-item span { color:#fff; font-size:13px; font-weight:500; }
+/* ===================================================
+   HERO / SLIDER
+=================================================== */
+.hero-wrapper{padding:20px 24px;background:var(--cream)}
+.hero-slider{position:relative;border-radius:18px;overflow:hidden;height:480px}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}
+.hero-slide.active{opacity:1;pointer-events:all}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.55)}
+.hero-content{position:relative;z-index:2;padding:60px;max-width:580px;height:100%;
+  display:flex;flex-direction:column;justify-content:center}
+.hero-tag{font-size:13px;color:rgba(255,255,255,.85);margin-bottom:8px;font-weight:400}
+.hero-h1{font-family:'Playfair Display',serif;font-size:44px;color:#fff;line-height:1.15;margin-bottom:16px}
+.hero-h1 em{font-family:'Dancing Script',cursive;color:var(--gold);font-size:56px;font-style:normal}
+.hero-p{font-size:14px;color:rgba(255,255,255,.8);line-height:1.7;margin-bottom:28px;max-width:400px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-hero-primary{background:var(--green);color:#fff;padding:13px 30px;border-radius:7px;
+  font-weight:700;font-size:14px;transition:.3s;border:2px solid var(--green);display:inline-block}
+.btn-hero-primary:hover{background:var(--green-dark)}
+.btn-hero-ghost{border:2px solid rgba(255,255,255,.75);color:#fff;padding:13px 30px;
+  border-radius:7px;font-weight:600;font-size:14px;transition:.3s;display:inline-block}
+.btn-hero-ghost:hover{background:rgba(255,255,255,.1)}
+.hero-product-float{position:absolute;right:60px;bottom:0;height:88%;z-index:2;
+  filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
+.hero-dots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;z-index:3}
+.hero-dot{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.35);
+  cursor:pointer;transition:.3s;border:none}
+.hero-dot.active{background:var(--gold);width:32px}
+.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+  width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);
+  border:none;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:.2s;backdrop-filter:blur(4px)}
+.hero-arrow:hover{background:rgba(255,255,255,.4)}
+.hero-arrow.prev{left:16px}
+.hero-arrow.next{right:16px}
 
-/* ===== SECTION COMMON ===== */
-.section { padding: 60px 30px; background: var(--cream); }
-.section-alt { background: #fff; }
-.section-title-wrap { text-align:center; margin-bottom:40px; }
-.section-heading {
-  font-family: 'Playfair Display', serif;
-  font-size: 34px;
-  color: var(--green-dark);
-  font-weight: 700;
-  margin-bottom: 5px;
-}
-.section-sub {
-  font-size: 13px;
-  color: var(--text-light);
-  font-weight: 500;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
+/* ===================================================
+   TRUST STRIP
+=================================================== */
+.trust-strip{background:var(--green);padding:14px 24px;display:flex;justify-content:center;gap:44px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:10px;color:#fff;font-size:13px;font-weight:500}
+.trust-item svg{width:22px;height:22px;fill:#fff;flex-shrink:0}
 
-/* ===== FEATURED PRODUCTS ===== */
-.category-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 35px;
-  flex-wrap: wrap;
-}
-.cat-tab {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 22px;
-  border: 2px solid var(--border);
-  background: #fff;
-  border-radius: 30px;
-  cursor: pointer;
-  font-family: 'Poppins', sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text);
-  transition: .25s;
-}
-.cat-tab .tab-icon { font-size:18px; }
-.cat-tab.active {
-  background: var(--green);
-  color: #fff;
-  border-color: var(--green);
-}
-.cat-tab:hover:not(.active) { border-color:var(--green); color:var(--green); }
+/* ===================================================
+   SECTIONS COMMON
+=================================================== */
+.section{padding:64px 24px;background:var(--cream)}
+.section-white{background:#fff}
+.section-green{background:var(--green-dark)}
+.sec-head{text-align:center;margin-bottom:40px}
+.sec-h2{font-family:'Playfair Display',serif;font-size:34px;color:var(--green-dark);
+  font-weight:700;margin-bottom:6px}
+.sec-h2-light{color:#fff}
+.sec-sub{font-size:12px;color:var(--text-light);letter-spacing:1.4px;text-transform:uppercase;font-weight:500}
+.sec-sub-light{color:rgba(255,255,255,.65)}
+.max-w{max-width:1200px;margin:0 auto}
 
-/* Product Grid */
-.product-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+/* ===================================================
+   CATEGORY TABS
+=================================================== */
+.cat-tabs{display:flex;justify-content:center;gap:12px;margin-bottom:32px;flex-wrap:wrap}
+.cat-tab{display:flex;align-items:center;gap:8px;padding:10px 22px;
+  border:2px solid var(--border);background:#fff;border-radius:30px;
+  font-size:13px;font-weight:500;color:var(--text);transition:.25s;cursor:pointer;font-family:'Poppins',sans-serif}
+.cat-tab span{font-size:18px}
+.cat-tab.active,.cat-tab:hover{background:var(--green);color:#fff;border-color:var(--green)}
 
-.product-card {
-  background:#fff;
-  border-radius:14px;
-  overflow:hidden;
-  box-shadow:0 2px 12px rgba(0,0,0,0.07);
-  transition:.3s;
-  border:1px solid var(--border);
-  cursor:pointer;
-}
-.product-card:hover { transform:translateY(-4px); box-shadow:0 10px 30px rgba(0,0,0,0.12); }
+/* ===================================================
+   PRODUCT GRID & CARDS
+=================================================== */
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product-card{background:#fff;border-radius:14px;overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid var(--border);
+  transition:.3s;cursor:pointer;position:relative}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.12)}
+.pc-img-wrap{position:relative;height:230px;overflow:hidden;background:var(--cream2)}
+.pc-img-wrap img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.product-card:hover .pc-img-wrap img{transform:scale(1.05)}
+.pc-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:80px}
+.badge-sale{position:absolute;top:12px;left:12px;background:var(--green);color:#fff;
+  padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700;letter-spacing:.5px}
+.badge-new{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--green-dark);
+  padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700}
+.badge-combo{position:absolute;top:12px;left:12px;background:#7B2D8B;color:#fff;
+  padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700}
+.badge-variant{position:absolute;bottom:10px;left:10px;background:rgba(255,255,255,.92);
+  padding:3px 10px;border-radius:4px;font-size:11px;font-weight:600;border:1px solid var(--border)}
+.pc-quick-view{position:absolute;bottom:0;left:0;right:0;background:rgba(45,90,39,.9);
+  color:#fff;text-align:center;padding:10px;font-size:12px;font-weight:600;letter-spacing:.5px;
+  text-transform:uppercase;transform:translateY(100%);transition:.3s}
+.product-card:hover .pc-quick-view{transform:translateY(0)}
+.pc-info{padding:14px 16px 16px}
+.star-row{display:flex;align-items:center;gap:5px;margin-bottom:6px}
+.stars{color:#F5A623;font-size:13px}
+.rev-count{font-size:11px;color:var(--text-light)}
+.pc-name{font-size:13px;font-weight:700;color:var(--text);text-transform:uppercase;
+  letter-spacing:.3px;margin-bottom:8px;line-height:1.3}
+.price-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.price-offer{font-size:17px;font-weight:700;color:var(--green-dark)}
+.price-mrp{font-size:13px;color:var(--text-light);text-decoration:line-through}
+.price-off{font-size:11px;font-weight:700;color:#E53E3E;background:#FFF0F0;
+  padding:2px 7px;border-radius:3px}
+.btn-atc{display:block;width:100%;padding:11px;background:var(--green);color:#fff;
+  border:none;border-radius:7px;font-size:13px;font-weight:600;letter-spacing:.5px;
+  text-transform:uppercase;transition:.3s}
+.btn-atc:hover{background:var(--green-dark)}
 
-.product-img-wrap {
-  position:relative;
-  height:240px;
-  overflow:hidden;
-  background:#f5f0e0;
-}
-.product-img-wrap img { width:100%; height:100%; object-fit:cover; transition:.4s; }
-.product-card:hover .product-img-wrap img { transform:scale(1.05); }
-.sale-corner {
-  position:absolute;
-  top:12px;
-  left:12px;
-  background:var(--sale-green);
-  color:#fff;
-  padding:4px 10px;
-  border-radius:5px;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.5px;
-}
-.variant-badge {
-  position:absolute;
-  bottom:10px;
-  left:10px;
-  background:rgba(255,255,255,0.9);
-  color:var(--text);
-  padding:3px 10px;
-  border-radius:4px;
-  font-size:11px;
-  font-weight:600;
-  border:1px solid var(--border);
-}
+/* ===================================================
+   BENEFITS / WHY SECTION
+=================================================== */
+.benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.benefit-card{background:#fff;border-radius:var(--radius);padding:32px 24px;
+  text-align:center;border:1px solid var(--border);box-shadow:var(--shadow);transition:.3s}
+.benefit-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.1)}
+.benefit-icon{font-size:48px;margin-bottom:14px}
+.benefit-card h3{font-family:'Playfair Display',serif;font-size:19px;color:var(--green-dark);
+  margin-bottom:10px;font-weight:700}
+.benefit-card p{font-size:13px;color:var(--text-light);line-height:1.7}
 
-.product-info { padding:14px 16px 16px; }
-.star-row {
-  display:flex;
-  align-items:center;
-  gap:5px;
-  margin-bottom:6px;
-}
-.stars-filled { color:#F5A623; font-size:13px; }
-.review-count { font-size:11px; color:var(--text-light); }
-.product-name-card {
-  font-size:13px;
-  font-weight:700;
-  color:var(--text);
-  text-transform:uppercase;
-  letter-spacing:.3px;
-  margin-bottom:8px;
-  line-height:1.3;
-}
-.price-row { display:flex; align-items:center; gap:8px; margin-bottom:12px; }
-.price-offer { font-size:16px; font-weight:700; color:var(--green-dark); }
-.price-mrp { font-size:13px; color:var(--text-light); text-decoration:line-through; }
-.price-off {
-  font-size:11px;
-  font-weight:700;
-  color:#E53E3E;
-  background:#FFF0F0;
-  padding:2px 6px;
-  border-radius:3px;
-}
-.btn-add-cart {
-  display:block;
-  width:100%;
-  padding:11px;
-  background:var(--green);
-  color:#fff;
-  border:none;
-  border-radius:7px;
-  font-family:'Poppins',sans-serif;
-  font-size:13px;
-  font-weight:600;
-  cursor:pointer;
-  letter-spacing:.5px;
-  text-transform:uppercase;
-  transition:.3s;
-}
-.btn-add-cart:hover { background:var(--green-dark); }
-.btn-sold-out {
-  display:block;
-  width:100%;
-  padding:11px;
-  background:#e0d5bc;
-  color:#888;
-  border:none;
-  border-radius:7px;
-  font-family:'Poppins',sans-serif;
-  font-size:13px;
-  font-weight:600;
-  cursor:not-allowed;
-  letter-spacing:.5px;
-  text-transform:uppercase;
-}
+/* ===================================================
+   TESTIMONIALS
+=================================================== */
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testi-card{background:#fff;border-radius:var(--radius);padding:24px;
+  border:1px solid var(--border);box-shadow:var(--shadow)}
+.testi-stars{color:#F5A623;font-size:16px;margin-bottom:12px}
+.testi-text{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:16px;font-style:italic}
+.testi-footer{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:44px;height:44px;border-radius:50%;background:var(--green);
+  color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.testi-meta strong{display:block;font-size:14px;font-weight:600}
+.testi-meta span{font-size:12px;color:var(--text-light)}
+.testi-verified{font-size:11px;color:var(--green);font-weight:600;
+  display:flex;align-items:center;gap:4px;margin-top:4px}
 
-/* ===== MEDIA COVERAGE ===== */
-.media-section {
-  background: var(--cream);
-  padding: 60px 30px;
-}
-.media-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: center;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-.media-text h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 32px;
-  color: var(--green-dark);
-  margin-bottom: 16px;
-}
-.media-text p { font-size:14px; color:var(--text-light); line-height:1.8; }
-.media-video-thumb {
-  border-radius: 12px;
-  overflow: hidden;
-  position: relative;
-  height: 200px;
-  cursor:pointer;
-}
-.media-video-thumb img { width:100%; height:100%; object-fit:cover; }
-.play-btn {
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:rgba(0,0,0,0.3);
-}
-.play-btn svg { width:60px; height:60px; fill:red; }
-.media-logos {
-  display: flex;
-  gap: 12px;
-  margin-top: 25px;
-  flex-wrap: wrap;
-}
-.media-logo-badge {
-  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40"><rect width="100" height="40" rx="6" fill="%23A0845C"/><rect x="2" y="2" width="96" height="36" rx="5" fill="%23C4A06A"/></svg>') center/cover;
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #fff;
-  background-color: #B5924C;
-  border: 2px solid #8B6914;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
-  letter-spacing:.5px;
-}
+/* ===================================================
+   INGREDIENTS SECTION
+=================================================== */
+.ingr-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;text-align:center}
+.ingr-card{padding:20px 12px}
+.ingr-icon{font-size:40px;margin-bottom:10px}
+.ingr-card h4{font-size:12px;font-weight:700;color:#fff;letter-spacing:.3px}
+.ingr-card p{font-size:11px;color:rgba(255,255,255,.65);margin-top:4px}
 
-/* ===== FEATURED VIDEOS ===== */
-.videos-section { background: var(--cream); padding: 50px 30px; }
-.videos-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:25px;
-}
-.videos-nav { display:flex; gap:8px; }
-.videos-nav button {
-  width:32px; height:32px;
-  border:1.5px solid var(--border);
-  background:#fff;
-  border-radius:4px;
-  cursor:pointer;
-  font-size:16px;
-  color:var(--green);
-}
-.videos-scroll {
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:14px;
-  overflow:hidden;
-}
-.video-card {
-  background:#fff;
-  border-radius:10px;
-  overflow:hidden;
-  border:1px solid var(--border);
-}
-.video-thumb {
-  position:relative;
-  height:160px;
-  overflow:hidden;
-  background:#000;
-}
-.video-thumb img { width:100%; height:100%; object-fit:cover; opacity:.85; }
-.video-play {
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-.video-play svg { width:36px; height:36px; fill:rgba(255,255,255,0.9); }
-.video-views {
-  position:absolute;
-  bottom:6px;
-  left:8px;
-  background:rgba(0,0,0,0.6);
-  color:#fff;
-  font-size:10px;
-  padding:2px 6px;
-  border-radius:3px;
-}
-.video-info { padding:10px; }
-.video-name { font-size:11px; font-weight:600; color:var(--text); margin-bottom:4px; line-height:1.3; }
-.video-price { font-size:12px; font-weight:700; color:var(--green-dark); }
-.video-price s { font-size:10px; color:#aaa; font-weight:400; }
-.video-price .badge-sale { background:#FF3A3A; color:#fff; font-size:9px; padding:1px 5px; border-radius:2px; margin-left:4px; }
-.video-buy-btn {
-  display:block;
-  width:100%;
-  padding:7px;
-  background:var(--green);
-  color:#fff;
-  border:none;
-  font-family:'Poppins',sans-serif;
-  font-size:11px;
-  font-weight:600;
-  cursor:pointer;
-  text-transform:uppercase;
-  margin-top:8px;
-  border-radius:5px;
-}
+/* ===================================================
+   STATS
+=================================================== */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat-item{padding:30px 16px}
+.stat-num{font-family:'Playfair Display',serif;font-size:42px;color:var(--gold);
+  font-weight:700;line-height:1}
+.stat-label{font-size:13px;color:rgba(255,255,255,.75);margin-top:6px;font-weight:500}
 
-/* ===== FAQ SECTION ===== */
-.faq-section { background: var(--cream); padding: 60px 30px; position:relative; }
-.faq-cow-deco {
-  position:absolute;
-  top:20px;
-  right:30px;
-  font-size:80px;
-  opacity:.08;
-  transform:scaleX(-1);
-}
-.faq-layout { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; max-width:1100px; margin:0 auto; }
-.faq-left h2 { font-family:'Playfair Display',serif; font-size:32px; color:var(--green-dark); margin-bottom:25px; }
-.faq-accordion { display:flex; flex-direction:column; gap:0; }
-.faq-item { background:var(--green); border-radius:0; margin-bottom:3px; }
-.faq-item:first-child { border-radius:8px 8px 0 0; }
-.faq-item:last-child { border-radius:0 0 8px 8px; }
-.faq-q {
-  padding:16px 20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  cursor:pointer;
-  color:#fff;
-  font-size:14px;
-  font-weight:500;
-}
-.faq-plus {
-  font-size:22px;
-  color:rgba(255,255,255,0.7);
-  flex-shrink:0;
-  margin-left:10px;
-  line-height:1;
-}
-.faq-a {
-  padding:0 20px 16px;
-  font-size:13px;
-  color:rgba(255,255,255,0.8);
-  line-height:1.7;
-  display:none;
-}
-.faq-item.open .faq-a { display:block; }
-.faq-item.open .faq-plus { color:#fff; }
+/* ===================================================
+   MEDIA / PRESS
+=================================================== */
+.media-logos{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:32px}
+.media-logo{background:#fff;border:1.5px solid var(--border);border-radius:8px;
+  padding:12px 24px;font-size:14px;font-weight:700;color:var(--text-light);
+  letter-spacing:.5px;text-transform:uppercase}
 
-.faq-right { text-align:center; }
-.faq-illustration {
-  width:100%;
-  height:380px;
-  background: linear-gradient(135deg, #E8F0E0 0%, #F5F0DC 100%);
-  border-radius:16px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  overflow:hidden;
-}
-.faq-illustration img { height:100%; object-fit:contain; }
-.founder-illustration {
-  font-size:120px;
-  opacity:.15;
-}
+/* ===================================================
+   FAQ
+=================================================== */
+.faq-list{max-width:760px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;
+  padding:18px 0;cursor:pointer;font-size:15px;font-weight:600;color:var(--text)}
+.faq-q svg{width:18px;height:18px;stroke:var(--green);flex-shrink:0;transition:.3s}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-item.open .faq-a{max-height:200px}
+.faq-a p{padding:0 0 16px;font-size:14px;color:var(--text-light);line-height:1.7}
 
-/* ===== ALSO AVAILABLE ON ===== */
-.marketplace-section {
-  background: var(--green);
-  padding: 28px 30px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:30px;
-}
-.marketplace-label {
-  color:#fff;
-  font-size:20px;
-  font-weight:700;
-  font-family:'Playfair Display',serif;
-  white-space:nowrap;
-}
-.marketplace-logos { display:flex; gap:16px; flex:1; justify-content:flex-end; }
-.market-logo-box {
-  background:#fff;
-  border-radius:8px;
-  padding:10px 24px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  min-width:120px;
-  height:52px;
-}
-.market-logo-box .m-blinkit { color:#1A9C3E; font-weight:800; font-size:16px; }
-.market-logo-box .m-flipkart { color:#2874F0; font-weight:800; font-size:15px; }
-.market-logo-box .m-amazon { color:#FF9900; font-weight:800; font-size:15px; }
-.market-logo-box .m-amazon span { color:#232F3E; }
+/* ===================================================
+   NEWSLETTER
+=================================================== */
+.newsletter-wrap{max-width:520px;margin:0 auto;text-align:center}
+.newsletter-form{display:flex;gap:10px;margin-top:20px}
+.newsletter-form input{flex:1;padding:13px 18px;border:2px solid var(--border);
+  border-radius:8px;font-size:14px;font-family:'Poppins',sans-serif;outline:none}
+.newsletter-form input:focus{border-color:var(--green)}
+.newsletter-form button{padding:13px 24px;background:var(--green);color:#fff;
+  border:none;border-radius:8px;font-weight:700;font-size:14px;white-space:nowrap}
 
-/* ===== FOOTER ===== */
-.footer-newsletter {
-  background: linear-gradient(180deg, #F5EDD0 0%, #FAEFD8 100%);
-  padding: 55px 30px;
-  position: relative;
-  overflow: hidden;
-}
-.footer-newsletter-inner {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 40px;
-  align-items: center;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-.footer-logo-big {
-  font-family: 'Dancing Script', cursive;
-  font-size: 44px;
-  color: var(--green);
-  line-height:1;
-}
-.footer-logo-big .logo-leaf { color:var(--gold); }
-.footer-newsletter-center { text-align:center; }
-.footer-nl-heading {
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--green-dark);
-  margin-bottom: 6px;
-}
-.footer-nl-sub { font-size:12px; color:var(--text-light); margin-bottom:18px; }
-.footer-nl-form { display:flex; gap:10px; justify-content:center; }
-.footer-nl-form input {
-  padding:11px 18px;
-  border:1.5px solid var(--border);
-  border-radius:6px;
-  width:260px;
-  font-size:13px;
-  background:#fff;
-  font-family:'Poppins',sans-serif;
-}
-.footer-nl-form button {
-  padding:11px 22px;
-  background:var(--green);
-  color:#fff;
-  border:none;
-  border-radius:6px;
-  font-weight:600;
-  font-size:13px;
-  cursor:pointer;
-  font-family:'Poppins',sans-serif;
-}
-.footer-links-row {
-  display:flex;
-  gap:40px;
-  justify-content:center;
-  align-items:center;
-  margin-top:20px;
-  font-size:13px;
-}
-.footer-links-row a { color:var(--text-light); text-decoration:none; }
-.footer-links-row a:hover { color:var(--green); }
-.footer-links-row span { color:var(--border); }
+/* ===================================================
+   FOOTER
+=================================================== */
+.footer{background:var(--green-dark);color:#fff;padding:60px 24px 24px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:40px;margin-bottom:48px}
+.footer-brand img{height:50px;margin-bottom:16px;filter:brightness(0) invert(1)}
+.footer-brand .tagline{font-family:'Dancing Script',cursive;font-size:16px;color:var(--gold);margin-bottom:12px}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,.65);line-height:1.7}
+.footer-col h4{font-size:14px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  margin-bottom:16px;color:#fff}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links a{font-size:13px;color:rgba(255,255,255,.65);transition:.2s}
+.footer-links a:hover{color:var(--gold)}
+.footer-contact{display:flex;flex-direction:column;gap:10px}
+.footer-contact a{display:flex;align-items:center;gap:10px;font-size:13px;
+  color:rgba(255,255,255,.65);transition:.2s}
+.footer-contact a:hover{color:var(--gold)}
+.footer-contact svg{width:16px;height:16px;stroke:var(--gold);fill:none;flex-shrink:0}
+.footer-social{display:flex;gap:12px;margin-top:16px}
+.social-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;transition:.2s}
+.social-btn:hover{background:var(--gold)}
+.social-btn svg{width:16px;height:16px;fill:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:20px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,.5)}
+.cert-badges{display:flex;gap:10px;flex-wrap:wrap}
+.cert-badge{font-size:10px;background:rgba(255,255,255,.1);padding:4px 10px;
+  border-radius:4px;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.15)}
 
-/* Illustrated footer bg */
-.footer-illus-bg {
-  background: linear-gradient(180deg, #E8F0DC 0%, #D4E8C0 100%);
-  position:relative;
-  overflow:hidden;
-  padding:40px 30px;
-}
-.footer-illus-scene {
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-end;
-  max-width:1100px;
-  margin:0 auto;
-  position:relative;
-}
-.footer-left-content { flex:1; }
-.footer-contact-info { margin-top:20px; }
-.footer-contact-info div { font-size:13px; color:var(--green-dark); margin-bottom:8px; display:flex; align-items:center; gap:8px; }
-.footer-contact-info strong { font-size:11px; text-transform:uppercase; color:var(--text-light); letter-spacing:1px; display:block; margin-bottom:6px; margin-top:14px; }
-.footer-socials { display:flex; gap:12px; margin-top:16px; }
-.footer-social-icon {
-  width:36px; height:36px;
-  border-radius:50%;
-  background:var(--green);
-  display:flex; align-items:center; justify-content:center;
-}
-.footer-social-icon svg { width:17px; height:17px; fill:#fff; }
-.footer-payment { margin-top:20px; display:flex; gap:8px; flex-wrap:wrap; }
-.payment-badge {
-  background:#fff;
-  border:1px solid var(--border);
-  border-radius:4px;
-  padding:4px 10px;
-  font-size:11px;
-  font-weight:600;
-  color:var(--text-light);
-}
-.footer-deco-tree {
-  position:absolute;
-  top:-30px;
-  left:0;
-  font-size:160px;
-  opacity:.12;
-}
-.footer-deco-right { text-align:right; }
-.footer-copyright {
-  background:var(--green-dark);
-  text-align:center;
-  padding:14px;
-  font-size:12px;
-  color:rgba(255,255,255,0.6);
-}
+/* ===================================================
+   PRODUCTS PAGE
+=================================================== */
+.page-header{background:var(--green-dark);padding:40px 24px;text-align:center;color:#fff}
+.page-header h1{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;margin-bottom:8px}
+.page-header p{font-size:14px;color:rgba(255,255,255,.7)}
+.breadcrumb{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:8px}
+.breadcrumb a{color:rgba(255,255,255,.65)}
+.products-layout{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:40px 24px;max-width:1200px;margin:0 auto}
+.sidebar{background:#fff;border-radius:14px;border:1px solid var(--border);
+  padding:24px;height:fit-content;box-shadow:var(--shadow)}
+.sidebar h3{font-size:16px;font-weight:700;color:var(--text);margin-bottom:20px;
+  padding-bottom:12px;border-bottom:1.5px solid var(--border)}
+.filter-section{margin-bottom:24px}
+.filter-section h4{font-size:13px;font-weight:700;color:var(--text);
+  margin-bottom:12px;text-transform:uppercase;letter-spacing:.4px}
+.filter-option{display:flex;align-items:center;gap:8px;padding:7px 0;cursor:pointer}
+.filter-option input[type=checkbox]{accent-color:var(--green);width:15px;height:15px}
+.filter-option label{font-size:13px;color:var(--text);cursor:pointer}
+.price-range{display:flex;flex-direction:column;gap:10px}
+.price-range input[type=range]{accent-color:var(--green);width:100%}
+.price-vals{display:flex;justify-content:space-between;font-size:12px;color:var(--text-light)}
+.filter-clear{display:block;width:100%;padding:9px;background:var(--cream2);
+  border:1.5px solid var(--border);border-radius:7px;font-size:13px;font-weight:600;
+  color:var(--text);margin-top:8px;cursor:pointer;transition:.2s}
+.filter-clear:hover{background:var(--cream);border-color:var(--green)}
+.products-main-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.results-count{font-size:14px;color:var(--text-light)}
+.sort-select{padding:9px 14px;border:1.5px solid var(--border);border-radius:7px;
+  font-family:'Poppins',sans-serif;font-size:13px;background:#fff;cursor:pointer;outline:none}
+.sort-select:focus{border-color:var(--green)}
+.collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 
-/* ===== ABOUT SECTION (HOME) ===== */
-.about-home { background:#fff; padding:60px 30px; }
-.about-home-layout { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; max-width:1100px; margin:0 auto; }
-.about-home-img {
-  border-radius:20px;
-  overflow:hidden;
-  height:400px;
-  background: linear-gradient(135deg, #E8F5E0 0%, #F5EDD0 100%);
-  display:flex; align-items:center; justify-content:center;
-  position:relative;
-}
-.about-home-img img { width:100%; height:100%; object-fit:cover; border-radius:20px; }
-.about-home-content h2 { font-family:'Playfair Display',serif; font-size:36px; color:var(--green-dark); margin-bottom:16px; line-height:1.3; }
-.about-home-content h2 span { font-style:italic; color:var(--green-light); font-family:'Dancing Script',cursive; font-size:42px; }
-.about-home-content p { font-size:14px; color:var(--text-light); line-height:1.9; margin-bottom:20px; }
-.about-points { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:20px 0; }
-.about-point { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--green-dark); font-weight:500; }
-.about-point::before { content:'✓'; background:var(--green); color:#fff; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; flex-shrink:0; }
-.btn-read-more {
-  display:inline-block;
-  background:var(--green);
-  color:#fff;
-  padding:12px 28px;
-  border-radius:6px;
-  text-decoration:none;
-  font-weight:600;
-  font-size:14px;
-  margin-top:10px;
-}
+/* ===================================================
+   PRODUCT DETAIL PAGE
+=================================================== */
+.pdp-wrap{max-width:1200px;margin:0 auto;padding:40px 24px;display:grid;
+  grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.pdp-gallery{position:sticky;top:90px}
+.pdp-main-img{border-radius:14px;overflow:hidden;background:var(--cream2);
+  aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  position:relative;cursor:zoom-in}
+.pdp-main-img img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.pdp-main-img.zoomed{cursor:zoom-out}
+.pdp-thumbs{display:flex;gap:10px;margin-top:14px;overflow-x:auto;padding-bottom:4px}
+.pdp-thumb{width:76px;height:76px;border-radius:8px;overflow:hidden;border:2px solid transparent;
+  cursor:pointer;background:var(--cream2);flex-shrink:0;transition:.2s}
+.pdp-thumb.active,.pdp-thumb:hover{border-color:var(--green)}
+.pdp-thumb img{width:100%;height:100%;object-fit:cover}
+.pdp-info{display:flex;flex-direction:column;gap:18px}
+.pdp-badge-row{display:flex;gap:8px;flex-wrap:wrap}
+.pdp-badge{font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px}
+.pdp-badge-green{background:var(--green);color:#fff}
+.pdp-badge-gold{background:var(--gold);color:var(--green-dark)}
+.pdp-badge-red{background:#E53E3E;color:#fff}
+.pdp-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;
+  color:var(--green-dark);line-height:1.25}
+.pdp-star-row{display:flex;align-items:center;gap:10px}
+.pdp-star-row .stars{font-size:16px}
+.pdp-star-row span{font-size:13px;color:var(--text-light)}
+.pdp-price-block{background:var(--cream2);border-radius:10px;padding:16px 20px}
+.pdp-price-main{font-size:32px;font-weight:700;color:var(--green-dark)}
+.pdp-price-sub{display:flex;align-items:center;gap:10px;margin-top:4px}
+.pdp-mrp{font-size:14px;color:var(--text-light);text-decoration:line-through}
+.pdp-off{background:#E53E3E;color:#fff;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:700}
+.pdp-savings{font-size:13px;color:var(--green);font-weight:600;margin-top:6px}
+.pdp-short-desc{font-size:14px;color:var(--text-light);line-height:1.75}
+.qty-row{display:flex;align-items:center;gap:16px}
+.qty-row label{font-size:14px;font-weight:600}
+.qty-ctrl{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:8px;overflow:hidden}
+.qty-ctrl button{width:36px;height:36px;border:none;background:#fff;font-size:18px;
+  color:var(--text);transition:.2s}
+.qty-ctrl button:hover{background:var(--cream2)}
+.qty-ctrl input{width:48px;height:36px;border:none;text-align:center;font-size:15px;
+  font-weight:700;font-family:'Poppins',sans-serif;outline:none;background:#fff}
+.pdp-atc-row{display:flex;gap:12px}
+.btn-pdp-atc{flex:1;padding:15px;background:var(--green);color:#fff;border:none;
+  border-radius:9px;font-size:16px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;transition:.3s}
+.btn-pdp-atc:hover{background:var(--green-dark)}
+.btn-pdp-wa{padding:15px 18px;background:var(--gold);color:var(--green-dark);
+  border:none;border-radius:9px;font-size:16px;font-weight:700;transition:.3s}
+.btn-pdp-wa:hover{background:var(--gold-light)}
+.trust-badges{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.trust-badge{text-align:center;padding:12px 8px;border:1px solid var(--border);
+  border-radius:8px;background:#fff}
+.trust-badge span{font-size:22px;display:block;margin-bottom:4px}
+.trust-badge p{font-size:10px;font-weight:600;color:var(--text-light)}
+.pdp-tabs{border-bottom:2px solid var(--border);display:flex;gap:0;overflow-x:auto}
+.pdp-tab-btn{padding:12px 20px;font-size:13px;font-weight:600;color:var(--text-light);
+  border:none;background:none;border-bottom:3px solid transparent;margin-bottom:-2px;
+  white-space:nowrap;cursor:pointer;transition:.2s;font-family:'Poppins',sans-serif}
+.pdp-tab-btn.active{color:var(--green);border-bottom-color:var(--green)}
+.pdp-tab-panel{display:none;padding-top:20px;font-size:14px;color:var(--text-light);line-height:1.75}
+.pdp-tab-panel.active{display:block}
+.pdp-tab-panel ul{padding-left:20px}
+.pdp-tab-panel li{margin-bottom:6px}
+.pdp-faq-item{border-bottom:1px solid var(--border)}
+.pdp-faq-q{display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;cursor:pointer;font-size:14px;font-weight:600;color:var(--text)}
+.pdp-faq-q svg{width:16px;height:16px;stroke:var(--green);flex-shrink:0;transition:.3s}
+.pdp-faq-item.open .pdp-faq-q svg{transform:rotate(180deg)}
+.pdp-faq-a{max-height:0;overflow:hidden;transition:.3s}
+.pdp-faq-item.open .pdp-faq-a{max-height:120px}
+.pdp-faq-a p{padding:0 0 14px;font-size:13px;color:var(--text-light)}
+.sticky-atc{position:fixed;bottom:70px;left:0;right:0;z-index:800;
+  background:#fff;border-top:2px solid var(--border);
+  padding:12px 24px;display:none;align-items:center;gap:16px;
+  transition:.3s;box-shadow:0 -4px 20px rgba(0,0,0,.1);opacity:0;transform:translateY(8px)}
+.sticky-atc.visible{display:flex;opacity:1;transform:translateY(0)}
+.sticky-atc-info{flex:1}
+.sticky-atc-info p{font-size:13px;font-weight:700;color:var(--text);line-height:1.2}
+.sticky-atc-info span{font-size:14px;font-weight:700;color:var(--green-dark)}
+.sticky-atc button{padding:12px 28px;background:var(--green);color:#fff;border:none;
+  border-radius:7px;font-weight:700;font-size:14px;white-space:nowrap}
 
-/* ===== TESTIMONIALS ===== */
-.testimonials-section { padding:60px 30px; background:var(--cream2); }
-.test-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-.test-card {
-  background:#fff;
-  border-radius:12px;
-  padding:24px;
-  box-shadow:0 2px 12px rgba(0,0,0,0.06);
-  border:1px solid var(--border);
-}
-.test-stars { color:#F5A623; font-size:14px; margin-bottom:10px; }
-.test-text { font-size:13px; color:var(--text); line-height:1.7; margin-bottom:16px; font-style:italic; }
-.test-author { display:flex; align-items:center; gap:10px; }
-.test-avatar-img { width:42px; height:42px; border-radius:50%; object-fit:cover; }
-.test-name-small { font-size:13px; font-weight:600; color:var(--green-dark); }
-.test-verified { font-size:11px; color:#25a244; }
+/* ===================================================
+   CHECKOUT PAGE
+=================================================== */
+.checkout-wrap{max-width:960px;margin:0 auto;padding:40px 24px;
+  display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:start}
+.checkout-form-section{background:#fff;border-radius:14px;border:1px solid var(--border);padding:32px}
+.checkout-form-section h2{font-size:22px;font-weight:700;color:var(--text);margin-bottom:24px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:8px;
+  font-family:'Poppins',sans-serif;font-size:14px;outline:none;transition:.2s;background:#fff}
+.form-group input:focus,.form-group select:focus{border-color:var(--green)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.checkout-summary{background:#fff;border-radius:14px;border:1px solid var(--border);
+  padding:24px;height:fit-content;position:sticky;top:90px}
+.checkout-summary h3{font-size:18px;font-weight:700;margin-bottom:20px;color:var(--text)}
+.co-item{display:flex;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.co-item:last-of-type{border-bottom:none}
+.co-img{width:60px;height:60px;border-radius:8px;object-fit:cover;background:var(--cream2);flex-shrink:0}
+.co-name{font-size:13px;font-weight:600;flex:1}
+.co-price{font-size:14px;font-weight:700;color:var(--green-dark)}
+.co-totals{border-top:1.5px solid var(--border);padding-top:14px;margin-top:4px}
+.co-row{display:flex;justify-content:space-between;font-size:13px;color:var(--text-light);margin-bottom:8px}
+.co-total-row{display:flex;justify-content:space-between;font-size:17px;font-weight:700;
+  color:var(--text);padding-top:10px;border-top:1.5px solid var(--border);margin-top:6px}
+.btn-pay{display:block;width:100%;padding:16px;background:var(--green-dark);color:#fff;
+  border:none;border-radius:9px;font-size:16px;font-weight:700;margin-top:18px;
+  letter-spacing:.5px;cursor:pointer;transition:.2s}
+.btn-pay:hover{background:var(--green)}
+.secure-note{text-align:center;font-size:12px;color:var(--text-light);margin-top:10px;
+  display:flex;align-items:center;justify-content:center;gap:6px}
 
-/* ===== WHY US ===== */
-.why-section { background:#fff; padding:60px 30px; }
-.why-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:25px; }
-.why-card {
-  text-align:center;
-  padding:30px 20px;
-  border-radius:14px;
-  background:var(--cream);
-  border:1px solid var(--border);
-}
-.why-icon {
-  width:64px; height:64px;
-  background:var(--green);
-  border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  margin:0 auto 16px;
-}
-.why-icon svg { width:28px; height:28px; fill:#fff; }
-.why-card h3 { font-family:'Playfair Display',serif; font-size:17px; color:var(--green-dark); margin-bottom:8px; }
-.why-card p { font-size:12px; color:var(--text-light); line-height:1.6; }
+/* ===================================================
+   ORDER SUCCESS PAGE
+=================================================== */
+.success-wrap{max-width:540px;margin:80px auto;text-align:center;padding:0 24px}
+.success-icon{width:90px;height:90px;border-radius:50%;background:var(--green);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 24px;
+  box-shadow:0 8px 32px rgba(45,90,39,.25)}
+.success-icon svg{width:44px;height:44px;stroke:#fff;fill:none}
+.success-wrap h2{font-family:'Playfair Display',serif;font-size:30px;color:var(--green-dark);margin-bottom:12px}
+.success-wrap p{font-size:14px;color:var(--text-light);line-height:1.7;margin-bottom:24px}
+.btn-home-success{display:inline-block;padding:13px 36px;background:var(--green);color:#fff;
+  border-radius:8px;font-weight:700;font-size:15px}
 
-/* ===== COLLECTIONS PAGE PREVIEW ===== */
-.collections-preview { background:#fff; padding:60px 30px; }
-.collection-layout { display:grid; grid-template-columns:200px 1fr; gap:30px; max-width:1100px; margin:0 auto; }
-.coll-sidebar { }
-.coll-sidebar-item {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:14px 16px;
-  font-size:14px;
-  font-weight:500;
-  color:var(--text);
-  border-bottom:1px solid var(--border);
-  cursor:pointer;
-  transition:.2s;
+/* ===================================================
+   RESPONSIVE
+=================================================== */
+@media(max-width:1024px){
+  .product-grid,.collection-grid{grid-template-columns:repeat(3,1fr)}
+  .products-layout{grid-template-columns:1fr}
+  .pdp-wrap{grid-template-columns:1fr}
+  .pdp-gallery{position:static}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .benefits-grid{grid-template-columns:repeat(2,1fr)}
+  .testimonial-grid{grid-template-columns:repeat(2,1fr)}
+  .ingr-grid{grid-template-columns:repeat(3,1fr)}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
 }
-.coll-sidebar-item:hover { color:var(--green); }
-.coll-sidebar-item svg { width:16px; height:16px; stroke:var(--green-light); fill:none; }
-.coll-sidebar-item.active { color:var(--green); font-weight:700; }
-
-/* ===== WHATSAPP FLOAT ===== */
-.wa-float {
-  position:fixed; bottom:25px; right:25px;
-  width:56px; height:56px;
-  background:#25D366;
-  border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  box-shadow:0 4px 20px rgba(37,211,102,0.5);
-  z-index:9999;
-  cursor:pointer;
+@media(max-width:768px){
+  .header{grid-template-columns:auto 1fr auto;height:60px;padding:0 16px}
+  .search-wrap{display:none}
+  .header-left .nav-link{display:none}
+  .mob-menu-btn{display:block}
+  .hero-slider{height:360px}
+  .hero-content{padding:30px 24px}
+  .hero-h1{font-size:30px}
+  .hero-h1 em{font-size:38px}
+  .hero-product-float{height:70%;right:20px}
+  .product-grid,.collection-grid{grid-template-columns:repeat(2,1fr)}
+  .benefits-grid{grid-template-columns:1fr}
+  .testimonial-grid{grid-template-columns:1fr}
+  .ingr-grid{grid-template-columns:repeat(3,1fr)}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr}
+  .trust-strip{gap:20px}
+  .mob-bar{display:flex}
+  .pdp-wrap{padding:20px 16px;gap:24px}
+  .products-layout{padding:20px 16px}
+  .sidebar{display:none}
+  .checkout-wrap{grid-template-columns:1fr}
+  .checkout-summary{order:-1}
+  .cart-drawer{width:100vw}
+  .newsletter-form{flex-direction:column}
+  .trust-badges{grid-template-columns:repeat(2,1fr)}
+  body{padding-bottom:60px}
 }
-.wa-float svg { width:28px; height:28px; fill:#fff; }
+@media(max-width:480px){
+  .product-grid,.collection-grid{grid-template-columns:1fr}
+  .pdp-atc-row{flex-direction:column}
+  .hero-h1{font-size:24px}
+  .hero-product-float{display:none}
+  .ingr-grid{grid-template-columns:repeat(2,1fr)}
+  .sec-h2{font-size:26px}
+}
 </style>
 </head>
 <body>
 
-<!-- ANNOUNCEMENT BAR (Marquee) -->
-<div class="announcement-bar">
-  <div class="marquee-track">
-    <span>SHOP NOW AND SAVE UP TO 30%</span>
-    <span>FREE SHIPPING ABOVE ₹799</span>
-    <span>USE CODE LIVVRA10 FOR 10% OFF</span>
-    <span>100% NATURAL & AYUSH CERTIFIED</span>
-    <span>COD AVAILABLE ACROSS INDIA</span>
-    <span>SHOP NOW AND SAVE UP TO 30%</span>
-    <span>FREE SHIPPING ABOVE ₹799</span>
-    <span>USE CODE LIVVRA10 FOR 10% OFF</span>
-    <span>100% NATURAL & AYUSH CERTIFIED</span>
-    <span>COD AVAILABLE ACROSS INDIA</span>
+<!-- ══════════════════════════════════════════════
+  ANNOUNCEMENT BAR
+══════════════════════════════════════════════ -->
+<div class="ann-bar">
+  <div class="ann-track" id="annTrack">
+    <span>Free Shipping Above ₹500</span>
+    <span>100% Natural & Ayurvedic</span>
+    <span>FSSAI Certified Products</span>
+    <span>COD Available Across India</span>
+    <span>Shop Now & Save Up To 50%</span>
+    <span>30-Day Hassle-Free Returns</span>
+    <span>Free Shipping Above ₹500</span>
+    <span>100% Natural & Ayurvedic</span>
+    <span>FSSAI Certified Products</span>
+    <span>COD Available Across India</span>
+    <span>Shop Now & Save Up To 50%</span>
+    <span>30-Day Hassle-Free Returns</span>
   </div>
 </div>
 
-<!-- HEADER -->
+<!-- ══════════════════════════════════════════════
+  HEADER
+══════════════════════════════════════════════ -->
 <header class="header">
   <div class="header-left">
-    <button class="products-dropdown-btn">
-      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <button class="products-btn" onclick="navigate('products')">
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
       Products ▾
     </button>
-    <a href="#" class="header-account-link">
-      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <a href="#about" class="nav-link">Our Story</a>
+    <a href="tel:+918958489684" class="nav-link" style="display:flex;align-items:center;gap:5px">
+      <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Helpline
     </a>
-    <a href="#" class="our-story-link">Our Story</a>
   </div>
-
   <div class="header-logo">
-    <a href="#" class="logo-img">
-      <span style="font-family:'Dancing Script',cursive;color:var(--green);font-size:38px;font-weight:700;">L</span><span style="font-family:'Poppins',sans-serif;font-size:20px;font-weight:700;color:var(--green);letter-spacing:-1px;">IVVRA</span><span class="logo-leaf" style="font-size:24px;">🌿</span>
+    <a href="#" onclick="navigate('home')" class="logo-link">
+      <img src="/assets/logo.webp" alt="LIVVRA" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+      <span class="logo-text" style="display:none">🌿 LIVVRA</span>
     </a>
   </div>
-
   <div class="header-right">
-    <div class="search-box">
-      <input type="text" placeholder="Search products...">
-      <button>
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      </button>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search products…" oninput="liveSearch(this.value)" onkeydown="if(event.key==='Enter')doSearch()">
+      <button onclick="doSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
     </div>
-    <button class="cart-btn">
-      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-      <span class="cart-count">2</span>
+    <button class="cart-toggle" onclick="openCart()">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Cart
+      <div class="cart-badge" id="cartBadge">0</div>
     </button>
+    <button class="mob-menu-btn"><svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
   </div>
 </header>
 
-<!-- HERO BANNER -->
-<div class="hero-wrapper">
-  <div class="hero-card">
-    <div class="hero-bg"></div>
-    <div class="hero-content">
-      <div class="hero-tagline">Pure · Natural · Ayurvedic</div>
-      <h1 class="hero-headline">
-        Golden <span class="script-word">Purity,</span><br>
-        Timeless <span class="script-word">Wellness.</span>
-      </h1>
-      <p class="hero-desc">LIVVRA Ayurvedic products are crafted using traditional formulas for radiant skin, strong body, and peaceful mind.</p>
-      <div class="hero-btns">
-        <a href="#" class="btn-hero-primary">Shop Now</a>
-        <a href="#" class="btn-hero-outline">Our Story</a>
-      </div>
-    </div>
-    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500&q=85" class="hero-product-img" alt="LIVVRA Product">
-    <div class="hero-slider-dots">
-      <div class="hero-dot active"></div>
-      <div class="hero-dot"></div>
-      <div class="hero-dot"></div>
-    </div>
-  </div>
-</div>
-
-<!-- FEATURED PRODUCTS -->
-<section class="section section-alt">
-  <div class="section-title-wrap">
-    <h2 class="section-heading">Featured Products</h2>
-    <p class="section-sub">Shop By Categories</p>
-  </div>
-  <div class="category-tabs">
-    <button class="cat-tab active"><span class="tab-icon">🏆</span> Bestseller</button>
-    <button class="cat-tab"><span class="tab-icon">🌿</span> Beauty & Skin</button>
-    <button class="cat-tab"><span class="tab-icon">💎</span> Supplements</button>
-    <button class="cat-tab"><span class="tab-icon">💧</span> Oils</button>
-    <button class="cat-tab"><span class="tab-icon">💪</span> Protein</button>
-  </div>
-
-  <div class="product-grid" style="max-width:1100px;margin:0 auto;">
-    <!-- Product 1 -->
-    <div class="product-card">
-      <div class="product-img-wrap">
-        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400&q=80" alt="Kumkumadi Oil">
-        <div class="sale-corner">Sale</div>
-        <div class="variant-badge">30ml</div>
-      </div>
-      <div class="product-info">
-        <div class="star-row">
-          <span class="stars-filled">★★★★★</span>
-          <span class="review-count">1,049 reviews</span>
-        </div>
-        <div class="product-name-card">Kumkumadi Beauty Oil</div>
-        <div class="price-row">
-          <span class="price-offer">₹1,299/-</span>
-          <span class="price-mrp">₹1,799</span>
-          <span class="price-off">-28% OFF</span>
-        </div>
-        <button class="btn-add-cart">Add to Cart</button>
-      </div>
-    </div>
-
-    <!-- Product 2 -->
-    <div class="product-card">
-      <div class="product-img-wrap">
-        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80" alt="Nabhyam Oil">
-        <div class="sale-corner">Sale</div>
-        <div class="variant-badge">50ml</div>
-      </div>
-      <div class="product-info">
-        <div class="star-row">
-          <span class="stars-filled">★★★★☆</span>
-          <span class="review-count">387 reviews</span>
-        </div>
-        <div class="product-name-card">Nabhyam Amrit Oil</div>
-        <div class="price-row">
-          <span class="price-offer">₹999/-</span>
-          <span class="price-mrp">₹1,299</span>
-          <span class="price-off">-23% OFF</span>
-        </div>
-        <button class="btn-add-cart">Add to Cart</button>
-      </div>
-    </div>
-
-    <!-- Product 3 — Sold Out -->
-    <div class="product-card">
-      <div class="product-img-wrap">
-        <img src="https://images.unsplash.com/photo-1609205807107-a9cf2a65b2e3?w=400&q=80" alt="Gold Shilajit">
-        <div class="sale-corner">Sale</div>
-        <div class="variant-badge">20g Resin</div>
-      </div>
-      <div class="product-info">
-        <div class="star-row">
-          <span class="stars-filled">★★★★★</span>
-          <span class="review-count">217 reviews</span>
-        </div>
-        <div class="product-name-card">Gold Shilajit Resin</div>
-        <div class="price-row">
-          <span class="price-offer">₹2,199/-</span>
-          <span class="price-mrp">₹2,999</span>
-          <span class="price-off">-27% OFF</span>
-        </div>
-        <button class="btn-sold-out">Sold Out</button>
-      </div>
-    </div>
-
-    <!-- Product 4 -->
-    <div class="product-card">
-      <div class="product-img-wrap">
-        <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=80" alt="Yeast Protein">
-        <div class="sale-corner">Sale</div>
-        <div class="variant-badge">500g Jar</div>
-      </div>
-      <div class="product-info">
-        <div class="star-row">
-          <span class="stars-filled">★★★★☆</span>
-          <span class="review-count">32 reviews</span>
-        </div>
-        <div class="product-name-card">Yeast Protein — Chocolate</div>
-        <div class="price-row">
-          <span class="price-offer">₹1,799/-</span>
-          <span class="price-mrp">₹2,299</span>
-          <span class="price-off">-22% OFF</span>
-        </div>
-        <button class="btn-add-cart">Add to Cart</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT BRAND (HOME) -->
-<section class="about-home">
-  <div class="about-home-layout">
-    <div class="about-home-img">
-      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80" alt="Ayurvedic Herbs">
-    </div>
-    <div class="about-home-content">
-      <p style="font-size:12px;color:var(--green-light);text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:8px;">Our Story</p>
-      <h2>Born from <span>Ancient Wisdom</span></h2>
-      <p>LIVVRA was born from a simple belief — that nature holds the key to true wellness. Founded by a passionate Ayurvedic researcher, every product is a result of years of study, traditional knowledge, and modern science combined.</p>
-      <p>We source our herbs directly from Himalayan farms and certified organic growers, ensuring every bottle carries the full potency of nature's best ingredients.</p>
-      <div class="about-points">
-        <div class="about-point">AYUSH Certified</div>
-        <div class="about-point">100% Natural</div>
-        <div class="about-point">Lab Tested</div>
-        <div class="about-point">Ethically Sourced</div>
-      </div>
-      <a href="#" class="btn-read-more">Read Our Full Story</a>
-    </div>
-  </div>
-</section>
-
-<!-- MEDIA COVERAGE -->
-<section class="media-section">
-  <div class="media-layout">
-    <div class="media-text">
-      <h2>Latest Media Coverage</h2>
-      <p>LIVVRA has been featured in leading health and wellness publications, showcasing our commitment to authentic Ayurvedic wellness. Our products have been praised for their purity and effectiveness across multiple platforms.</p>
-      <div class="media-logos">
-        <div class="media-logo-badge">Business Insider India</div>
-        <div class="media-logo-badge">Times Now</div>
-        <div class="media-logo-badge">GNT</div>
-        <div class="media-logo-badge">NDTV</div>
-        <div class="media-logo-badge">The Tribune</div>
-      </div>
-    </div>
+<!-- ══════════════════════════════════════════════
+  CART DRAWER
+══════════════════════════════════════════════ -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
     <div>
-      <div class="media-video-thumb">
-        <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=700&q=80" alt="Media Coverage Video">
-        <div class="play-btn">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="rgba(0,0,0,0.6)"/><path d="M10 8l6 4-6 4V8z" fill="#fff"/></svg>
-        </div>
-      </div>
+      <h3>Your Cart</h3>
+      <span id="cartItemCount">0 items</span>
     </div>
+    <button class="cart-close" onclick="closeCart()">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
   </div>
-</section>
-
-<!-- FEATURED VIDEOS -->
-<section class="videos-section">
-  <div class="videos-header">
-    <h2 class="section-heading">Featured Videos</h2>
-    <div class="videos-nav">
-      <button>‹</button>
-      <button>›</button>
-    </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-you-may" id="cartYouMay" style="display:none">
+    <h4>You May Also Like</h4>
+    <div class="ym-list" id="ymList"></div>
   </div>
-  <div class="videos-scroll">
-    <div class="video-card">
-      <div class="video-thumb">
-        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=300&q=70" alt="Video">
-        <div class="video-play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z"/></svg></div>
-        <span class="video-views">▶ 55k Views</span>
-      </div>
-      <div class="video-info">
-        <div class="video-name">Kumkumadi Oil Benefits...</div>
-        <div class="video-price">₹1,299 <s>₹1,799</s><span class="badge-sale">28%</span></div>
-        <button class="video-buy-btn">Buy Now</button>
-      </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="free-ship-bar">
+      <div class="free-ship-text"><span>Free shipping progress</span><span id="freeShipMsg">Add ₹500 more!</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="freeShipBar" style="width:0"></div></div>
     </div>
-    <div class="video-card">
-      <div class="video-thumb">
-        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=300&q=70" alt="Video">
-        <div class="video-play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z"/></svg></div>
-        <span class="video-views">▶ 79K Views</span>
-      </div>
-      <div class="video-info">
-        <div class="video-name">Gold Shilajit — Real Story</div>
-        <div class="video-price">₹2,199 <s>₹2,999</s><span class="badge-sale">27%</span></div>
-        <button class="video-buy-btn">Buy Now</button>
-      </div>
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <strong id="cartSubtotal">₹0</strong>
     </div>
-    <div class="video-card">
-      <div class="video-thumb">
-        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&q=70" alt="Video">
-        <div class="video-play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z"/></svg></div>
-        <span class="video-views">▶ 69K Views</span>
-      </div>
-      <div class="video-info">
-        <div class="video-name">Nabhyam Amrit Oil Review</div>
-        <div class="video-price">₹999 <s>₹1,299</s><span class="badge-sale">23%</span></div>
-        <button class="video-buy-btn">Buy Now</button>
-      </div>
+    <button class="btn-checkout" onclick="navigate('checkout')">Proceed to Checkout</button>
+    <div class="payment-icons">
+      <span>UPI</span><span>Cards</span><span>NetBanking</span><span>COD</span><span>EMI</span>
     </div>
-    <div class="video-card">
-      <div class="video-thumb">
-        <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=300&q=70" alt="Video">
-        <div class="video-play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z"/></svg></div>
-        <span class="video-views">▶ 79K Views</span>
-      </div>
-      <div class="video-info">
-        <div class="video-name">Yeast Protein — Honest Review</div>
-        <div class="video-price">₹1,799 <s>₹2,299</s><span class="badge-sale">22%</span></div>
-        <button class="video-buy-btn">Buy Now</button>
-      </div>
-    </div>
-    <div class="video-card">
-      <div class="video-thumb">
-        <img src="https://images.unsplash.com/photo-1542736667-069246bdbc6d?w=300&q=70" alt="Video">
-        <div class="video-play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z"/></svg></div>
-        <span class="video-views">▶ 65K Views</span>
-      </div>
-      <div class="video-info">
-        <div class="video-name">Dy-B-Fuel Ras Benefits...</div>
-        <div class="video-price">₹1,499 <s>₹1,999</s><span class="badge-sale">25%</span></div>
-        <button class="video-buy-btn">Buy Now</button>
-      </div>
-    </div>
-    <div class="video-card">
-      <div class="video-thumb">
-        <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=300&q=70" alt="Video">
-        <div class="video-play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z"/></svg></div>
-        <span class="video-views">▶ 76K Views</span>
-      </div>
-      <div class="video-info">
-        <div class="video-name">LIVVRA Combo Deal Review</div>
-        <div class="video-price">₹2,999 <s>₹3,999</s><span class="badge-sale">25%</span></div>
-        <button class="video-buy-btn">Buy Now</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WHY LIVVRA -->
-<section class="why-section">
-  <div class="section-title-wrap">
-    <h2 class="section-heading">Why Choose LIVVRA?</h2>
-    <p class="section-sub">Our Promise to You</p>
-  </div>
-  <div class="why-grid" style="max-width:1100px;margin:0 auto;">
-    <div class="why-card">
-      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div>
-      <h3>Ancient Formulations</h3>
-      <p>Crafted from 5000-year-old Ayurvedic texts by expert Vaidyas</p>
-    </div>
-    <div class="why-card">
-      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
-      <h3>AYUSH Certified</h3>
-      <p>Government certified — 100% safe, tested, and approved</p>
-    </div>
-    <div class="why-card">
-      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></div>
-      <h3>Lab Tested Purity</h3>
-      <p>Every batch third-party lab tested for purity and potency</p>
-    </div>
-    <div class="why-card">
-      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
-      <h3>Sustainable Sourcing</h3>
-      <p>Ethically sourced herbs from Himalayan farms and organic growers</p>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section class="testimonials-section">
-  <div class="section-title-wrap">
-    <h2 class="section-heading">Customer Love</h2>
-    <p class="section-sub">What Our Family Says</p>
-  </div>
-  <div class="test-grid" style="max-width:1100px;margin:0 auto;">
-    <div class="test-card">
-      <div class="test-stars">★★★★★</div>
-      <p class="test-text">"Kumkumadi Oil ne meri skin transform kar di! 3 weeks mein glow aa gaya. Best Ayurvedic product I've ever used!"</p>
-      <div class="test-author">
-        <img class="test-avatar-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Priya">
-        <div><div class="test-name-small">Priya Sharma</div><div class="test-verified">✓ Verified Buyer — Mumbai</div></div>
-      </div>
-    </div>
-    <div class="test-card">
-      <div class="test-stars">★★★★★</div>
-      <p class="test-text">"Gold Shilajit Resin is life changing! Energy levels shot up, feel rejuvenated every morning. Pure quality — you can taste the difference!"</p>
-      <div class="test-author">
-        <img class="test-avatar-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Rahul">
-        <div><div class="test-name-small">Rahul Verma</div><div class="test-verified">✓ Verified Buyer — Delhi</div></div>
-      </div>
-    </div>
-    <div class="test-card">
-      <div class="test-stars">★★★★★</div>
-      <p class="test-text">"Yeast Protein Mango flavor is amazing! Natural and delicious. Finally a clean protein supplement. Will never go back to chemical ones!"</p>
-      <div class="test-author">
-        <img class="test-avatar-img" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Anjali">
-        <div><div class="test-name-small">Anjali Patel</div><div class="test-verified">✓ Verified Buyer — Ahmedabad</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ SECTION -->
-<section class="faq-section">
-  <div class="faq-cow-deco">🐄</div>
-  <div class="faq-layout">
-    <div class="faq-left">
-      <h2>FAQ's</h2>
-      <div class="faq-accordion">
-        <div class="faq-item open">
-          <div class="faq-q">Are LIVVRA products 100% natural? <span class="faq-plus">+</span></div>
-          <div class="faq-a">Yes! All LIVVRA products use 100% natural, herb-based ingredients. No synthetic chemicals, no artificial fragrances. AYUSH certified and GMP manufactured.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q">How long does shipping take? <span class="faq-plus">+</span></div>
-          <div class="faq-a">Standard delivery 3-7 business days across India. Express delivery 1-3 days. Free shipping on orders above ₹799.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q">Is Cash on Delivery available? <span class="faq-plus">+</span></div>
-          <div class="faq-a">Yes, COD available across all major cities and towns in India. No extra charges.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q">What is your return policy? <span class="faq-plus">+</span></div>
-          <div class="faq-a">7-day easy returns. Contact our support team and refund processed within 5-7 days.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q">How to use Kumkumadi Oil? <span class="faq-plus">+</span></div>
-          <div class="faq-a">Apply 4-5 drops on clean face at night. Massage gently for 2-3 minutes. Leave overnight. Wash in morning with mild cleanser.</div>
-        </div>
-      </div>
-    </div>
-    <div class="faq-right">
-      <div class="faq-illustration">
-        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="LIVVRA Founder" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ALSO AVAILABLE ON -->
-<div class="marketplace-section">
-  <div class="marketplace-label">Also Available On</div>
-  <div class="marketplace-logos">
-    <div class="market-logo-box"><span class="m-blinkit">blinkit</span></div>
-    <div class="market-logo-box"><span class="m-flipkart">Flipkart 🛒</span></div>
-    <div class="market-logo-box"><span class="m-amazon"><span>a</span>mazon</span></div>
+    <a href="#" class="btn-continue" onclick="closeCart();return false">← Continue Shopping</a>
   </div>
 </div>
 
-<!-- FOOTER NEWSLETTER -->
-<div class="footer-newsletter">
-  <div class="footer-newsletter-inner">
-    <div class="footer-logo-big">L<span class="logo-leaf">🌿</span><br>IVVRA</div>
-    <div class="footer-newsletter-center">
-      <div class="footer-nl-heading">BE A PART OF LIVVRA FAMILY, AND GRAB THE BEST DEALS</div>
-      <div class="footer-nl-sub">Subscribe for special offers, newsletters and Ayurvedic tips</div>
-      <div class="footer-nl-form">
-        <input type="email" placeholder="Your e-mail">
-        <button>→</button>
-      </div>
-      <div class="footer-links-row">
-        <a href="#">Categories ▾</a>
-        <span>|</span>
-        <a href="#">General ▾</a>
-        <span>|</span>
-        <a href="#">Contact ▾</a>
-      </div>
-    </div>
-    <div class="footer-deco-right">
-      <div class="footer-socials">
-        <div class="footer-social-icon"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></div>
-        <div class="footer-social-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
-        <div class="footer-social-icon"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></div>
-      </div>
-      <div class="footer-payment" style="margin-top:20px;">
-        <div class="payment-badge">PhonePe</div>
-        <div class="payment-badge">Paytm</div>
-        <div class="payment-badge">VISA</div>
-        <div class="payment-badge">GPay</div>
-        <div class="payment-badge">UPI</div>
-      </div>
-    </div>
+<!-- ══════════════════════════════════════════════
+  TOAST
+══════════════════════════════════════════════ -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+  <span id="toastMsg">Added to cart!</span>
+</div>
+
+<!-- ══════════════════════════════════════════════
+  MOBILE BOTTOM BAR
+══════════════════════════════════════════════ -->
+<nav class="mob-bar">
+  <button class="mob-bar-item" onclick="navigate('home')">
+    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Home
+  </button>
+  <button class="mob-bar-item" onclick="navigate('products')">
+    <svg viewBox="0 0 24 24"><rect x="2" y="3" width="7" height="7"/><rect x="15" y="3" width="7" height="7"/><rect x="15" y="16" width="7" height="7"/><rect x="2" y="16" width="7" height="7"/></svg>
+    Products
+  </button>
+  <a href="https://wa.me/918958489684?text=Hi%20LIVVRA%2C%20I%20want%20to%20know%20more%20about%20your%20products" target="_blank" class="mob-bar-item mob-wa-btn">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="currentColor"/></svg>
+  </a>
+  <button class="mob-bar-item" onclick="openCart()" style="position:relative">
+    <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+    <span class="mob-bar-badge" id="mobCartBadge">0</span>
+    Cart
+  </button>
+  <a href="tel:+918958489684" class="mob-bar-item">
+    <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    Call
+  </a>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+  STICKY ADD TO CART (PDP)
+══════════════════════════════════════════════ -->
+<div class="sticky-atc" id="stickyAtc">
+  <div class="sticky-atc-info">
+    <p id="stickyAtcName">Product Name</p>
+    <span id="stickyAtcPrice">₹0</span>
   </div>
+  <button onclick="stickyAddToCart()">Add to Cart</button>
 </div>
 
-<!-- FOOTER CONTACT + ILLUSTRATED AREA -->
-<div class="footer-illus-bg">
-  <div class="footer-illus-scene">
-    <div class="footer-left-content">
-      <div style="font-family:'Dancing Script',cursive;font-size:32px;color:var(--green);font-weight:700;">LIVVRA 🌿</div>
-      <div class="footer-contact-info">
-        <strong>LIVVRA WELLNESS INDIA</strong>
-        <div>🏠 &nbsp;Certified GMP Manufacturing Unit, India</div>
-        <div>🌐 &nbsp;livvraindia.com</div>
-        <strong>For Any Query:</strong>
-        <div>📞 +91-XXXXXXXXXX &nbsp;&nbsp; 💬 +91-XXXXXXXXXX (WhatsApp)</div>
-        <strong>For Order Tracking:</strong>
-        <div>📞 +91-XXXXXXXXXX</div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="footer-copyright">Copyrights 2025, LIVVRA. All Rights Reserved | Made with 💚 for Ayurveda</div>
+<!-- ══════════════════════════════════════════════
+  MAIN APP CONTAINER
+══════════════════════════════════════════════ -->
+<main id="app"></main>
 
-<!-- WHATSAPP FLOAT -->
-<div class="wa-float">
-  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-</div>
-
+<!-- ══════════════════════════════════════════════
+  JAVASCRIPT
+══════════════════════════════════════════════ -->
 <script>
-// Category tabs
-document.querySelectorAll('.cat-tab').forEach(t => {
-  t.addEventListener('click', () => {
-    document.querySelectorAll('.cat-tab').forEach(x => x.classList.remove('active'));
-    t.classList.add('active');
+/* ─────────────────────────────────────────────
+   PRODUCT DATA
+───────────────────────────────────────────── */
+const PRODUCTS = [
+  {
+    handle:'livvra-dy-b-fuel-ras',
+    name:'LIVVRA Dy-B-Fuel Ras',
+    subtitle:'Ayurvedic Blood Sugar Support',
+    size:'1000ml',
+    price:839, mrp:1199, category:'Wellness Tonics',
+    tags:['blood-sugar','ayurvedic','bestseller'],
+    sku:'LIV-DBFR-1000',
+    img:'/assets/p-dybfuel.webp', imgs:['/assets/p-dybfuel.webp','/assets/p-combo-group.webp'],
+    emoji:'🌿',
+    rating:4.8, reviews:312,
+    badge:'BESTSELLER',
+    short:'18 powerful Ayurvedic herbs in liquid Ras format for fast absorption and natural blood sugar support.',
+    desc:`<h3>Ayurvedic Science for Balanced Blood Sugar</h3><p>LIVVRA Dy-B-Fuel Ras combines Paneer Phool and 17 additional herbs in traditional liquid Ras format for enhanced absorption.</p>`,
+    benefits:['Supports healthy blood sugar levels naturally','Promotes metabolic balance','Supports pancreatic function','Reduces sugar cravings naturally','Improves energy & vitality'],
+    ingredients:[{n:'Paneer Phool',d:'Primary herb for blood sugar support'},{n:'Karela',d:'Natural blood sugar regulator'},{n:'Jamun Seed',d:'Reduces sugar absorption'},{n:'Methi',d:'Improves insulin sensitivity'},{n:'Gudmar',d:'Sugar Destroyer herb'},{n:'+ 13 More Herbs',d:'Powerful Ayurvedic blend'}],
+    howto:['Shake well before use','Take 30ml of Dy-B-Fuel Ras','Mix with 30ml of water','Consume 30 min before meals – twice daily'],
+    faqs:[{q:'Is it safe for all age groups?',a:'Consult physician if on diabetes medication. Suitable for adults above 18.'},{q:'How long to see results?',a:'Most users report improvement within 3-4 weeks of regular use.'}]
+  },
+  {
+    handle:'livvra-dy-b-fuel-combo',
+    name:'LIVVRA Dy-B-Fuel RAS Combo',
+    subtitle:'2 Bottles Pack – 35% OFF',
+    size:'1000ml × 2',
+    price:1559, mrp:2398, category:'Wellness Tonics',
+    tags:['combo','blood-sugar','value-pack'],
+    sku:'LIV-DYBF-COMBO',
+    img:'/assets/p-dybfuel.webp', imgs:['/assets/p-dybfuel.webp'],
+    emoji:'🌱',
+    rating:4.9, reviews:178,
+    badge:'35% OFF',
+    short:'Get 2 bottles of LIVVRA Dy-B-Fuel RAS (1000ml each) at 35% OFF – 60+ days supply.',
+    desc:`<h3>Double Your Wellness – Save More</h3><p>Get 2 bottles of LIVVRA Dy-B-Fuel RAS with 18 Ayurvedic herbs at 35% OFF.</p>`,
+    benefits:['60+ days continuous supply','18 Ayurvedic herbs including Paneer Phool','Save ₹839 vs buying separately','GMP Manufactured | FSSAI Certified'],
+    ingredients:[{n:'Paneer Phool',d:'Blood sugar support'},{n:'Karela',d:'Natural regulator'},{n:'Jamun Seed',d:'Sugar absorption'},{n:'Methi',d:'Insulin sensitivity'},{n:'Gudmar',d:'Sugar destroyer'},{n:'+ 13 More',d:'Powerful blend'}],
+    howto:['Shake well before use','Take 30ml with 30ml water','Twice daily before meals'],
+    faqs:[{q:'How to store?',a:'Store in cool, dry place away from sunlight. Refrigerate after opening.'},{q:'Shelf life?',a:'24 months from manufacturing date.'}]
+  },
+  {
+    handle:'livvra-prob-resin-juice',
+    name:'LIVVRA Pro Blod Resin Juice',
+    subtitle:'Ayurvedic Blood Health Formula',
+    size:'1000ml',
+    price:799, mrp:1199, category:'Wellness Tonics',
+    tags:['blood-health','ayurvedic'],
+    sku:'LIV-PBR-1000',
+    img:'/assets/p-prob-resin.webp', imgs:['/assets/p-prob-resin.webp','/assets/p-combo-group.webp'],
+    emoji:'🍃',
+    rating:4.7, reviews:204,
+    badge:'SALE',
+    short:'Ayurvedic remedy with goodness of Kutki & 11 powerful herbs for blood health and vitality.',
+    desc:`<h3>Ayurvedic Blood Health Formula</h3><p>LIVVRA Pro Blod Resin Juice is crafted with Kutki and 11 powerful Ayurvedic herbs to support healthy blood composition and overall vitality.</p>`,
+    benefits:['Supports healthy blood composition','Kutki – primary blood-purifying herb','11 powerful Ayurvedic herbs','Improves overall energy levels','100% Natural formulation'],
+    ingredients:[{n:'Kutki',d:'Blood purifier'},{n:'Manjistha',d:'Skin brightener & cleanser'},{n:'Neem',d:'Antibacterial properties'},{n:'Giloy',d:'Immunity booster'},{n:'Amla',d:'Vitamin C rich'},{n:'+ 6 More',d:'Supporting herbs'}],
+    howto:['Shake well before use','Take 30ml diluted in 30ml water','Consume before meals twice daily'],
+    faqs:[{q:'Can diabetics take this?',a:'Consult your physician before use if you have any medical condition.'},{q:'How soon to expect results?',a:'Regular use for 4-6 weeks typically shows improvement.'}]
+  },
+  {
+    handle:'livvra-wincardio-juice',
+    name:'LIVVRA Wincardio Juice',
+    subtitle:'Ayurvedic Heart Health Formula',
+    size:'1000ml',
+    price:849, mrp:1299, category:'Wellness Tonics',
+    tags:['heart-health','ayurvedic','arjuna'],
+    sku:'LIV-WCJ-1000',
+    img:'/assets/p-wincardio.webp', imgs:['/assets/p-wincardio.webp','/assets/p-combo-group.webp'],
+    emoji:'❤️',
+    rating:4.8, reviews:189,
+    badge:'SALE',
+    short:'Ayurvedic remedy with goodness of Arjuna & 5 powerful herbs for heart health support.',
+    desc:`<h3>Ayurvedic Heart Health Support</h3><p>LIVVRA Wincardio Juice combines Arjuna and 5 powerful Ayurvedic herbs to support cardiovascular health naturally.</p>`,
+    benefits:['Supports healthy heart function','Arjuna – premier cardiac herb in Ayurveda','Promotes healthy cholesterol levels','Supports blood circulation','5 powerful Ayurvedic herbs'],
+    ingredients:[{n:'Arjuna',d:'Premier cardiac herb'},{n:'Garlic',d:'Cardiovascular support'},{n:'Rose petals',d:'Soothing & anti-inflammatory'},{n:'Ashwagandha',d:'Stress & heart support'},{n:'Tulsi',d:'Adaptogenic herb'},{n:'Ginger',d:'Anti-inflammatory'}],
+    howto:['Shake well before use','Take 30ml with 30ml water','Consume before meals twice daily','Continue for minimum 3 months'],
+    faqs:[{q:'Is it safe with heart medication?',a:'Please consult your cardiologist before use.'},{q:'Any side effects?',a:'100% natural. No reported side effects when taken as directed.'}]
+  },
+  {
+    handle:'kumkumadi-beauty-oil',
+    name:'LIVVRA Kumkumadi Beauty Oil',
+    subtitle:'5000 Years of Ayurvedic Wisdom',
+    size:'10ml',
+    price:1399, mrp:1999, category:'Skin Care',
+    tags:['face-oil','saffron','brightening','kumkumadi'],
+    sku:'LIV-KBOR-10',
+    img:'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=500&q=80', imgs:['https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=500&q=80','https://images.unsplash.com/photo-1612817288484-6f916006741a?w=500&q=80'],
+    emoji:'✨',
+    rating:4.9, reviews:523,
+    badge:'BESTSELLER',
+    short:'Luxurious Ayurvedic beauty elixir with pure Kesar (Saffron), rare herbs, goat milk & sesame oil.',
+    desc:`<h3>5000 Years of Ayurvedic Wisdom</h3><p>LIVVRA Kumkumadi Beauty Oil is a luxurious Ayurvedic elixir crafted with pure saffron (Kesar), rare Ayurvedic herbs, goat milk and nourishing sesame oil.</p>`,
+    benefits:['Brightens complexion & reduces dark spots','Evens skin tone naturally with Kesar','Deep overnight nourishment – wake up glowing','Lightweight, non-greasy Ayurvedic formula','100% Natural | Paraben-Free'],
+    ingredients:[{n:'Kesar (Saffron)',d:'Brightens skin, reduces pigmentation'},{n:'Chandan',d:'Soothes & calms skin'},{n:'Goat Milk',d:'Deep hydration'},{n:'Sesame Oil',d:'Deeply nourishing base'},{n:'Manjistha',d:'Blood purifier & brightener'},{n:'Rose Extract',d:'Toning & refreshing'}],
+    howto:['Cleanse face before use','Take 3-4 drops on palm','Massage in circular motions 2-3 mins','Leave overnight for best results'],
+    faqs:[{q:'Suitable for all skin types?',a:'Yes, suitable for all skin types. Patch test recommended for sensitive skin.'},{q:'How soon to see results?',a:'Visible glow in 2 weeks. Best results in 4-6 weeks of regular use.'}]
+  },
+  {
+    handle:'livvra-nabhyam-amrit-oil',
+    name:'Livvra Nabhyam Amrit Oil',
+    subtitle:'Ancient Navel Therapy',
+    size:'30ml',
+    price:550, mrp:899, category:'Skin Care',
+    tags:['navel-oil','nabhi-therapy','body-oil'],
+    sku:'LIV-NAB-30ML',
+    img:'/assets/p-nabhyam.webp', imgs:['/assets/p-nabhyam.webp'],
+    emoji:'💧',
+    rating:4.7, reviews:267,
+    badge:'SALE',
+    short:'Specially crafted Ayurvedic oil for external navel application. Connects to 72,000 nadis.',
+    desc:`<h3>Ancient Navel Therapy – Nabhyam Chikitsa</h3><p>Traditional Ayurveda holds that the navel connects to 72,000 nadis (energy channels). Nabhyam Amrit Oil supports overall wellness through Nabhi therapy.</p>`,
+    benefits:['Supports overall wellness through Nabhi therapy','Promotes deep relaxation & better sleep','Hydrates skin around navel','Supports digestive health','Natural aromatherapy'],
+    ingredients:[{n:'Sesame Oil',d:'Deeply warming base'},{n:'Castor Oil',d:'Lymphatic drainage support'},{n:'Coconut Oil',d:'Antimicrobial, moisturising'},{n:'Neem Oil',d:'Antibacterial, purifying'},{n:'Essential Oils',d:'Calming & therapeutic'},{n:'Brahmi',d:'Relaxing & calming'}],
+    howto:['Lie down before bedtime','Take 4-5 drops of oil','Apply directly to the navel','Massage clockwise for 2 minutes','Leave overnight'],
+    faqs:[{q:'External use only?',a:'Yes, this is for external navel application only.'},{q:'Can it be used daily?',a:'Yes, nightly use gives best results.'}]
+  },
+  {
+    handle:'livvra-gold-shilajit-resin',
+    name:'LIVVRA Gold Shilajit Resin',
+    subtitle:'75% Fulvic Acid – 7X Power',
+    size:'20g',
+    price:1259, mrp:1799, category:'Supplements',
+    tags:['shilajit','energy','stamina','vitality'],
+    sku:'LIV-GOLD-SHILAJIT-20G',
+    img:'https://images.unsplash.com/photo-1471193945509-9ad0617afabf?w=500&q=80', imgs:['https://images.unsplash.com/photo-1471193945509-9ad0617afabf?w=500&q=80'],
+    emoji:'⚡',
+    rating:4.8, reviews:401,
+    badge:'NEW',
+    short:'India\'s most potent Shilajit – 75% Fulvic Acid + Swarn Bhasma (Gold Bhasma) for 7X power.',
+    desc:`<h3>India's Most Potent Shilajit – Powered by Gold</h3><p>LIVVRA Gold Shilajit Resin standardized to 75% Fulvic Acid and enriched with Swarn Bhasma (Gold Bhasma) for unmatched potency.</p>`,
+    benefits:['Boosts energy & reduces fatigue','Supports muscle strength & performance','Enhances mental clarity','Improves stamina & endurance','Swarn Bhasma – 7X amplified potency'],
+    ingredients:[{n:'Himalayan Shilajit',d:'75% Fulvic Acid'},{n:'Swarn Bhasma',d:'Gold Bhasma – 7X power'},{n:'Ashwagandha',d:'Adaptogen for stress'},{n:'Safed Musli',d:'Vitality tonic'},{n:'Shilajit Resin',d:'Pure Himalayan source'},{n:'Gold Extract',d:'Ancient Ayurvedic gold'}],
+    howto:['Take pea-sized amount (300-500mg)','Dissolve in warm milk or water','Consume once daily on empty stomach','Use for minimum 3 months'],
+    faqs:[{q:'Is it suitable for women?',a:'Yes, Shilajit is beneficial for both men and women.'},{q:'Lab tested?',a:'Yes, 75% Fulvic Acid | GMP Manufactured | Lab Tested | FSSAI Certified.'}]
+  },
+  {
+    handle:'livvra-gold-shilajit-combo',
+    name:'LIVVRA Gold Shilajit Combo',
+    subtitle:'2 Pack – 35% OFF – 60 Days Supply',
+    size:'20g × 2',
+    price:2599, mrp:3998, category:'Supplements',
+    tags:['shilajit','combo','energy','value-pack'],
+    sku:'LIV-GOLD-SHILAJIT-COMBO',
+    img:'https://images.unsplash.com/photo-1471193945509-9ad0617afabf?w=500&q=80', imgs:['https://images.unsplash.com/photo-1471193945509-9ad0617afabf?w=500&q=80'],
+    emoji:'💪',
+    rating:4.9, reviews:156,
+    badge:'COMBO',
+    short:'Get 2 jars of LIVVRA Gold Shilajit Resin at special 35% OFF combo price – 60 days supply.',
+    desc:`<h3>Double the Power – Double the Savings</h3><p>Get 2 jars of our bestselling LIVVRA Gold Shilajit Resin at 35% OFF. Save ₹1399 vs buying separately.</p>`,
+    benefits:['60 days supply for one person','75% Fulvic Acid – premium formula','Swarn Bhasma – 7X potency','Save ₹1399 vs buying separately','GMP Manufactured | FSSAI Certified'],
+    ingredients:[{n:'Himalayan Shilajit',d:'75% Fulvic Acid'},{n:'Swarn Bhasma',d:'Gold Bhasma'},{n:'Ashwagandha',d:'Adaptogen'},{n:'Safed Musli',d:'Vitality'},{n:'Gold Extract',d:'7X power'},{n:'Herbal Blend',d:'Supporting herbs'}],
+    howto:['Take pea-sized amount daily','Dissolve in warm milk','Consume on empty stomach','Continue for 3 months'],
+    faqs:[{q:'How much do I save?',a:'You save ₹1399 compared to buying two jars separately.'},{q:'Storage?',a:'Store in cool, dry place. Keep lid tightly closed.'}]
+  },
+  {
+    handle:'livvra-yeast-protein-chocolate',
+    name:'LIVVRA Yeast Protein',
+    subtitle:'Chocolate Flavour – 25g Protein/Scoop',
+    size:'1kg',
+    price:1750, mrp:3499, category:'Protein',
+    tags:['protein','chocolate','dairy-free','fitness'],
+    sku:'LIV-YBP-CC-1KG',
+    img:'https://images.unsplash.com/photo-1579722820923-c26d0c2e4ba5?w=500&q=80', imgs:['https://images.unsplash.com/photo-1579722820923-c26d0c2e4ba5?w=500&q=80'],
+    emoji:'🍫',
+    rating:4.6, reviews:289,
+    badge:'50% OFF',
+    short:'25g complete protein per scoop. 100% dairy-free, 0g added sugar. With probiotics & adaptogens.',
+    desc:`<h3>Next-Generation Clean Protein</h3><p>LIVVRA Yeast-Based Protein delivers 25g complete protein per scoop with 5.2g BCAA + 12.02g EAA.</p>`,
+    benefits:['25g Protein Per Scoop','5.2g BCAA + 12.02g EAA','100% Dairy-Free & Plant-Based','With Probiotics & Digestive Enzymes','0g Added Sugar – Banned Substance Free'],
+    ingredients:[{n:'Fermented Yeast Protein',d:'25g per scoop'},{n:'BCAA 5.2g',d:'Muscle support'},{n:'Panax Ginseng',d:'285.8mg adaptogen'},{n:'Mucuna Pruriens',d:'285.8mg extract'},{n:'Probiotics',d:'Better absorption'},{n:'Digestive Enzymes',d:'Enhanced digestion'}],
+    howto:['Add 1 scoop (33g) to 200-250ml water or milk','Shake or blend well','Consume within 30 min post-workout','Can be taken daily'],
+    faqs:[{q:'Is it vegan?',a:'Yes, 100% dairy-free and plant-based.'},{q:'WADA compliant?',a:'Yes, Banned Substance Free certification.'}]
+  },
+  {
+    handle:'livvra-yeast-protein-mango',
+    name:'LIVVRA Yeast Protein',
+    subtitle:'Mango Flavour – 25g Protein/Scoop',
+    size:'1kg',
+    price:1750, mrp:3499, category:'Protein',
+    tags:['protein','mango','dairy-free','fitness'],
+    sku:'LIV-MANGO-YBP-1KG',
+    img:'https://images.unsplash.com/photo-1622484212850-eb596d769edc?w=500&q=80', imgs:['https://images.unsplash.com/photo-1622484212850-eb596d769edc?w=500&q=80'],
+    emoji:'🥭',
+    rating:4.7, reviews:198,
+    badge:'50% OFF',
+    short:'Delicious real mango flavour with 25g complete protein. Dairy-free, 0g sugar, with probiotics.',
+    desc:`<h3>Next-Generation Clean Protein – Mango Twist</h3><p>Fermented yeast protein delivering 25g complete protein per scoop with real mango flavour. Enriched with adaptogens, probiotics, and digestive enzymes.</p>`,
+    benefits:['25g Protein Per Scoop','Dairy-Free – 0g Added Sugar','5.2g BCAA + 12.02g EAA','With Probiotics & Digestive Enzymes','Banned Substance Free'],
+    ingredients:[{n:'Fermented Yeast Protein',d:'25g per scoop'},{n:'BCAA 5.2g',d:'Muscle support'},{n:'Mango Extract',d:'Natural flavour'},{n:'Probiotics',d:'Gut health'},{n:'Digestive Enzymes',d:'Absorption'},{n:'Vitamins',d:'Essential micronutrients'}],
+    howto:['Add 1 scoop to 200-250ml cold water or milk','Shake well until dissolved','Consume post-workout or daily'],
+    faqs:[{q:'Natural or artificial mango flavour?',a:'Real mango extract – no artificial flavouring.'},{q:'How many servings per pack?',a:'Approximately 30 servings per 1kg pack.'}]
+  },
+  {
+    handle:'livvra-yeast-protein-vanilla',
+    name:'LIVVRA Yeast Protein',
+    subtitle:'Vanilla Flavour – 25g Protein/Scoop',
+    size:'1kg',
+    price:1750, mrp:3499, category:'Protein',
+    tags:['protein','vanilla','dairy-free','fitness'],
+    sku:'LIV-VANILLA-YBP-1KG',
+    img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&q=80', imgs:['https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&q=80'],
+    emoji:'🍦',
+    rating:4.6, reviews:167,
+    badge:'50% OFF',
+    short:'Smooth creamy vanilla flavour with 25g protein. Dairy-free, gluten-free, 0g added sugar.',
+    desc:`<h3>Next-Generation Clean Protein – Smooth Vanilla</h3><p>Premium fermented yeast-based protein delivering 25g complete protein per scoop in smooth vanilla flavour.</p>`,
+    benefits:['25g Protein Per Scoop','Dairy-Free & Gluten-Free','0g Added Sugar','5.2g BCAA + 12.02g EAA','Banned Substance Free'],
+    ingredients:[{n:'Fermented Yeast Protein',d:'25g per scoop'},{n:'BCAA 5.2g',d:'Muscle support'},{n:'Vanilla Extract',d:'Natural flavour'},{n:'Probiotics',d:'Gut health'},{n:'Digestive Enzymes',d:'Absorption'},{n:'Vitamins B Complex',d:'Energy support'}],
+    howto:['Add 1 scoop to 200-250ml milk or water','Shake or blend well','Consume post-workout or daily'],
+    faqs:[{q:'Gluten-free?',a:'Yes, completely gluten-free formulation.'},{q:'Suitable for weight loss?',a:'Yes, high protein and 0g added sugar makes it ideal for weight management.'}]
+  },
+  {
+    handle:'livvra-yeast-protein-combo',
+    name:'LIVVRA Yeast Protein Combo',
+    subtitle:'2 Pack – 35% OFF – 60 Days Supply',
+    size:'1kg × 2',
+    price:4549, mrp:6998, category:'Protein',
+    tags:['protein','combo','value-pack','fitness'],
+    sku:'LIV-YP-PROTEIN-COMBO',
+    img:'https://images.unsplash.com/photo-1579722820923-c26d0c2e4ba5?w=500&q=80', imgs:['https://images.unsplash.com/photo-1579722820923-c26d0c2e4ba5?w=500&q=80'],
+    emoji:'💪',
+    rating:4.8, reviews:134,
+    badge:'COMBO',
+    short:'Get 2 packs of LIVVRA Yeast Protein at 35% OFF – Save ₹2449. Perfect 2-month supply.',
+    desc:`<h3>Double the Gains – Double the Savings</h3><p>Get 2 packs of LIVVRA premium yeast-based clean protein at 35% OFF combo price.</p>`,
+    benefits:['25g protein per serving','2-month supply for serious fitness','Save ₹2449 vs buying separately','Complete amino profile BCAA + EAA','With Panax Ginseng & Mucuna Pruriens'],
+    ingredients:[{n:'Fermented Yeast Protein',d:'25g per scoop'},{n:'BCAA + EAA',d:'Complete amino profile'},{n:'Panax Ginseng',d:'285.8mg'},{n:'Mucuna Pruriens',d:'285.8mg'},{n:'Probiotics',d:'Gut health'},{n:'Digestive Enzymes',d:'Absorption'}],
+    howto:['Mix 1 scoop in 200-250ml cold water or milk','Shake well and consume post-workout or daily'],
+    faqs:[{q:'Can I choose flavours?',a:'Select your preferred flavour from available options: Chocolate, Mango, or Vanilla.'},{q:'Delivery?',a:'Free shipping on orders above ₹500. Usually delivered in 3-5 business days.'}]
+  },
+];
+
+/* ─────────────────────────────────────────────
+   CART STATE
+───────────────────────────────────────────── */
+let cart = JSON.parse(localStorage.getItem('livvra_cart') || '[]');
+let currentProduct = null;
+let currentQty = 1;
+let pdpImgIdx = 0;
+let heroIdx = 0;
+let heroTimer;
+let activeFilter = 'all';
+let activeSort = 'default';
+let priceMax = 5000;
+
+function saveCart(){ localStorage.setItem('livvra_cart', JSON.stringify(cart)) }
+function getCartCount(){ return cart.reduce((a,i)=>a+i.qty,0) }
+function getCartTotal(){ return cart.reduce((a,i)=>a+(i.price*i.qty),0) }
+
+function addToCart(handle, qty=1){
+  const p = PRODUCTS.find(x=>x.handle===handle);
+  if(!p) return;
+  const existing = cart.find(x=>x.handle===handle);
+  if(existing){ existing.qty += qty }
+  else { cart.push({handle, name:p.name+' '+p.size, img:p.img, emoji:p.emoji, price:p.price, qty}) }
+  saveCart();
+  updateCartUI();
+  showToast(`🛒 ${p.name} added to cart!`);
+  openCart();
+}
+
+function removeFromCart(handle){
+  cart = cart.filter(x=>x.handle!==handle);
+  saveCart(); updateCartUI(); renderCartItems();
+}
+
+function changeQty(handle, delta){
+  const item = cart.find(x=>x.handle===handle);
+  if(!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  saveCart(); updateCartUI(); renderCartItems();
+}
+
+function updateCartUI(){
+  const count = getCartCount();
+  document.getElementById('cartBadge').textContent = count;
+  document.getElementById('mobCartBadge').textContent = count;
+  document.getElementById('cartItemCount').textContent = count + ' item' + (count!==1?'s':'');
+}
+
+function renderCartItems(){
+  const el = document.getElementById('cartItems');
+  const footer = document.getElementById('cartFooter');
+  const ym = document.getElementById('cartYouMay');
+  if(cart.length === 0){
+    el.innerHTML = `<div class="cart-empty">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <p>Your cart is empty</p>
+      <a href="#" onclick="closeCart();navigate('products');return false">Shop Now</a>
+    </div>`;
+    footer.style.display='none'; ym.style.display='none'; return;
+  }
+  footer.style.display='block'; ym.style.display='block';
+  el.innerHTML = cart.map(item=>`
+    <div class="cart-item">
+      <img class="ci-img" src="${item.img}" alt="${item.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div style="display:none;width:80px;height:80px;border-radius:8px;background:var(--cream2);align-items:center;justify-content:center;font-size:32px;flex-shrink:0">${item.emoji||'🌿'}</div>
+      <div class="ci-body">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price-row">
+          <span class="ci-price">₹${(item.price*item.qty).toLocaleString('en-IN')}</span>
+          <div class="ci-qty">
+            <button class="qty-btn" onclick="changeQty('${item.handle}',-1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty('${item.handle}',1)">+</button>
+          </div>
+        </div>
+        <button class="ci-remove" onclick="removeFromCart('${item.handle}')">
+          <svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" fill="none"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+          Remove
+        </button>
+      </div>
+    </div>
+  `).join('');
+  // Free shipping bar
+  const total = getCartTotal();
+  const pct = Math.min(100,(total/500)*100);
+  document.getElementById('freeShipBar').style.width = pct+'%';
+  document.getElementById('freeShipMsg').textContent = total>=500 ? '🎉 Free Shipping Unlocked!' : `Add ₹${(500-total).toLocaleString('en-IN')} more for FREE shipping`;
+  document.getElementById('cartSubtotal').textContent = '₹'+total.toLocaleString('en-IN');
+  // You may also like
+  const cartHandles = new Set(cart.map(x=>x.handle));
+  const suggestions = PRODUCTS.filter(p=>!cartHandles.has(p.handle)).slice(0,4);
+  document.getElementById('ymList').innerHTML = suggestions.map(p=>`
+    <div class="ym-card" onclick="closeCart();navigate('product/'+${JSON.stringify(p.handle)})">
+      <img src="${p.img}" alt="${p.name}" onerror="this.textContent='${p.emoji}'">
+      <div class="ym-info">
+        <div class="ym-name">${p.name}</div>
+        <div class="ym-price">₹${p.price.toLocaleString('en-IN')}</div>
+      </div>
+      <button class="ym-btn" onclick="event.stopPropagation();addToCart('${p.handle}')">Add</button>
+    </div>
+  `).join('');
+}
+
+function openCart(){ 
+  document.getElementById('cartDrawer').classList.add('open'); 
+  document.getElementById('cartOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  renderCartItems();
+}
+function closeCart(){ 
+  document.getElementById('cartDrawer').classList.remove('open'); 
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ─────────────────────────────────────────────
+   TOAST
+───────────────────────────────────────────── */
+let toastTimer;
+function showToast(msg){
+  document.getElementById('toastMsg').textContent = msg;
+  const el = document.getElementById('toast');
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2800);
+}
+
+/* ─────────────────────────────────────────────
+   ROUTER
+───────────────────────────────────────────── */
+function navigate(page){
+  window.location.hash = '#'+page;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+window.addEventListener('hashchange', router);
+window.addEventListener('load', router);
+
+function router(){
+  const hash = window.location.hash.slice(1) || 'home';
+  clearInterval(heroTimer);
+  document.getElementById('stickyAtc').classList.remove('visible');
+  if(hash === 'home' || hash === '') renderHome();
+  else if(hash === 'products') renderProducts();
+  else if(hash.startsWith('product/')) renderProductDetail(hash.replace('product/',''));
+  else if(hash === 'checkout') renderCheckout();
+  else if(hash.startsWith('order-success')) renderOrderSuccess();
+  else if(hash === 'about' || hash === 'media') { renderHome(); setTimeout(()=>document.getElementById(hash)?.scrollIntoView({behavior:'smooth'}),300); }
+  else renderHome();
+}
+
+/* ─────────────────────────────────────────────
+   SEARCH
+───────────────────────────────────────────── */
+function liveSearch(val){}
+function doSearch(){
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  if(!q) return;
+  activeFilter = 'all';
+  window.location.hash = '#products';
+  setTimeout(()=>{
+    document.querySelectorAll('.product-card').forEach(card=>{
+      const name = card.getAttribute('data-name')||'';
+      card.style.display = name.includes(q) ? '' : 'none';
+    });
+  }, 200);
+}
+
+/* ─────────────────────────────────────────────
+   HOME PAGE
+───────────────────────────────────────────── */
+function renderHome(){
+  const bestSellers = PRODUCTS.slice(0,4);
+  const newArrivals = PRODUCTS.slice(4,8);
+  
+  document.getElementById('app').innerHTML = `
+  <!-- HERO SLIDER -->
+  <div class="hero-wrapper">
+    <div class="hero-slider">
+      ${heroSlides().map((s,i)=>`
+        <div class="hero-slide ${i===0?'active':''}" data-idx="${i}">
+          <div class="hero-bg" style="background-image:url('${s.bg}')"></div>
+          <div class="hero-content">
+            <p class="hero-tag">${s.tag}</p>
+            <h1 class="hero-h1">${s.h1}</h1>
+            <p class="hero-p">${s.p}</p>
+            <div class="hero-btns">
+              <a href="#" class="btn-hero-primary" onclick="navigate('${s.link}');return false">${s.cta}</a>
+              <a href="#" class="btn-hero-ghost" onclick="navigate('products');return false">View All Products</a>
+            </div>
+          </div>
+          ${s.productImg ? `<img class="hero-product-float" src="${s.productImg}" alt="${s.h1}" onerror="this.style.display='none'">` : ''}
+        </div>
+      `).join('')}
+      <button class="hero-arrow prev" onclick="heroNav(-1)">&#8592;</button>
+      <button class="hero-arrow next" onclick="heroNav(1)">&#8594;</button>
+      <div class="hero-dots">
+        ${heroSlides().map((_,i)=>`<button class="hero-dot ${i===0?'active':''}" onclick="heroGo(${i})"></button>`).join('')}
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span>Free Shipping ₹500+</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>100% Natural</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg><span>COD Available</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>24/7 Support</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>FSSAI Certified</span></div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="section section-white">
+    <div class="max-w">
+      <div class="sec-head">
+        <p class="sec-sub">Shop By Category</p>
+        <h2 class="sec-h2">Find Your Wellness</h2>
+      </div>
+      <div class="cat-tabs" style="justify-content:center;gap:14px">
+        ${[{e:'🌿',n:'Wellness Tonics'},{e:'✨',n:'Skin Care'},{e:'⚡',n:'Supplements'},{e:'💪',n:'Protein'},{e:'🌸',n:'All Products'}].map(c=>`
+          <button class="cat-tab" onclick="navigate('products');setTimeout(()=>filterCategory('${c.n}'),200)" style="padding:14px 22px">
+            <span>${c.e}</span> ${c.n}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- BESTSELLERS -->
+  <section class="section">
+    <div class="max-w">
+      <div class="sec-head">
+        <p class="sec-sub">Customer Favourites</p>
+        <h2 class="sec-h2">Best Selling Products</h2>
+      </div>
+      <div class="cat-tabs" id="homeCatTabs">
+        ${['All','Wellness Tonics','Skin Care','Supplements','Protein'].map((c,i)=>`
+          <button class="cat-tab ${i===0?'active':''}" onclick="homeFilterProducts('${c}',this)">${c}</button>
+        `).join('')}
+      </div>
+      <div class="product-grid" id="homeProductGrid">
+        ${renderProductCards(PRODUCTS.slice(0,8))}
+      </div>
+      <div style="text-align:center;margin-top:36px">
+        <a href="#" onclick="navigate('products');return false" style="display:inline-block;padding:13px 40px;background:var(--green);color:#fff;border-radius:8px;font-weight:700;font-size:15px">View All Products →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="section section-white">
+    <div class="max-w">
+      <div class="sec-head">
+        <p class="sec-sub">Why LIVVRA</p>
+        <h2 class="sec-h2">The LIVVRA Difference</h2>
+      </div>
+      <div class="benefits-grid">
+        ${[
+          {e:'🌿',h:'100% Natural',p:'Every ingredient is carefully sourced from nature. No synthetic additives, preservatives or harmful chemicals.'},
+          {e:'🔬',h:'Science-Backed',p:'Ancient Ayurvedic wisdom validated by modern science. GMP manufactured in certified facilities.'},
+          {e:'🏆',h:'FSSAI Certified',p:'All products are FSSAI certified and lab tested for purity, potency and safety.'},
+          {e:'🇮🇳',h:'Made in India',p:'Proudly crafted in India using locally sourced herbs and traditional Ayurvedic formulations.'},
+          {e:'♻️',h:'Sustainable',p:'Eco-conscious packaging and sustainable sourcing practices that respect our planet.'},
+          {e:'❤️',h:'Customer First',p:'30-day hassle-free returns, COD available, and 24/7 customer support across India.'},
+        ].map(b=>`
+          <div class="benefit-card">
+            <div class="benefit-icon">${b.e}</div>
+            <h3>${b.h}</h3>
+            <p>${b.p}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- AYURVEDIC INGREDIENTS -->
+  <section class="section section-green" style="padding:60px 24px">
+    <div class="max-w">
+      <div class="sec-head">
+        <p class="sec-sub sec-sub-light">Nature's Pharmacy</p>
+        <h2 class="sec-h2 sec-h2-light">Powered by Ancient Herbs</h2>
+      </div>
+      <div class="ingr-grid">
+        ${[
+          {e:'🌾',n:'Ashwagandha',d:'Adaptogen & Energy'},
+          {e:'🌱',n:'Giloy',d:'Immunity Booster'},
+          {e:'🍃',n:'Tulsi',d:'Sacred Healer'},
+          {e:'🌺',n:'Saffron (Kesar)',d:'Skin Brightener'},
+          {e:'🫐',n:'Amla',d:'Vitamin C Rich'},
+          {e:'🌿',n:'Neem',d:'Antibacterial'},
+          {e:'🍋',n:'Triphala',d:'Digestive Health'},
+          {e:'🌼',n:'Brahmi',d:'Brain Tonic'},
+          {e:'🫚',n:'Shilajit',d:'Vitality & Strength'},
+          {e:'🌰',n:'Arjuna',d:'Heart Health'},
+          {e:'🍵',n:'Gudmar',d:'Blood Sugar'},
+          {e:'✨',n:'Manjistha',d:'Blood Purifier'},
+        ].map(h=>`
+          <div class="ingr-card">
+            <div class="ingr-icon">${h.e}</div>
+            <h4>${h.n}</h4>
+            <p>${h.d}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section" style="background:#1E3D1A;padding:50px 24px">
+    <div class="max-w">
+      <div class="stats-row">
+        ${[{n:'50,000+',l:'Happy Customers'},{n:'25+',l:'Ayurvedic Products'},{n:'100%',l:'Natural Ingredients'},{n:'5000+',l:'Years of Wisdom'}].map(s=>`
+          <div class="stat-item"><div class="stat-num">${s.n}</div><div class="stat-label">${s.l}</div></div>
+        `).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section section-white">
+    <div class="max-w">
+      <div class="sec-head">
+        <p class="sec-sub">What Customers Say</p>
+        <h2 class="sec-h2">Real People. Real Results.</h2>
+      </div>
+      <div class="testimonial-grid">
+        ${testimonials().map(t=>`
+          <div class="testi-card">
+            <div class="testi-stars">${'★'.repeat(t.rating)}</div>
+            <p class="testi-text">"${t.text}"</p>
+            <div class="testi-footer">
+              <div class="testi-avatar">${t.name[0]}</div>
+              <div class="testi-meta">
+                <strong>${t.name}</strong>
+                <span>${t.loc}</span>
+                <div class="testi-verified">✓ Verified Purchase – ${t.product}</div>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- MEDIA COVERAGE -->
+  <section class="section" id="media">
+    <div class="max-w">
+      <div class="sec-head">
+        <p class="sec-sub">As Featured In</p>
+        <h2 class="sec-h2">Media Coverage</h2>
+      </div>
+      <div class="media-logos">
+        ${['Ayurveda Today','India Business Review','Health & Wellness','Natural Living','Organic India Magazine','Fit India'].map(m=>`<div class="media-logo">${m}</div>`).join('')}
+      </div>
+      <div style="max-width:700px;margin:40px auto 0;text-align:center">
+        <p style="font-size:14px;color:var(--text-light);line-height:1.8">
+          LIVVRA has been featured across leading health, wellness and lifestyle publications for its commitment to authentic Ayurvedic formulations and transparent quality standards.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-white">
+    <div class="max-w">
+      <div class="sec-head">
+        <p class="sec-sub">Got Questions?</p>
+        <h2 class="sec-h2">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        ${homeFaqs().map((f,i)=>`
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">${f.q} <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            <div class="faq-a"><p>${f.a}</p></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section" style="background:var(--green-dark)">
+    <div class="newsletter-wrap">
+      <p class="sec-sub sec-sub-light">Stay Connected</p>
+      <h2 class="sec-h2 sec-h2-light" style="color:#fff">Get Wellness Tips & Offers</h2>
+      <p style="color:rgba(255,255,255,.7);font-size:14px;margin-top:10px">Subscribe for Ayurvedic wellness tips, exclusive offers and new product launches.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Enter your email address" id="nlEmail">
+        <button onclick="subscribeNL()">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section section-white" id="about">
+    <div class="max-w" style="display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center">
+      <div>
+        <p class="sec-sub" style="text-align:left">Our Story</p>
+        <h2 class="sec-h2" style="text-align:left;margin-bottom:16px">DR TRIDOSHA HERBOTECH<br>PRIVATE LIMITED</h2>
+        <p style="font-size:14px;color:var(--text-light);line-height:1.8;margin-bottom:16px">
+          Founded with a vision to make authentic Ayurvedic wellness accessible to every Indian household, LIVVRA is crafted by DR TRIDOSHA HERBOTECH PRIVATE LIMITED – a GMP-certified Ayurvedic manufacturer based in Bathinda, Punjab.
+        </p>
+        <p style="font-size:14px;color:var(--text-light);line-height:1.8;margin-bottom:24px">
+          Every product carries the legacy of 5000 years of Ayurvedic wisdom, blended with modern quality standards and FSSAI certification.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text-light)">
+          <p>📍 20062 C, Street No. 4, Jujhar Nagar, Bathinda, Punjab – 151001</p>
+          <p>📞 +91 8958489684</p>
+          <p>🏢 CIN: U21003PB2025PTC066121</p>
+          <p>🧾 GST: 03AAMCD1391C1Z1</p>
+          <p>🔰 FSSAI Lic. No. 22126646000350</p>
+        </div>
+      </div>
+      <div style="background:var(--cream2);border-radius:18px;padding:40px;text-align:center">
+        <div style="font-size:80px;margin-bottom:16px">🌿</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:22px;color:var(--green-dark);margin-bottom:12px">Live Better. Live Strong.</h3>
+        <p style="font-size:13px;color:var(--text-light);line-height:1.7">Our mission is simple – to help every Indian family harness the power of Ayurveda for a healthier, more vibrant life.</p>
+      </div>
+    </div>
+  </section>
+
+  ${renderFooter()}
+  `;
+  startHeroSlider();
+}
+
+function heroSlides(){
+  return [
+    {bg:'https://images.unsplash.com/photo-1611080626919-7cf5a9dbab12?w=1200&q=80',tag:'Pure Ayurvedic Wellness',h1:'Golden <em>Purity.</em><br>Timeless <em>Tradition.</em>',p:'Experience 5000 years of Ayurvedic wisdom in every drop. 100% natural, FSSAI certified products crafted for modern India.',cta:'Shop Bestsellers',link:'products',productImg:'/assets/p-dybfuel.webp'},
+    {bg:'https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=1200&q=80',tag:'Blood Sugar Support',h1:'Dy-B-Fuel <em>Ras</em><br>18 Ayurvedic Herbs',p:'Powerful liquid Ras format with Paneer Phool & 17 more herbs. Natural support for healthy blood sugar levels.',cta:'Shop Dy-B-Fuel',link:'product/livvra-dy-b-fuel-ras',productImg:'/assets/p-dybfuel.webp'},
+    {bg:'https://images.unsplash.com/photo-1612817288484-6f916006741a?w=1200&q=80',tag:'Skin Brightening',h1:'Kumkumadi <em>Beauty</em><br>Oil with Kesar',p:'Pure saffron and rare Ayurvedic herbs for glowing, brightened skin. Your secret to natural radiance.',cta:'Shop Skin Care',link:'products',productImg:''},
+    {bg:'https://images.unsplash.com/photo-1579722820923-c26d0c2e4ba5?w=1200&q=80',tag:'Clean Protein',h1:'25g Protein<br><em>Per Scoop</em>',p:'Next-generation fermented yeast protein. 100% dairy-free, 0g added sugar. Banned Substance Free.',cta:'Shop Protein',link:'products',productImg:''},
+  ];
+}
+
+function testimonials(){
+  return [
+    {name:'Rajesh Sharma',loc:'Delhi',product:'Dy-B-Fuel Ras',rating:5,text:'My blood sugar levels have improved significantly after 6 weeks of using Dy-B-Fuel Ras. The taste is good and packaging is premium. Highly recommended!'},
+    {name:'Priya Gupta',loc:'Mumbai',product:'Kumkumadi Beauty Oil',rating:5,text:'This face oil is magical! I started seeing a difference in just 10 days. My skin is glowing and the dark spots have visibly reduced. Worth every rupee.'},
+    {name:'Suresh Kumar',loc:'Bangalore',product:'Gold Shilajit Resin',rating:5,text:'The Gold Shilajit Resin is absolutely top quality. My energy levels are up, gym performance has improved. The 75% Fulvic Acid is real – you can feel the difference.'},
+    {name:'Anita Patel',loc:'Ahmedabad',product:'Nabhyam Amrit Oil',rating:4,text:'Started using Nabhyam Amrit Oil 3 weeks ago. Sleep quality has improved considerably and I feel more relaxed. Great concept backed by traditional Ayurveda.'},
+    {name:'Vikram Singh',loc:'Chandigarh',product:'Yeast Protein',rating:5,text:'Finally a protein supplement that works without any bloating! The chocolate flavour is great and I love that it\'s 100% dairy-free. My gym performance has doubled.'},
+    {name:'Meera Joshi',loc:'Pune',product:'Wincardio Juice',rating:5,text:'My father has been using Wincardio Juice for 2 months. His doctor noticed improvement in his cardiovascular markers. Very happy with the results and quality.'},
+  ];
+}
+
+function homeFaqs(){
+  return [
+    {q:'Are LIVVRA products safe to use?',a:'Yes, all LIVVRA products are 100% natural, FSSAI certified and GMP manufactured. They undergo rigorous quality testing before packaging.'},
+    {q:'How long does delivery take?',a:'We deliver across India in 3-5 business days. Free shipping on orders above ₹500. COD available at all locations.'},
+    {q:'Can I take multiple LIVVRA products together?',a:'Most products can be combined safely. However, we recommend consulting your healthcare provider, especially if you are on prescription medication.'},
+    {q:'What is your return policy?',a:'30-day hassle-free return policy. If you are not satisfied with your product, we will arrange a full refund or replacement.'},
+    {q:'Are your products Ayurveda approved?',a:'Yes, our products are manufactured under strict GMP conditions and are FSSAI certified. We follow authentic Ayurvedic formulations.'},
+    {q:'How can I track my order?',a:'Once your order is dispatched, you will receive a tracking link via SMS and email. You can also contact us on WhatsApp at 8958489684.'},
+  ];
+}
+
+function homeFilterProducts(cat, btn){
+  document.querySelectorAll('#homeCatTabs .cat-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = cat==='All' ? PRODUCTS.slice(0,8) : PRODUCTS.filter(p=>p.category===cat).slice(0,8);
+  document.getElementById('homeProductGrid').innerHTML = renderProductCards(filtered.length ? filtered : PRODUCTS.slice(0,4));
+}
+
+function startHeroSlider(){
+  heroIdx = 0;
+  heroTimer = setInterval(()=>heroNav(1), 5000);
+}
+
+function heroNav(dir){
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  if(!slides.length) return;
+  slides[heroIdx].classList.remove('active');
+  dots[heroIdx].classList.remove('active');
+  heroIdx = (heroIdx + dir + slides.length) % slides.length;
+  slides[heroIdx].classList.add('active');
+  dots[heroIdx].classList.add('active');
+}
+
+function heroGo(idx){
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  slides[heroIdx].classList.remove('active');
+  dots[heroIdx].classList.remove('active');
+  heroIdx = idx;
+  slides[heroIdx].classList.add('active');
+  dots[heroIdx].classList.add('active');
+}
+
+function toggleFaq(el){
+  el.classList.toggle('open');
+}
+
+function subscribeNL(){
+  const email = document.getElementById('nlEmail').value;
+  if(email) { showToast('🎉 Subscribed! Thank you.'); document.getElementById('nlEmail').value=''; }
+}
+
+/* ─────────────────────────────────────────────
+   PRODUCTS PAGE
+───────────────────────────────────────────── */
+function renderProducts(){
+  let filtered = [...PRODUCTS];
+  document.getElementById('app').innerHTML = `
+  <div class="page-header">
+    <p class="breadcrumb"><a href="#" onclick="navigate('home');return false">Home</a> / All Products</p>
+    <h1>Our Products</h1>
+    <p>Authentic Ayurvedic wellness crafted for modern India</p>
+  </div>
+  <div class="products-layout">
+    <aside class="sidebar">
+      <h3>Filters</h3>
+      <div class="filter-section">
+        <h4>Category</h4>
+        ${['All','Wellness Tonics','Skin Care','Supplements','Protein'].map(c=>`
+          <div class="filter-option">
+            <input type="checkbox" id="cat_${c}" ${c==='All'?'checked':''} onchange="applyFilters()">
+            <label for="cat_${c}">${c} (${c==='All'?PRODUCTS.length:PRODUCTS.filter(p=>p.category===c).length})</label>
+          </div>
+        `).join('')}
+      </div>
+      <div class="filter-section">
+        <h4>Price Range</h4>
+        <div class="price-range">
+          <input type="range" min="0" max="7000" value="7000" id="priceRange" oninput="document.getElementById('maxPrice').textContent='₹'+this.value;applyFilters()">
+          <div class="price-vals"><span>₹0</span><span id="maxPrice">₹7000</span></div>
+        </div>
+      </div>
+      <div class="filter-section">
+        <h4>Product Type</h4>
+        ${['Bestseller','New Arrival','Combo Pack','On Sale'].map(t=>`
+          <div class="filter-option">
+            <input type="checkbox" id="tag_${t}" onchange="applyFilters()">
+            <label for="tag_${t}">${t}</label>
+          </div>
+        `).join('')}
+      </div>
+      <button class="filter-clear" onclick="clearFilters()">Clear All Filters</button>
+    </aside>
+    <div>
+      <div class="products-main-header">
+        <p class="results-count" id="resultsCount">${PRODUCTS.length} Products</p>
+        <select class="sort-select" onchange="applySortChange(this.value)">
+          <option value="default">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Best Rated</option>
+          <option value="discount">Best Discount</option>
+        </select>
+      </div>
+      <div class="collection-grid" id="collectionGrid">
+        ${renderProductCards(PRODUCTS)}
+      </div>
+    </div>
+  </div>
+  ${renderFooter()}
+  `;
+}
+
+function filterCategory(cat){
+  document.querySelectorAll('.sidebar input[type=checkbox]').forEach(cb=>{ cb.checked = cb.id==='cat_All' || cb.id==='cat_'+cat; });
+  applyFilters();
+}
+
+function applyFilters(){
+  const priceMax = parseInt(document.getElementById('priceRange')?.value||7000);
+  const catAll = document.getElementById('cat_All')?.checked;
+  const selectedCats = catAll ? null : ['Wellness Tonics','Skin Care','Supplements','Protein'].filter(c=>document.getElementById('cat_'+c)?.checked);
+  let filtered = PRODUCTS.filter(p=>{
+    if(p.price > priceMax) return false;
+    if(!catAll && selectedCats && selectedCats.length && !selectedCats.includes(p.category)) return false;
+    return true;
   });
-});
-// FAQ
-document.querySelectorAll('.faq-item .faq-q').forEach(q => {
-  q.addEventListener('click', () => {
-    const item = q.parentElement;
-    const wasOpen = item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-    if (!wasOpen) item.classList.add('open');
-  });
-});
+  filtered = applySort(filtered, activeSort);
+  document.getElementById('collectionGrid').innerHTML = renderProductCards(filtered);
+  document.getElementById('resultsCount').textContent = filtered.length + ' Products';
+}
+
+function clearFilters(){
+  document.getElementById('cat_All').checked = true;
+  ['Wellness Tonics','Skin Care','Supplements','Protein'].forEach(c=>{ const el=document.getElementById('cat_'+c); if(el) el.checked=false; });
+  document.getElementById('priceRange').value = 7000;
+  document.getElementById('maxPrice').textContent = '₹7000';
+  activeSort = 'default';
+  applyFilters();
+}
+
+function applySortChange(val){ activeSort = val; applyFilters(); }
+
+function applySort(arr, sort){
+  if(sort==='price-asc') return [...arr].sort((a,b)=>a.price-b.price);
+  if(sort==='price-desc') return [...arr].sort((a,b)=>b.price-a.price);
+  if(sort==='rating') return [...arr].sort((a,b)=>b.rating-a.rating);
+  if(sort==='discount') return [...arr].sort((a,b)=>(b.mrp-b.price)-(a.mrp-a.price));
+  return arr;
+}
+
+/* ─────────────────────────────────────────────
+   PRODUCT CARDS
+───────────────────────────────────────────── */
+function renderProductCards(products){
+  if(!products.length) return '<p style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-light)">No products found.</p>';
+  return products.map(p=>{
+    const off = Math.round((1-p.price/p.mrp)*100);
+    const badgeHtml = p.badge==='COMBO'?`<div class="badge-combo">${p.badge}</div>`:
+                      p.badge==='NEW'?`<div class="badge-new">${p.badge}</div>`:
+                      `<div class="badge-sale">${p.badge||off+'% OFF'}</div>`;
+    return `
+    <div class="product-card" data-name="${p.name.toLowerCase()} ${p.subtitle.toLowerCase()}" onclick="navigate('product/${p.handle}')">
+      <div class="pc-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="pc-img-placeholder" style="display:none">${p.emoji}</div>
+        ${badgeHtml}
+        <div class="badge-variant">${p.size}</div>
+        <div class="pc-quick-view">Quick View</div>
+      </div>
+      <div class="pc-info">
+        <div class="star-row"><span class="stars">${'★'.repeat(Math.floor(p.rating))}</span><span class="rev-count">(${p.reviews})</span></div>
+        <div class="pc-name">${p.name}</div>
+        <div class="price-row">
+          <span class="price-offer">₹${p.price.toLocaleString('en-IN')}</span>
+          <span class="price-mrp">₹${p.mrp.toLocaleString('en-IN')}</span>
+          <span class="price-off">${off}% OFF</span>
+        </div>
+        <button class="btn-atc" onclick="event.stopPropagation();addToCart('${p.handle}')">Add to Cart</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ─────────────────────────────────────────────
+   PRODUCT DETAIL PAGE
+───────────────────────────────────────────── */
+function renderProductDetail(handle){
+  const p = PRODUCTS.find(x=>x.handle===handle);
+  if(!p){ navigate('products'); return; }
+  currentProduct = p;
+  currentQty = 1;
+  pdpImgIdx = 0;
+  const off = Math.round((1-p.price/p.mrp)*100);
+  const savings = p.mrp - p.price;
+  // Related products
+  const related = PRODUCTS.filter(x=>x.handle!==handle&&x.category===p.category).slice(0,4);
+  document.getElementById('app').innerHTML = `
+  <div class="page-header" style="padding:24px 24px 20px">
+    <p class="breadcrumb"><a href="#" onclick="navigate('home');return false">Home</a> / <a href="#" onclick="navigate('products');return false">Products</a> / ${p.name}</p>
+  </div>
+  <div class="pdp-wrap">
+    <!-- Gallery -->
+    <div class="pdp-gallery">
+      <div class="pdp-main-img" id="pdpMainImg" onclick="toggleZoom(this)">
+        <img id="pdpMainImgEl" src="${p.imgs[0]||p.img}" alt="${p.name}" onerror="this.style.display='none'">
+        ${!p.imgs.length ? `<div style="font-size:120px;display:flex;align-items:center;justify-content:center;width:100%;height:100%">${p.emoji}</div>` : ''}
+      </div>
+      <div class="pdp-thumbs" id="pdpThumbs">
+        ${p.imgs.map((img,i)=>`
+          <div class="pdp-thumb ${i===0?'active':''}" onclick="pdpSetImg('${img}',${i})">
+            <img src="${img}" alt="${p.name} ${i+1}" onerror="this.textContent='${p.emoji}'">
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <!-- Info -->
+    <div class="pdp-info">
+      <div class="pdp-badge-row">
+        <span class="pdp-badge pdp-badge-green">✓ FSSAI Certified</span>
+        <span class="pdp-badge pdp-badge-gold">100% Natural</span>
+        <span class="pdp-badge pdp-badge-red">${off}% OFF</span>
+        ${p.badge==='BESTSELLER'?'<span class="pdp-badge" style="background:#F5A623;color:#333">🏆 Bestseller</span>':''}
+      </div>
+      <h1 class="pdp-title">${p.name}<br><small style="font-size:16px;font-weight:400;color:var(--text-light)">${p.subtitle}</small></h1>
+      <div class="pdp-star-row">
+        <span class="stars" style="font-size:18px">${'★'.repeat(Math.floor(p.rating))}</span>
+        <span>${p.rating} out of 5 (${p.reviews} reviews)</span>
+      </div>
+      <div class="pdp-price-block">
+        <div class="pdp-price-main">₹${p.price.toLocaleString('en-IN')}</div>
+        <div class="pdp-price-sub">
+          <span class="pdp-mrp">MRP ₹${p.mrp.toLocaleString('en-IN')}</span>
+          <span class="pdp-off">${off}% OFF</span>
+        </div>
+        <p class="pdp-savings">🎉 You save ₹${savings.toLocaleString('en-IN')}</p>
+      </div>
+      <p class="pdp-short-desc">${p.short}</p>
+      <div class="qty-row">
+        <label>Quantity:</label>
+        <div class="qty-ctrl">
+          <button onclick="pdpQty(-1)">−</button>
+          <input type="number" id="pdpQtyInput" value="1" min="1" max="10" readonly>
+          <button onclick="pdpQty(1)">+</button>
+        </div>
+        <span style="font-size:13px;color:var(--green);font-weight:600">${p.size}</span>
+      </div>
+      <div class="pdp-atc-row">
+        <button class="btn-pdp-atc" onclick="addToCart('${p.handle}',currentQty)">
+          🛒 Add to Cart
+        </button>
+        <a class="btn-pdp-wa" href="https://wa.me/918958489684?text=Hi%20LIVVRA!%20I'm%20interested%20in%20${encodeURIComponent(p.name)}%20(${p.size}).%20Price%20₹${p.price}" target="_blank" title="WhatsApp">
+          <svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="fill:var(--green-dark)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+      <div class="trust-badges">
+        <div class="trust-badge"><span>🚚</span><p>Free Ship ₹500+</p></div>
+        <div class="trust-badge"><span>💳</span><p>Secure Payment</p></div>
+        <div class="trust-badge"><span>↩️</span><p>30-Day Return</p></div>
+        <div class="trust-badge"><span>🏭</span><p>GMP Certified</p></div>
+      </div>
+      <!-- TABS -->
+      <div class="pdp-tabs">
+        ${['Description','Benefits','Ingredients','How to Use','FAQs'].map((t,i)=>`<button class="pdp-tab-btn ${i===0?'active':''}" onclick="pdpTab(this,'pdp-panel-${i}')">${t}</button>`).join('')}
+      </div>
+      <div id="pdp-panel-0" class="pdp-tab-panel active">${p.desc}<br><p style="margin-top:12px;font-size:13px;color:var(--text-light)">SKU: ${p.sku} | Size: ${p.size} | Vendor: Livvra</p></div>
+      <div id="pdp-panel-1" class="pdp-tab-panel"><ul>${p.benefits.map(b=>`<li>${b}</li>`).join('')}</ul></div>
+      <div id="pdp-panel-2" class="pdp-tab-panel"><ul>${p.ingredients.map(i=>`<li><strong>${i.n}</strong> – ${i.d}</li>`).join('')}</ul></div>
+      <div id="pdp-panel-3" class="pdp-tab-panel"><ol style="padding-left:20px">${p.howto.map(h=>`<li style="margin-bottom:8px">${h}</li>`).join('')}</ol></div>
+      <div id="pdp-panel-4" class="pdp-tab-panel">
+        ${p.faqs.map(f=>`<div class="pdp-faq-item" onclick="this.classList.toggle('open')"><div class="pdp-faq-q">${f.q}<svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div><div class="pdp-faq-a"><p>${f.a}</p></div></div>`).join('')}
+      </div>
+    </div>
+  </div>
+  ${related.length ? `
+  <section class="section section-white">
+    <div class="max-w">
+      <div class="sec-head"><p class="sec-sub">Related</p><h2 class="sec-h2">You May Also Like</h2></div>
+      <div class="product-grid" style="grid-template-columns:repeat(4,1fr)">${renderProductCards(related)}</div>
+    </div>
+  </section>` : ''}
+  ${renderFooter()}
+  `;
+  // Setup sticky ATC
+  document.getElementById('stickyAtcName').textContent = p.name;
+  document.getElementById('stickyAtcPrice').textContent = '₹'+p.price.toLocaleString('en-IN');
+  const observer = new IntersectionObserver(entries=>{
+    const stickyAtc = document.getElementById('stickyAtc');
+    if(stickyAtc) stickyAtc.classList.toggle('visible', !entries[0].isIntersecting);
+  }, {threshold:0.1});
+  const atcBtn = document.querySelector('.btn-pdp-atc');
+  if(atcBtn) observer.observe(atcBtn);
+}
+
+function pdpSetImg(src, idx){
+  document.getElementById('pdpMainImgEl').src = src;
+  pdpImgIdx = idx;
+  document.querySelectorAll('.pdp-thumb').forEach((t,i)=>t.classList.toggle('active',i===idx));
+}
+
+function pdpQty(delta){
+  currentQty = Math.max(1, Math.min(10, currentQty + delta));
+  document.getElementById('pdpQtyInput').value = currentQty;
+}
+
+function pdpTab(btn, panelId){
+  document.querySelectorAll('.pdp-tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.pdp-tab-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId)?.classList.add('active');
+}
+
+function toggleZoom(el){ el.classList.toggle('zoomed'); }
+function stickyAddToCart(){ if(currentProduct) addToCart(currentProduct.handle, currentQty); }
+
+/* ─────────────────────────────────────────────
+   CHECKOUT PAGE
+───────────────────────────────────────────── */
+function renderCheckout(){
+  closeCart();
+  if(cart.length === 0){ navigate('products'); return; }
+  const subtotal = getCartTotal();
+  const shipping = subtotal >= 500 ? 0 : 80;
+  const total = subtotal + shipping;
+  document.getElementById('app').innerHTML = `
+  <div class="page-header">
+    <p class="breadcrumb"><a href="#" onclick="navigate('home');return false">Home</a> / Checkout</p>
+    <h1>Secure Checkout</h1>
+  </div>
+  <div class="checkout-wrap">
+    <div class="checkout-form-section">
+      <h2>Shipping Details</h2>
+      <div class="form-row">
+        <div class="form-group"><label>First Name *</label><input type="text" id="fname" placeholder="Rahul" required></div>
+        <div class="form-group"><label>Last Name *</label><input type="text" id="lname" placeholder="Sharma" required></div>
+      </div>
+      <div class="form-group"><label>Email Address *</label><input type="email" id="email" placeholder="rahul@example.com" required></div>
+      <div class="form-group"><label>Phone Number *</label><input type="tel" id="phone" placeholder="+91 9999999999" required></div>
+      <div class="form-group"><label>Address *</label><input type="text" id="addr" placeholder="House / Flat / Street" required></div>
+      <div class="form-row">
+        <div class="form-group"><label>City *</label><input type="text" id="city" placeholder="New Delhi" required></div>
+        <div class="form-group"><label>State *</label>
+          <select id="state">
+            ${['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'].map(s=>`<option>${s}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Pincode *</label><input type="text" id="pincode" placeholder="110001" maxlength="6" required></div>
+      <div class="form-group"><label>Order Notes (Optional)</label><input type="text" id="notes" placeholder="Any special instructions?"></div>
+      <div style="margin-top:8px;padding:16px;background:var(--cream2);border-radius:8px;font-size:13px;color:var(--text-light)">
+        🔒 Your personal information is encrypted and secure. We never share your data.
+      </div>
+    </div>
+    <div class="checkout-summary">
+      <h3>Order Summary</h3>
+      ${cart.map(item=>`
+        <div class="co-item">
+          <img class="co-img" src="${item.img}" alt="${item.name}" onerror="this.style.background='var(--cream2)';this.src=''">
+          <div style="flex:1">
+            <div class="co-name">${item.name} <span style="color:var(--text-light);font-weight:400">× ${item.qty}</span></div>
+          </div>
+          <div class="co-price">₹${(item.price*item.qty).toLocaleString('en-IN')}</div>
+        </div>
+      `).join('')}
+      <div class="co-totals">
+        <div class="co-row"><span>Subtotal</span><span>₹${subtotal.toLocaleString('en-IN')}</span></div>
+        <div class="co-row"><span>Shipping</span><span>${shipping===0?'<span style="color:var(--green);font-weight:600">FREE</span>':'₹'+shipping}</span></div>
+        <div class="co-row"><span>Tax (incl.)</span><span>Included</span></div>
+        <div class="co-total-row"><span>Total</span><strong>₹${total.toLocaleString('en-IN')}</strong></div>
+      </div>
+      <button class="btn-pay" onclick="initiatePayment()">
+        🔒 Pay ₹${total.toLocaleString('en-IN')} Securely
+      </button>
+      <p class="secure-note">
+        <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        SSL Encrypted | Powered by Cashfree
+      </p>
+      <div style="display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span style="font-size:11px;background:var(--cream2);padding:3px 8px;border-radius:4px;border:1px solid var(--border)">UPI</span>
+        <span style="font-size:11px;background:var(--cream2);padding:3px 8px;border-radius:4px;border:1px solid var(--border)">Cards</span>
+        <span style="font-size:11px;background:var(--cream2);padding:3px 8px;border-radius:4px;border:1px solid var(--border)">NetBanking</span>
+        <span style="font-size:11px;background:var(--cream2);padding:3px 8px;border-radius:4px;border:1px solid var(--border)">COD</span>
+        <span style="font-size:11px;background:var(--cream2);padding:3px 8px;border-radius:4px;border:1px solid var(--border)">EMI</span>
+      </div>
+    </div>
+  </div>
+  ${renderFooter()}
+  `;
+}
+
+// Sanitize string for safe DOM injection
+function sanitizeText(str){ return String(str||'').replace(/[<>"'&]/g, c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[c])) }
+
+async function initiatePayment(){
+  const fname = document.getElementById('fname')?.value?.trim();
+  const lname = document.getElementById('lname')?.value?.trim();
+  const email = document.getElementById('email')?.value?.trim();
+  const phone = document.getElementById('phone')?.value?.trim();
+  const addr  = document.getElementById('addr')?.value?.trim();
+  const city  = document.getElementById('city')?.value?.trim();
+  const pin   = document.getElementById('pincode')?.value?.trim();
+  if(!fname||!email||!phone||!addr||!city||!pin){
+    showToast('⚠️ Please fill all required fields'); return;
+  }
+  const btn = document.querySelector('.btn-pay');
+  const origText = btn.textContent;
+  btn.textContent = 'Processing…'; btn.disabled = true;
+  try {
+    // Send cart ITEMS to server – server computes the authoritative total
+    const cartItems = cart.map(i=>({ handle: i.handle, qty: i.qty }));
+    const resp = await fetch('/api/cashfree/create-order', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ items: cartItems, name: fname+' '+lname, email, phone })
+    });
+    const data = await resp.json();
+    if(data.error){ showToast('❌ '+data.error); btn.textContent=origText; btn.disabled=false; return; }
+    // Launch Cashfree SDK
+    const cashfree = Cashfree({ mode: data.environment === 'production' ? 'production' : 'sandbox' });
+    cashfree.checkout({ paymentSessionId: data.payment_session_id, redirectTarget: '_self' });
+  } catch(e){
+    showToast('❌ Payment error: '+e.message);
+    btn.textContent = origText;
+    btn.disabled = false;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   ORDER SUCCESS
+───────────────────────────────────────────── */
+async function renderOrderSuccess(){
+  const params = new URLSearchParams(window.location.hash.split('?')[1]||'');
+  const rawOrderId = params.get('order_id') || '';
+  // Validate order_id format before using it (prevent XSS / IDOR probing)
+  const orderIdSafe = /^LIV-[0-9A-F]{16}$/.test(rawOrderId) ? sanitizeText(rawOrderId) : '';
+  // Show pending state while we verify
+  document.getElementById('app').innerHTML = `<div class="success-wrap"><p style="color:var(--text-light);margin-top:80px">⏳ Verifying your payment…</p></div>`;
+  let paid = false;
+  if(orderIdSafe) {
+    try {
+      const resp = await fetch('/api/cashfree/verify?order_id='+encodeURIComponent(rawOrderId));
+      const data = await resp.json();
+      paid = data.paid === true;
+    } catch(e) { paid = false; }
+  }
+  if(paid) { cart = []; saveCart(); updateCartUI(); }
+  document.getElementById('app').innerHTML = paid ? `
+  <div class="success-wrap">
+    <div class="success-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+    <h2>Order Placed Successfully!</h2>
+    <p>Thank you for your order. Order ID: <strong>${orderIdSafe}</strong><br>
+    You will receive a confirmation SMS/email shortly.<br>Expected delivery: 3-5 business days.</p>
+    <p style="margin-bottom:16px">For tracking &amp; support:<br>
+    <a href="https://wa.me/918958489684" target="_blank" style="color:var(--green);font-weight:600">💬 WhatsApp: 8958489684</a></p>
+    <a href="#" onclick="navigate('home');return false" class="btn-home-success">Continue Shopping</a>
+  </div>${renderFooter()}` : `
+  <div class="success-wrap">
+    <div class="success-icon" style="background:#E53E3E"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18" stroke="#fff" fill="none" stroke-width="2"/><line x1="6" y1="6" x2="18" y2="18" stroke="#fff" fill="none" stroke-width="2"/></svg></div>
+    <h2 style="color:#E53E3E">Payment Incomplete</h2>
+    <p>Your payment could not be verified. Your cart has been preserved.<br>
+    Please retry checkout or contact us on WhatsApp.</p>
+    <a href="https://wa.me/918958489684" target="_blank" class="btn-home-success" style="margin-bottom:12px">💬 Contact Support</a><br>
+    <a href="#" onclick="navigate('checkout');return false" style="font-size:14px;color:var(--green)">← Try Again</a>
+  </div>${renderFooter()}`;
+}
+
+/* ─────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────── */
+function renderFooter(){
+  return `
+  <footer class="footer">
+    <div class="max-w">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="/assets/logo.webp" alt="LIVVRA" style="height:44px;margin-bottom:12px" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <p class="tagline" style="display:block">🌿 LIVVRA</p>
+          <p style="font-family:'Dancing Script',cursive;font-size:15px;color:var(--gold);margin-bottom:8px">Live Better. Live Strong.</p>
+          <p>Authentic Ayurvedic wellness crafted by DR TRIDOSHA HERBOTECH PRIVATE LIMITED. FSSAI certified, GMP manufactured products for every Indian family.</p>
+          <div class="footer-social" style="margin-top:16px">
+            <a href="https://wa.me/918958489684" class="social-btn" target="_blank" title="WhatsApp">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="currentColor"/></svg>
+            </a>
+            <a href="tel:+918958489684" class="social-btn">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" fill="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="navigate('home');return false">Home</a></li>
+            <li><a href="#" onclick="navigate('products');return false">All Products</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#media">Media</a></li>
+            <li><a href="#" onclick="navigate('checkout');return false">Checkout</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Policies</h4>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Return Policy</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Disclaimer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <div class="footer-contact">
+            <a href="https://wa.me/918958489684" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              +91 8958489684
+            </a>
+            <a href="mailto:info@livvraindia.com">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              info@livvraindia.com
+            </a>
+            <a href="#">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              20062 C, Street No. 4, Jujhar Nagar,<br>Bathinda, Punjab – 151001
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="max-w">
+      <div class="footer-bottom">
+        <p>© 2025 DR TRIDOSHA HERBOTECH PVT. LTD. | LIVVRA™ | CIN: U21003PB2025PTC066121</p>
+        <div class="cert-badges">
+          <span class="cert-badge">GST: 03AAMCD1391C1Z1</span>
+          <span class="cert-badge">FSSAI: 22126646000350</span>
+          <span class="cert-badge">GMP Certified</span>
+          <span class="cert-badge">Made in India</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+  `;
+}
+
+// Init
+updateCartUI();
+router();
 </script>
 </body>
 </html>
