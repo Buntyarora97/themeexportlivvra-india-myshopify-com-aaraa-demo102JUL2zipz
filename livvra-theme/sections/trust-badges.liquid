@@ -1,116 +1,40 @@
-<section class="trust-section section-white">
-  <div class="container">
-    <div class="trust-grid stagger-children">
-      <div class="trust-item" data-animate="fade-up" data-delay="100">
-        <div class="trust-icon">
-          <svg viewBox="0 0 48 48" fill="none" width="44" height="44">
-            <circle cx="24" cy="24" r="22" fill="#e8f5ee" stroke="#0D4A2D" stroke-width="1.5"/>
-            <path d="M24 10l3.5 7.5 8 1.2-5.8 5.6 1.4 8L24 28.4 16.9 32.3l1.4-8L12.5 18.7l8-1.2L24 10z" fill="#0D4A2D"/>
-          </svg>
-        </div>
-        <div class="trust-text">
-          <h4>FSSAI Certified</h4>
-          <p>All products are FSSAI certified and safe for consumption</p>
-        </div>
-      </div>
-      <div class="trust-item" data-animate="fade-up" data-delay="200">
-        <div class="trust-icon">
-          <svg viewBox="0 0 48 48" fill="none" width="44" height="44">
-            <circle cx="24" cy="24" r="22" fill="#e8f5ee" stroke="#0D4A2D" stroke-width="1.5"/>
-            <path d="M16 24l6 6 10-12" stroke="#0D4A2D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div class="trust-text">
-          <h4>GMP Manufactured</h4>
-          <p>Good Manufacturing Practices ensure consistent quality</p>
-        </div>
-      </div>
-      <div class="trust-item" data-animate="fade-up" data-delay="300">
-        <div class="trust-icon">
-          <svg viewBox="0 0 48 48" fill="none" width="44" height="44">
-            <circle cx="24" cy="24" r="22" fill="#e8f5ee" stroke="#0D4A2D" stroke-width="1.5"/>
-            <path d="M24 12v8M24 28v8M12 24h8M28 24h8" stroke="#0D4A2D" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="24" cy="24" r="4" fill="#0D4A2D"/>
-          </svg>
-        </div>
-        <div class="trust-text">
-          <h4>100% Natural</h4>
-          <p>No artificial preservatives, colours or chemicals added</p>
-        </div>
-      </div>
-      <div class="trust-item" data-animate="fade-up" data-delay="400">
-        <div class="trust-icon">
-          <svg viewBox="0 0 48 48" fill="none" width="44" height="44">
-            <circle cx="24" cy="24" r="22" fill="#e8f5ee" stroke="#0D4A2D" stroke-width="1.5"/>
-            <rect x="14" y="18" width="20" height="16" rx="3" stroke="#0D4A2D" stroke-width="2"/>
-            <path d="M19 18v-3a5 5 0 0110 0v3" stroke="#0D4A2D" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="trust-text">
-          <h4>Secure Payments</h4>
-          <p>100% secure checkout with all major payment methods</p>
-        </div>
-      </div>
-      <div class="trust-item" data-animate="fade-up" data-delay="500">
-        <div class="trust-icon">
-          <svg viewBox="0 0 48 48" fill="none" width="44" height="44">
-            <circle cx="24" cy="24" r="22" fill="#e8f5ee" stroke="#0D4A2D" stroke-width="1.5"/>
-            <path d="M12 34l4-8h16l4 8" stroke="#0D4A2D" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="24" cy="22" r="6" stroke="#0D4A2D" stroke-width="2"/>
-          </svg>
-        </div>
-        <div class="trust-text">
-          <h4>Free Shipping</h4>
-          <p>Free delivery on all orders above ₹599 across India</p>
-        </div>
-      </div>
-      <div class="trust-item" data-animate="fade-up" data-delay="600">
-        <div class="trust-icon">
-          <svg viewBox="0 0 48 48" fill="none" width="44" height="44">
-            <circle cx="24" cy="24" r="22" fill="#e8f5ee" stroke="#0D4A2D" stroke-width="1.5"/>
-            <path d="M24 14v10l6 6" stroke="#0D4A2D" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="trust-text">
-          <h4>Fast Delivery</h4>
-          <p>3-5 business days delivery with real-time tracking</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <style>
-.trust-section { padding: 40px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
-.trust-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 20px;
+.trust-badges-strip {
+  background: #2D5A27;
+  padding: 14px 40px;
+  display: flex; justify-content: center; gap: 50px; flex-wrap: wrap;
 }
-.trust-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px 12px;
-  border-radius: 12px;
-  transition: background 0.2s;
-}
-.trust-item:hover { background: var(--green-light); }
-.trust-icon { flex-shrink: 0; }
-.trust-text h4 {
-  font-family: 'Poppins', sans-serif;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--green-dark);
-  margin: 0 0 4px;
-}
-.trust-text p {
-  font-size: 11px;
-  color: var(--text-secondary);
-  margin: 0;
-  line-height: 1.4;
-}
-@media (max-width: 1100px) { .trust-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 640px) { .trust-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 420px) { .trust-grid { grid-template-columns: 1fr; } }
+.trust-badge-item { display:flex; align-items:center; gap:10px; }
+.trust-badge-item svg { width:22px; height:22px; fill:#fff; flex-shrink:0; }
+.trust-badge-item span { color:#fff; font-size:13px; font-weight:500; white-space:nowrap; }
 </style>
+
+<div class="trust-badges-strip">
+  <div class="trust-badge-item">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+    <span>100% Natural Ingredients</span>
+  </div>
+  <div class="trust-badge-item">
+    <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+    <span>AYUSH Certified</span>
+  </div>
+  <div class="trust-badge-item">
+    <svg viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+    <span>Free Shipping ₹799+</span>
+  </div>
+  <div class="trust-badge-item">
+    <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+    <span>COD Available</span>
+  </div>
+  <div class="trust-badge-item">
+    <svg viewBox="0 0 24 24"><path d="M3 10h18M3 14h18M10 3L7 21M17 3l-3 18"/></svg>
+    <span>Lab Tested Purity</span>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Trust Badges",
+  "settings": []
+}
+{% endschema %}

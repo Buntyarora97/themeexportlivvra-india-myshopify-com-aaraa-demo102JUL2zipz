@@ -1,308 +1,123 @@
-<section class="testimonials-section section section-cream">
-  <div class="container">
-    <div class="section-header" data-animate="fade-up">
-      <span class="section-label">Customer Love</span>
-      <h2 class="section-title">What Our <span>Customers</span> Say</h2>
-      <div class="divider">
-        <div class="divider-line"></div>
-        <span class="divider-icon">💚</span>
-        <div class="divider-line"></div>
-      </div>
-      <p class="section-subtitle">Real reviews from real people who transformed their lives with LIVVRA Ayurveda</p>
+<style>
+.testimonials-livvra {
+  background: #F5EDD0; padding: 70px 40px;
+}
+.testimonials-livvra .t-section-head { text-align:center; margin-bottom:44px; }
+.testimonials-livvra .t-heading {
+  font-family:'Playfair Display',serif; font-size:36px; color:#1E3D1A; margin-bottom:5px;
+}
+.testimonials-livvra .t-sub {
+  font-size:13px; color:#888; letter-spacing:1px; text-transform:uppercase;
+}
+.testimonials-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
+  max-width:1100px; margin:0 auto;
+}
+.testimonial-card {
+  background:#fff; border-radius:14px; padding:26px;
+  box-shadow:0 2px 12px rgba(0,0,0,0.07); border:1px solid #E0D5BC; transition:.3s;
+}
+.testimonial-card:hover { transform:translateY(-4px); box-shadow:0 10px 30px rgba(0,0,0,0.12); }
+.t-stars { color:#F5A623; font-size:16px; margin-bottom:10px; }
+.t-quote-text {
+  font-size:14px; color:#444; line-height:1.75;
+  font-style:italic; margin-bottom:20px;
+  padding-left:14px; border-left:3px solid #2D5A27;
+}
+.t-author-row { display:flex; align-items:center; gap:12px; }
+.t-avatar { width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid #E0D5BC; }
+.t-author-name { font-size:14px; font-weight:700; color:#1E3D1A; }
+.t-author-verified { font-size:11px; color:#25a244; font-weight:500; }
+.t-product-tag {
+  display:inline-block; background:#F0F7F2; color:#2D5A27;
+  font-size:10px; padding:2px 8px; border-radius:10px;
+  border:1px solid #C8E0C0; margin-top:4px; font-weight:600;
+}
+</style>
 
-      <!-- Rating Overview -->
-      <div class="rating-overview" data-animate="fade-up">
-        <div class="rating-big">
-          <span class="rating-num">4.9</span>
+<section class="testimonials-livvra">
+  <div class="t-section-head">
+    <h2 class="t-heading">Customer Love</h2>
+    <p class="t-sub">What Our LIVVRA Family Says</p>
+  </div>
+  <div class="testimonials-grid">
+
+    {% for block in section.blocks %}
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote-text">{{ block.settings.quote }}</p>
+        <div class="t-author-row">
+          {% if block.settings.avatar != blank %}
+            <img class="t-avatar" src="{{ block.settings.avatar | img_url: '100x' }}" alt="{{ block.settings.name }}">
+          {% else %}
+            <img class="t-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="{{ block.settings.name }}">
+          {% endif %}
           <div>
-            <div class="stars-big">★★★★★</div>
-            <span class="rating-total">Based on 3,400+ Reviews</span>
+            <div class="t-author-name">{{ block.settings.name }}</div>
+            <div class="t-author-verified">✓ Verified Buyer — {{ block.settings.location }}</div>
+            {% if block.settings.product != blank %}<div class="t-product-tag">{{ block.settings.product }}</div>{% endif %}
           </div>
         </div>
-        <div class="rating-bars">
-          <div class="rating-bar-row"><span>5★</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><span>82%</span></div>
-          <div class="rating-bar-row"><span>4★</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div><span>12%</span></div>
-          <div class="rating-bar-row"><span>3★</span><div class="bar-track"><div class="bar-fill" style="width:4%"></div></div><span>4%</span></div>
-          <div class="rating-bar-row"><span>2★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span>1%</span></div>
-          <div class="rating-bar-row"><span>1★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span>1%</span></div>
+      </div>
+    {% else %}
+    <!-- Default testimonials -->
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote-text">"Kumkumadi Oil ne meri skin transform kar di! 3 weeks mein glow aa gaya. Best Ayurvedic product ever! Main isko regularly use karti hoon."</p>
+      <div class="t-author-row">
+        <img class="t-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Priya">
+        <div>
+          <div class="t-author-name">Priya Sharma</div>
+          <div class="t-author-verified">✓ Verified Buyer — Mumbai</div>
+          <div class="t-product-tag">Kumkumadi Beauty Oil</div>
         </div>
       </div>
     </div>
-
-    <!-- Reviews Slider -->
-    <div class="reviews-slider-wrap" data-animate="fade-up">
-      <div class="reviews-slider" id="reviewsSlider">
-
-        <div class="review-card">
-          <div class="review-header">
-            <div class="reviewer-avatar">P</div>
-            <div class="reviewer-info">
-              <h4 class="reviewer-name">Priya Sharma</h4>
-              <p class="reviewer-loc">📍 Delhi, India</p>
-              <div class="review-stars">★★★★★</div>
-            </div>
-            <div class="review-verified">✓ Verified Buyer</div>
-          </div>
-          <div class="review-product-tag">Kumkumadi Beauty Oil</div>
-          <p class="review-text">"I've tried so many skincare products but nothing worked like LIVVRA Kumkumadi Oil. Within just 2 weeks, my dark spots started fading and my skin became visibly brighter. Absolutely love the texture — lightweight and absorbs quickly. This is now my non-negotiable skincare step!"</p>
-          <div class="review-footer">
-            <span class="review-date">3 days ago</span>
-            <button class="review-helpful">👍 Helpful (24)</button>
-          </div>
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote-text">"Gold Shilajit Resin is life-changing! Energy levels bahut badh gayi hain, har subah fresh feel hota hai. Pure quality — taste se hi pata chalta hai."</p>
+      <div class="t-author-row">
+        <img class="t-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Rahul">
+        <div>
+          <div class="t-author-name">Rahul Verma</div>
+          <div class="t-author-verified">✓ Verified Buyer — Delhi NCR</div>
+          <div class="t-product-tag">Gold Shilajit Resin</div>
         </div>
-
-        <div class="review-card">
-          <div class="review-header">
-            <div class="reviewer-avatar" style="background: #1a3060;">R</div>
-            <div class="reviewer-info">
-              <h4 class="reviewer-name">Rahul Verma</h4>
-              <p class="reviewer-loc">📍 Mumbai, India</p>
-              <div class="review-stars">★★★★★</div>
-            </div>
-            <div class="review-verified">✓ Verified Buyer</div>
-          </div>
-          <div class="review-product-tag">Gold Shilajit Resin</div>
-          <p class="review-text">"As a gym enthusiast, I was skeptical about Ayurvedic supplements. But LIVVRA Gold Shilajit is something else! After 30 days, my energy levels are through the roof. I recover faster after workouts and my focus during the day has improved dramatically. The 75% Fulvic Acid makes a real difference!"</p>
-          <div class="review-footer">
-            <span class="review-date">1 week ago</span>
-            <button class="review-helpful">👍 Helpful (38)</button>
-          </div>
-        </div>
-
-        <div class="review-card">
-          <div class="review-header">
-            <div class="reviewer-avatar" style="background: #c9a84c; color: #000;">A</div>
-            <div class="reviewer-info">
-              <h4 class="reviewer-name">Anjali Singh</h4>
-              <p class="reviewer-loc">📍 Bangalore, India</p>
-              <div class="review-stars">★★★★★</div>
-            </div>
-            <div class="review-verified">✓ Verified Buyer</div>
-          </div>
-          <div class="review-product-tag">Yeast Protein - Chocolate</div>
-          <p class="review-text">"Best protein powder I've ever had! No bloating, no gas — something I always struggled with whey. The chocolate flavor tastes amazing. I've been using it for 2 months and my recovery time has significantly improved. The fact that it's dairy-free and has adaptogens makes it perfect for my vegan lifestyle!"</p>
-          <div class="review-footer">
-            <span class="review-date">2 weeks ago</span>
-            <button class="review-helpful">👍 Helpful (51)</button>
-          </div>
-        </div>
-
-        <div class="review-card">
-          <div class="review-header">
-            <div class="reviewer-avatar" style="background: #2d6b2d;">S</div>
-            <div class="reviewer-info">
-              <h4 class="reviewer-name">Suresh Kumar</h4>
-              <p class="reviewer-loc">📍 Chennai, India</p>
-              <div class="review-stars">★★★★★</div>
-            </div>
-            <div class="review-verified">✓ Verified Buyer</div>
-          </div>
-          <div class="review-product-tag">Dy-B-Fuel Ras</div>
-          <p class="review-text">"My father has been using Dy-B-Fuel Ras for 60 days now. His blood sugar levels have stabilized significantly! The doctor was surprised at the improvement. We started with 2 bottles and just ordered the combo pack. Very grateful to LIVVRA for this authentic Ayurvedic product. Thank you!"</p>
-          <div class="review-footer">
-            <span class="review-date">3 weeks ago</span>
-            <button class="review-helpful">👍 Helpful (67)</button>
-          </div>
-        </div>
-
-        <div class="review-card">
-          <div class="review-header">
-            <div class="reviewer-avatar" style="background: #6b1a2d;">N</div>
-            <div class="reviewer-info">
-              <h4 class="reviewer-name">Neha Patel</h4>
-              <p class="reviewer-loc">📍 Ahmedabad, India</p>
-              <div class="review-stars">★★★★★</div>
-            </div>
-            <div class="review-verified">✓ Verified Buyer</div>
-          </div>
-          <div class="review-product-tag">Nabhyam Amrit Oil</div>
-          <p class="review-text">"I was completely unaware of navel therapy before LIVVRA. Started using Nabhyam Amrit Oil 3 weeks ago and the improvement in my sleep quality is remarkable! I fall asleep faster and wake up feeling more refreshed. My digestion has also improved. Highly recommend for anyone with sleep or gut issues!"</p>
-          <div class="review-footer">
-            <span class="review-date">1 month ago</span>
-            <button class="review-helpful">👍 Helpful (29)</button>
-          </div>
-        </div>
-
       </div>
-
-      <!-- Slider arrows -->
-      <button class="reviews-prev" id="reviewsPrev" aria-label="Previous review">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
-      <button class="reviews-next" id="reviewsNext" aria-label="Next review">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
     </div>
-
-    <div class="text-center" style="margin-top: 40px;" data-animate="fade-up">
-      <a href="/collections/all#reviews" class="btn btn-secondary">Read All Reviews →</a>
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote-text">"Yeast Protein Mango flavor itna tasty hai! Natural aur delicious. Finally ek clean protein supplement mila. Chemical wale proteins se bahut better!"</p>
+      <div class="t-author-row">
+        <img class="t-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Anjali">
+        <div>
+          <div class="t-author-name">Anjali Patel</div>
+          <div class="t-author-verified">✓ Verified Buyer — Ahmedabad</div>
+          <div class="t-product-tag">Yeast Protein — Mango</div>
+        </div>
+      </div>
     </div>
+    {% endfor %}
+
   </div>
 </section>
 
-<style>
-.rating-overview {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  justify-content: center;
-  background: #fff;
-  border-radius: 16px;
-  padding: 24px 40px;
-  margin-top: 24px;
-  box-shadow: var(--shadow-sm);
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
+{% schema %}
+{
+  "name": "Testimonials",
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {"type":"textarea","id":"quote","label":"Review Text"},
+        {"type":"text","id":"name","label":"Customer Name"},
+        {"type":"text","id":"location","label":"City"},
+        {"type":"text","id":"product","label":"Product Purchased"},
+        {"type":"image_picker","id":"avatar","label":"Customer Photo"}
+      ]
+    }
+  ],
+  "settings": []
 }
-.rating-big { display: flex; align-items: center; gap: 14px; }
-.rating-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 60px;
-  font-weight: 700;
-  color: var(--green-dark);
-  line-height: 1;
-}
-.stars-big { font-size: 20px; color: #FFC107; margin-bottom: 4px; }
-.rating-total { font-size: 12px; color: var(--text-light); font-family: 'Poppins', sans-serif; }
-.rating-bars { flex: 1; }
-.rating-bar-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-family: 'Poppins', sans-serif;
-  margin-bottom: 4px;
-}
-.rating-bar-row > span:first-child { width: 20px; color: var(--text-secondary); }
-.rating-bar-row > span:last-child { width: 28px; text-align: right; color: var(--text-secondary); }
-.bar-track { flex: 1; height: 6px; background: #f0f0f0; border-radius: 3px; overflow: hidden; }
-.bar-fill { height: 100%; background: #FFC107; border-radius: 3px; }
-.reviews-slider-wrap { position: relative; overflow: hidden; }
-.reviews-slider {
-  display: flex;
-  gap: 24px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding-bottom: 4px;
-}
-.reviews-slider::-webkit-scrollbar { display: none; }
-.review-card {
-  flex: 0 0 calc(33.33% - 16px);
-  scroll-snap-align: start;
-  background: #fff;
-  border-radius: 20px;
-  padding: 28px;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
-  transition: all 0.3s;
-}
-.review-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
-.review-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-.reviewer-avatar {
-  width: 46px;
-  height: 46px;
-  background: var(--green-dark);
-  color: #fff;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-.reviewer-info { flex: 1; }
-.reviewer-name {
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  margin: 0 0 2px;
-}
-.reviewer-loc { font-size: 11px; color: var(--text-light); margin: 0 0 2px; font-family: 'Poppins', sans-serif; }
-.review-stars { color: #FFC107; font-size: 13px; }
-.review-verified {
-  font-size: 10.5px;
-  color: var(--green-dark);
-  background: var(--green-light);
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-weight: 600;
-  font-family: 'Poppins', sans-serif;
-  white-space: nowrap;
-}
-.review-product-tag {
-  display: inline-block;
-  font-size: 10.5px;
-  font-weight: 600;
-  color: var(--gold);
-  background: var(--gold-light);
-  padding: 3px 12px;
-  border-radius: 20px;
-  margin-bottom: 12px;
-  font-family: 'Poppins', sans-serif;
-}
-.review-text {
-  font-size: 13.5px;
-  color: var(--text-secondary);
-  line-height: 1.7;
-  margin: 0 0 16px;
-  font-family: 'Poppins', sans-serif;
-  font-style: italic;
-}
-.review-footer { display: flex; justify-content: space-between; align-items: center; }
-.review-date { font-size: 11px; color: var(--text-light); font-family: 'Poppins', sans-serif; }
-.review-helpful {
-  font-size: 11.5px;
-  color: var(--text-secondary);
-  background: none;
-  border: 1px solid var(--border);
-  padding: 4px 12px;
-  border-radius: 20px;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-family: 'Poppins', sans-serif;
-}
-.review-helpful:hover { background: var(--green-light); border-color: var(--green-dark); color: var(--green-dark); }
-.reviews-prev, .reviews-next {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  background: #fff;
-  border: 2px solid var(--border);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: var(--shadow-md);
-  transition: all 0.2s;
-  z-index: 10;
-}
-.reviews-prev { left: -20px; }
-.reviews-next { right: -20px; }
-.reviews-prev:hover, .reviews-next:hover {
-  background: var(--green-dark);
-  border-color: var(--green-dark);
-  color: #fff;
-}
-@media (max-width: 900px) {
-  .review-card { flex: 0 0 calc(50% - 12px); }
-  .reviews-prev { left: 0; }
-  .reviews-next { right: 0; }
-}
-@media (max-width: 600px) {
-  .review-card { flex: 0 0 90%; }
-  .rating-overview { flex-direction: column; padding: 20px; }
-}
-</style>
+{% endschema %}

@@ -1,0 +1,105 @@
+<style>
+.media-coverage-section {
+  background: #FDF5DC; padding: 70px 40px;
+}
+.media-coverage-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center;
+}
+.media-text-panel h2 {
+  font-family: 'Playfair Display', serif; font-size: 34px;
+  color: #1E3D1A; margin-bottom: 16px; line-height: 1.3;
+}
+.media-text-panel p {
+  font-size: 14px; color: #666; line-height: 1.85; margin-bottom: 28px;
+}
+.media-logos-list {
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.media-logo-chip {
+  padding: 8px 16px; border-radius: 6px;
+  font-size: 12px; font-weight: 700; color: #fff;
+  letter-spacing: .5px; text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+.media-logo-chip:nth-child(1) { background: #1E3D1A; }
+.media-logo-chip:nth-child(2) { background: #C0392B; }
+.media-logo-chip:nth-child(3) { background: #8B6914; }
+.media-logo-chip:nth-child(4) { background: #1A5276; }
+.media-logo-chip:nth-child(5) { background: #6C3483; }
+.media-logo-chip:nth-child(6) { background: #117A65; }
+
+.media-video-panel { position: relative; }
+.media-video-card {
+  border-radius: 14px; overflow: hidden; position: relative; cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+}
+.media-video-card img { width: 100%; height: 210px; object-fit: cover; display: block; }
+.media-play-btn {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.28); transition: background .3s;
+}
+.media-video-card:hover .media-play-btn { background: rgba(0,0,0,0.18); }
+.media-play-inner {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: rgba(255,255,255,0.92);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.media-play-inner svg { width: 26px; height: 26px; fill: #C0392B; margin-left: 3px; }
+.media-video-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+  padding: 20px 18px 14px;
+  color: #fff; font-size: 13px; font-weight: 600;
+}
+.media-channel-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+  padding: 4px 10px; border-radius: 4px; font-size: 11px; margin-bottom: 6px;
+}
+.media-views-count { font-size: 12px; color: rgba(255,255,255,0.7); }
+</style>
+
+<section class="media-coverage-section">
+  <div class="media-coverage-inner">
+    <div class="media-text-panel">
+      <h2>Latest Media Coverage</h2>
+      <p>LIVVRA has been featured across top Indian health, wellness, and business media. Our Ayurvedic products have been praised for their authenticity, purity, and visible results — reaching millions of viewers and earning trust nationwide.</p>
+      <div class="media-logos-list">
+        <span class="media-logo-chip">Business Insider India</span>
+        <span class="media-logo-chip">Times Now</span>
+        <span class="media-logo-chip">GNT</span>
+        <span class="media-logo-chip">NDTV India</span>
+        <span class="media-logo-chip">The Tribune</span>
+        <span class="media-logo-chip">Zee Business</span>
+      </div>
+    </div>
+
+    <div class="media-video-panel">
+      <div class="media-video-card" onclick="this.querySelector('iframe') ? null : this.innerHTML='<iframe src=\'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1\' width=\'100%\' height=\'210\' frameborder=\'0\' allow=\'autoplay\'></iframe>'">
+        <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=700&q=80" alt="LIVVRA Media Coverage">
+        <div class="media-play-btn">
+          <div class="media-play-inner">
+            <svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>
+          </div>
+        </div>
+        <div class="media-video-label">
+          <div class="media-channel-badge">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="#C0392B"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#fff"/></svg>
+            Business Insider India
+          </div>
+          <div>Why LIVVRA Ayurveda Is Taking India By Storm</div>
+          <div class="media-views-count">4M+ Views</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Media Coverage",
+  "settings": []
+}
+{% endschema %}

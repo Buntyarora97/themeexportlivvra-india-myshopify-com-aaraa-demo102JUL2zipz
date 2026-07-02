@@ -1,0 +1,127 @@
+<style>
+.featured-videos-section {
+  background: #FDF5DC; padding: 55px 40px;
+}
+.fv-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 28px; max-width: 1100px; margin-left: auto; margin-right: auto;
+  margin-bottom: 28px;
+}
+.fv-heading {
+  font-family: 'Playfair Display', serif; font-size: 34px;
+  color: #1E3D1A; font-weight: 700;
+}
+.fv-nav-btns { display: flex; gap: 8px; }
+.fv-nav-btn {
+  width: 34px; height: 34px; border: 1.5px solid #D0C8A8;
+  background: #fff; border-radius: 6px; cursor: pointer;
+  font-size: 18px; color: #2D5A27; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  transition: .2s;
+}
+.fv-nav-btn:hover { background: #2D5A27; color: #fff; border-color: #2D5A27; }
+
+.fv-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px;
+  max-width: 1100px; margin: 0 auto;
+  overflow: hidden;
+}
+.fv-video-card {
+  background: #fff; border-radius: 10px; overflow: hidden;
+  border: 1px solid #E0D5BC; transition: .3s;
+}
+.fv-video-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+.fv-thumb-wrap {
+  position: relative; height: 160px; overflow: hidden; background: #111; cursor: pointer;
+}
+.fv-thumb-wrap img { width:100%; height:100%; object-fit:cover; opacity:.85; transition:.4s; }
+.fv-video-card:hover .fv-thumb-wrap img { opacity:.7; }
+.fv-play-overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.fv-play-circle {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,0.88); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+.fv-play-circle svg { width: 18px; height: 18px; fill: #C0392B; margin-left: 2px; }
+.fv-views-chip {
+  position: absolute; bottom: 7px; left: 8px;
+  background: rgba(0,0,0,0.65); color: #fff;
+  font-size: 10px; padding: 2px 7px; border-radius: 3px;
+}
+.fv-heart-btn {
+  position: absolute; top: 7px; right: 8px;
+  background: rgba(255,255,255,0.85); border: none; border-radius: 50%;
+  width: 28px; height: 28px; cursor: pointer; font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+}
+.fv-card-info { padding: 10px 12px 12px; }
+.fv-product-name {
+  font-size: 11px; font-weight: 600; color: #2C2C2C;
+  margin-bottom: 4px; line-height: 1.3;
+}
+.fv-product-price { font-size: 12px; font-weight: 700; color: #1E3D1A; }
+.fv-product-was { font-size: 10px; color: #aaa; font-weight: 400; text-decoration: line-through; margin-left: 4px; }
+.fv-sale-chip {
+  display: inline-block; background: #E53E3E; color: #fff;
+  font-size: 9px; padding: 1px 5px; border-radius: 2px; margin-left: 4px;
+}
+.fv-buy-btn {
+  display: block; width: 100%; margin-top: 8px;
+  padding: 8px; background: #2D5A27; color: #fff;
+  border: none; border-radius: 5px; cursor: pointer;
+  font-family: 'Poppins', sans-serif; font-size: 11px;
+  font-weight: 600; letter-spacing: .5px; text-transform: uppercase; transition: .2s;
+}
+.fv-buy-btn:hover { background: #1E3D1A; }
+</style>
+
+<section class="featured-videos-section">
+  <div class="fv-header">
+    <h2 class="fv-heading">Featured Videos</h2>
+    <div class="fv-nav-btns">
+      <button class="fv-nav-btn" id="fvPrev">&#8249;</button>
+      <button class="fv-nav-btn" id="fvNext">&#8250;</button>
+    </div>
+  </div>
+
+  <div class="fv-grid" id="fvGrid">
+
+    {% assign fv_data = "Kumkumadi Beauty Oil|1299|1799|28|55K|https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=300&q=70,Gold Shilajit Resin|2199|2999|27|79K|https://images.unsplash.com/photo-1547592166-23ac45744acd?w=300&q=70,Nabhyam Amrit Oil|999|1299|23|69K|https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&q=70,Yeast Protein Mango|1799|2299|22|79K|https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=300&q=70,Dy-B-Fuel Ras|1499|1999|25|65K|https://images.unsplash.com/photo-1542736667-069246bdbc6d?w=300&q=70,Gold Shilajit Combo|3999|5499|27|76K|https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=300&q=70" | split: "," %}
+
+    {% for fv in fv_data %}
+      {% assign fv_info = fv | split: "|" %}
+      <div class="fv-video-card">
+        <div class="fv-thumb-wrap">
+          <img src="{{ fv_info[5] }}" alt="{{ fv_info[0] }} Video">
+          <div class="fv-play-overlay">
+            <div class="fv-play-circle">
+              <svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>
+            </div>
+          </div>
+          <span class="fv-views-chip">▶ {{ fv_info[4] }} Views</span>
+          <button class="fv-heart-btn" title="Wishlist">♡</button>
+        </div>
+        <div class="fv-card-info">
+          <div class="fv-product-name">{{ fv_info[0] }}</div>
+          <div>
+            <span class="fv-product-price">₹{{ fv_info[1] }}</span>
+            <span class="fv-product-was">₹{{ fv_info[2] }}</span>
+            <span class="fv-sale-chip">{{ fv_info[3] }}%</span>
+          </div>
+          <button class="fv-buy-btn">Buy Now</button>
+        </div>
+      </div>
+    {% endfor %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Videos",
+  "settings": []
+}
+{% endschema %}

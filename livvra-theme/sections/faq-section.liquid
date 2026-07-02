@@ -1,250 +1,180 @@
-<section class="faq-section section section-white">
-  <div class="container">
-    <div class="faq-layout">
+<style>
+.livvra-faq-section {
+  background: #FDF5DC; padding: 70px 40px; position: relative; overflow: hidden;
+}
+.faq-deco-bg {
+  position: absolute; top: 0; right: 0; width: 300px; height: 300px;
+  background: rgba(45,90,39,0.03); border-radius: 50%; transform: translate(50%,-30%);
+}
+.faq-inner-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start;
+  max-width: 1100px; margin: 0 auto; position: relative; z-index: 1;
+}
+.faq-left-panel h2 {
+  font-family: 'Playfair Display', serif; font-size: 36px;
+  color: #1E3D1A; margin-bottom: 28px; line-height: 1.2;
+}
+.faq-accordion-list { display: flex; flex-direction: column; gap: 2px; }
+.faq-acc-item {
+  background: #2D5A27; overflow: hidden;
+}
+.faq-acc-item:first-child { border-radius: 10px 10px 0 0; }
+.faq-acc-item:last-child { border-radius: 0 0 10px 10px; }
+.faq-acc-question {
+  padding: 16px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; color: #fff;
+  font-size: 14px; font-weight: 500; font-family: 'Poppins', sans-serif;
+  gap: 12px; user-select: none;
+}
+.faq-acc-question:hover { background: #1E3D1A; }
+.faq-acc-icon {
+  font-size: 24px; color: rgba(255,255,255,0.7); flex-shrink: 0;
+  line-height: 1; transition: transform .3s;
+}
+.faq-acc-item.open .faq-acc-icon { transform: rotate(45deg); color: #fff; }
+.faq-acc-answer {
+  max-height: 0; overflow: hidden;
+  transition: max-height .35s ease, padding .35s;
+  padding: 0 20px;
+}
+.faq-acc-item.open .faq-acc-answer { max-height: 200px; padding: 0 20px 16px; }
+.faq-acc-answer p { font-size: 13px; color: rgba(255,255,255,0.82); line-height: 1.75; }
 
-      <!-- Left: FAQ Content -->
-      <div class="faq-content" data-animate="fade-left">
-        <div class="section-header" style="text-align: left; margin-bottom: 36px;">
-          <span class="section-label">Got Questions?</span>
-          <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
-          <p class="section-subtitle" style="max-width: none;">Everything you need to know about LIVVRA Ayurvedic products</p>
+/* Right: Illustration Panel */
+.faq-right-panel {
+  position: relative;
+}
+.faq-product-img-wrap {
+  border-radius: 16px; overflow: hidden; height: 420px; position: relative;
+}
+.faq-product-img-wrap img { width:100%; height:100%; object-fit:cover; }
+.faq-img-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(30,61,26,0.7) 0%, transparent 60%);
+  padding: 24px 20px;
+}
+.faq-img-overlay-text {
+  color: #fff; font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700;
+}
+.faq-img-overlay-sub { color: rgba(255,255,255,0.8); font-size: 13px; margin-top: 5px; }
+</style>
+
+<section class="livvra-faq-section">
+  <div class="faq-deco-bg"></div>
+  <div class="faq-inner-wrap">
+    <div class="faq-left-panel">
+      <h2>FAQ's</h2>
+      <div class="faq-accordion-list" id="faqAccordion">
+
+        <div class="faq-acc-item open">
+          <div class="faq-acc-question" onclick="toggleFaq(this)">
+            <span>Are LIVVRA products 100% natural?</span>
+            <span class="faq-acc-icon">+</span>
+          </div>
+          <div class="faq-acc-answer">
+            <p>Yes! All LIVVRA products are made with 100% natural, herb-based ingredients. We never use synthetic chemicals, artificial fragrances, or harmful additives. Our products are AYUSH certified and manufactured in GMP-approved facilities.</p>
+          </div>
         </div>
 
-        <div class="faq-list">
-
-          <div class="faq-item active">
-            <button class="faq-question">
-              <span>What makes LIVVRA products different from regular supplements?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>LIVVRA products are formulated using authentic Ayurvedic principles backed by modern science. We use 100% natural, FSSAI-certified ingredients with no synthetic additives. Our manufacturing is GMP-certified, ensuring consistent quality and safety. Unlike regular supplements, our formulations are bioavailable, adaptogenic, and time-tested through 5000 years of Ayurvedic wisdom.</p>
-            </div>
+        <div class="faq-acc-item">
+          <div class="faq-acc-question" onclick="toggleFaq(this)">
+            <span>How long does shipping take?</span>
+            <span class="faq-acc-icon">+</span>
           </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>How long does it take to see results?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Results vary by product and individual. Kumkumadi Oil users notice visible skin improvement in 14-21 days. Gold Shilajit users experience energy boost within 7-14 days. Blood Sugar (Dy-B-Fuel) results are noticeable in 30-60 days with consistent use. Nabhyam Oil sleep benefits are often felt within the first week. For best results, use consistently for at least 90 days.</p>
-            </div>
+          <div class="faq-acc-answer">
+            <p>Standard delivery takes 3–7 business days across India. Express delivery is available in 1–3 days in major cities. Free shipping on all orders above ₹799. COD available at no extra charge.</p>
           </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Are LIVVRA products safe? Any side effects?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Yes, all LIVVRA products are safe when used as directed. They are FSSAI certified, GMP manufactured, and made with 100% natural ingredients. They are free from synthetic chemicals, artificial preservatives, and harmful additives. We recommend consulting your healthcare provider if you are pregnant, breastfeeding, or on medication. We haven't received reports of serious side effects from our 50,000+ customers.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Do you offer free shipping? What are the delivery charges?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Yes! We offer FREE shipping on all orders above ₹599 across India. For orders below ₹599, a small shipping charge of ₹49 applies. We deliver pan-India within 3-5 business days. For express delivery, options are available at checkout. You'll receive a tracking link via SMS/email once your order is dispatched.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>What is your return/refund policy?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>We offer a 7-day return policy for damaged or incorrect products. If you receive a damaged product, please share an unboxing video within 24 hours of delivery to initiate a return. Refunds are processed within 5-7 business days. For product-related queries, please contact us on WhatsApp at +91-9999999999 or email livvraindia@gmail.com.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Can I take multiple LIVVRA products together?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Yes, many customers use multiple LIVVRA products together successfully. For example, Gold Shilajit + Yeast Protein is a popular combination for fitness enthusiasts. Nabhyam Oil + Kumkumadi Oil is loved for holistic beauty care. However, we always recommend consulting your healthcare provider for personalized guidance, especially if you have specific health conditions.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Is the Yeast Protein suitable for vegans?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>Yes! LIVVRA Yeast-Based Protein is 100% vegan, dairy-free, and gluten-free. It delivers 25g of complete protein per scoop from fermented yeast, which is a natural, plant-based source. It's perfect for vegans, lactose-intolerant individuals, and anyone looking for a clean protein source without the digestive issues associated with whey.</p>
-            </div>
-          </div>
-
         </div>
 
-        <div style="margin-top: 28px;">
-          <p style="font-size: 14px; color: var(--text-secondary); font-family: 'Poppins', sans-serif; margin-bottom: 14px;">Still have questions?</p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <a href="https://wa.me/919999999999" target="_blank" class="btn btn-primary">
-              💬 Chat on WhatsApp
-            </a>
-            <a href="/pages/contact" class="btn btn-secondary">Contact Us</a>
+        <div class="faq-acc-item">
+          <div class="faq-acc-question" onclick="toggleFaq(this)">
+            <span>Is Cash on Delivery (COD) available?</span>
+            <span class="faq-acc-icon">+</span>
           </div>
+          <div class="faq-acc-answer">
+            <p>Yes, COD is available across all major cities and towns in India. No extra charges are applied for COD orders. Simply place your order and pay at delivery.</p>
+          </div>
+        </div>
+
+        <div class="faq-acc-item">
+          <div class="faq-acc-question" onclick="toggleFaq(this)">
+            <span>What is your return and refund policy?</span>
+            <span class="faq-acc-icon">+</span>
+          </div>
+          <div class="faq-acc-answer">
+            <p>We offer a 7-day easy return policy. If you are not satisfied with the product, contact our support team and we will process your refund within 5–7 business days to your original payment method.</p>
+          </div>
+        </div>
+
+        <div class="faq-acc-item">
+          <div class="faq-acc-question" onclick="toggleFaq(this)">
+            <span>How to use Kumkumadi Beauty Oil?</span>
+            <span class="faq-acc-icon">+</span>
+          </div>
+          <div class="faq-acc-answer">
+            <p>Apply 4–5 drops on your cleansed face every night. Gently massage in upward circular motions for 2–3 minutes. Leave overnight. Wash with a mild cleanser in the morning. Use regularly for best results within 3–4 weeks.</p>
+          </div>
+        </div>
+
+        <div class="faq-acc-item">
+          <div class="faq-acc-question" onclick="toggleFaq(this)">
+            <span>What is the difference between Gold Shilajit and regular Shilajit?</span>
+            <span class="faq-acc-icon">+</span>
+          </div>
+          <div class="faq-acc-answer">
+            <p>LIVVRA Gold Shilajit is sourced from altitudes of 18,000+ feet in the Himalayas. It undergoes a traditional sun-drying purification process and contains naturally occurring fulvic acid, 85+ trace minerals, and gold particles for enhanced bioavailability.</p>
+          </div>
+        </div>
+
+        <div class="faq-acc-item">
+          <div class="faq-acc-question" onclick="toggleFaq(this)">
+            <span>Is Yeast Protein suitable for vegetarians?</span>
+            <span class="faq-acc-icon">+</span>
+          </div>
+          <div class="faq-acc-answer">
+            <p>Yes! LIVVRA Yeast Protein is 100% plant-based and suitable for vegetarians. It contains complete amino acid profile with no artificial flavors, preservatives, or sweeteners. Available in Chocolate, Mango, and Vanilla flavors.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="faq-right-panel">
+      <div class="faq-product-img-wrap">
+        {% if section.settings.faq_image != blank %}
+          <img src="{{ section.settings.faq_image | img_url: '700x' }}" alt="LIVVRA Ayurvedic Products">
+        {% else %}
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=85" alt="LIVVRA Ayurvedic">
+        {% endif %}
+        <div class="faq-img-overlay">
+          <div class="faq-img-overlay-text">Pure Ayurvedic Wisdom</div>
+          <div class="faq-img-overlay-sub">5000 Years of Natural Healing</div>
         </div>
       </div>
-
-      <!-- Right: Decorative Image -->
-      <div class="faq-image" data-animate="fade-right">
-        <div class="faq-img-wrap">
-          <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&q=85" alt="LIVVRA Ayurvedic Products" loading="lazy">
-          <div class="faq-img-badge-1">
-            <span>🌿</span>
-            <div>
-              <strong>100% Natural</strong>
-              <small>No Chemicals</small>
-            </div>
-          </div>
-          <div class="faq-img-badge-2">
-            <span>50K+</span>
-            <small>Happy Customers</small>
-          </div>
-        </div>
-      </div>
-
     </div>
   </div>
 </section>
 
-<style>
-.faq-layout {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 60px;
-  align-items: center;
+<script>
+function toggleFaq(questionEl) {
+  const item = questionEl.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-acc-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
 }
-.faq-list { display: flex; flex-direction: column; gap: 0; }
-.faq-item {
-  border-bottom: 1px solid var(--border);
-  overflow: hidden;
+</script>
+
+{% schema %}
+{
+  "name": "FAQ Section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "faq_image",
+      "label": "FAQ Right Image"
+    }
+  ]
 }
-.faq-question {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 0;
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  font-family: 'Poppins', sans-serif;
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--text-primary);
-  transition: color 0.2s;
-}
-.faq-question:hover { color: var(--green-dark); }
-.faq-item.active .faq-question { color: var(--green-dark); }
-.faq-icon {
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 2px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  font-weight: 300;
-  color: var(--green-dark);
-  transition: all 0.3s;
-  background: var(--green-light);
-}
-.faq-item.active .faq-icon {
-  background: var(--green-dark);
-  color: #fff;
-  border-color: var(--green-dark);
-  transform: rotate(45deg);
-}
-.faq-answer {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.faq-item.active .faq-answer { max-height: 200px; }
-.faq-answer p {
-  padding: 0 0 18px;
-  font-size: 13.5px;
-  color: var(--text-secondary);
-  line-height: 1.7;
-  font-family: 'Poppins', sans-serif;
-  margin: 0;
-}
-.faq-image { position: relative; }
-.faq-img-wrap {
-  position: relative;
-  border-radius: 24px;
-  overflow: visible;
-}
-.faq-img-wrap img {
-  width: 100%;
-  border-radius: 24px;
-  box-shadow: var(--shadow-lg);
-}
-.faq-img-badge-1 {
-  position: absolute;
-  top: -20px;
-  left: -20px;
-  background: #fff;
-  border-radius: 14px;
-  padding: 14px 18px;
-  box-shadow: var(--shadow-md);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 26px;
-}
-.faq-img-badge-1 strong {
-  display: block;
-  font-family: 'Poppins', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--green-dark);
-}
-.faq-img-badge-1 small {
-  font-size: 11px;
-  color: var(--text-light);
-  font-family: 'Poppins', sans-serif;
-}
-.faq-img-badge-2 {
-  position: absolute;
-  bottom: 20px;
-  right: -20px;
-  background: var(--green-dark);
-  color: #fff;
-  border-radius: 14px;
-  padding: 16px 20px;
-  box-shadow: var(--shadow-md);
-  text-align: center;
-}
-.faq-img-badge-2 span {
-  display: block;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--gold);
-  line-height: 1;
-}
-.faq-img-badge-2 small {
-  font-size: 11px;
-  opacity: 0.85;
-  font-family: 'Poppins', sans-serif;
-}
-@media (max-width: 900px) {
-  .faq-layout { grid-template-columns: 1fr; }
-  .faq-image { display: none; }
-}
-</style>
+{% endschema %}
