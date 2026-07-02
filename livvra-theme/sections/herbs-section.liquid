@@ -1,0 +1,72 @@
+<section class="herbs-section">
+  <div class="herbs-inner">
+    <div class="herbs-header">
+      <p class="herbs-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="herbs-title">{{ section.settings.title }}</h2>
+    </div>
+
+    <div class="herbs-grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'herb' %}
+        <div class="herb-card" {{ block.shopify_attributes }}>
+          <div class="herb-circle">
+            <span class="herb-initials">{{ block.settings.initials }}</span>
+          </div>
+          <p class="herb-name">{{ block.settings.name }}</p>
+          <p class="herb-benefit">{{ block.settings.benefit }}</p>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Powered by Ancient Herbs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "NATURE'S PHARMACY"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Powered by Ancient Herbs"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "herb",
+      "name": "Herb",
+      "settings": [
+        { "type": "text", "id": "initials", "label": "Initials (e.g. AW)", "default": "AW" },
+        { "type": "text", "id": "name", "label": "Herb Name", "default": "Ashwagandha" },
+        { "type": "text", "id": "benefit", "label": "Benefit", "default": "Adaptogen & Energy" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Powered by Ancient Herbs",
+      "blocks": [
+        { "type": "herb", "settings": { "initials": "AW", "name": "Ashwagandha",    "benefit": "Adaptogen & Energy"    } },
+        { "type": "herb", "settings": { "initials": "GL", "name": "Giloy",          "benefit": "Immunity Booster"      } },
+        { "type": "herb", "settings": { "initials": "TU", "name": "Tulsi",          "benefit": "Sacred Healer"         } },
+        { "type": "herb", "settings": { "initials": "KE", "name": "Saffron (Kesar)","benefit": "Skin Brightener"       } },
+        { "type": "herb", "settings": { "initials": "AM", "name": "Amla",           "benefit": "Vitamin C Rich"        } },
+        { "type": "herb", "settings": { "initials": "NE", "name": "Neem",           "benefit": "Antibacterial"         } },
+        { "type": "herb", "settings": { "initials": "TR", "name": "Triphala",       "benefit": "Digestive Health"      } },
+        { "type": "herb", "settings": { "initials": "BR", "name": "Brahmi",         "benefit": "Brain Tonic"           } },
+        { "type": "herb", "settings": { "initials": "SH", "name": "Shilajit",       "benefit": "Vitality & Strength"   } },
+        { "type": "herb", "settings": { "initials": "AR", "name": "Arjuna",         "benefit": "Heart Health"          } },
+        { "type": "herb", "settings": { "initials": "GU", "name": "Gudmar",         "benefit": "Blood Sugar"           } },
+        { "type": "herb", "settings": { "initials": "MJ", "name": "Manjistha",      "benefit": "Blood Purifier"        } }
+      ]
+    }
+  ]
+}
+{% endschema %}

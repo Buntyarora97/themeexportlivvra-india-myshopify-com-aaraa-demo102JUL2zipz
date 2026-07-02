@@ -2,6 +2,35 @@
   "sections": {
     "hero-banner": {
       "type": "hero-banner",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "100% Pure Ayurvedic",
+            "headline_plain": "Ancient",
+            "headline_script": "Wisdom.",
+            "headline_plain_2": "Modern",
+            "headline_script_2": "Wellness.",
+            "subtext": "LIVVRA brings you the finest Ayurvedic formulations — crafted from pure herbs using traditional methods for holistic health and timeless vitality.",
+            "btn_label": "Shop Now",
+            "btn_url": "/collections/all"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Trusted by 10,000+ Customers",
+            "headline_plain": "Pure",
+            "headline_script": "Herbs.",
+            "headline_plain_2": "True",
+            "headline_script_2": "Healing.",
+            "subtext": "Every LIVVRA product is carefully formulated with authentic Ayurvedic ingredients sourced directly from nature's finest.",
+            "btn_label": "Explore Products",
+            "btn_url": "/collections/all"
+          }
+        }
+      },
+      "block_order": ["slide_1", "slide_2"],
       "settings": {}
     },
     "trust-badges": {
@@ -10,7 +39,10 @@
     },
     "featured-products": {
       "type": "featured-products",
-      "settings": {}
+      "settings": {
+        "title": "Featured Products",
+        "subtitle": "Shop By Categories"
+      }
     },
     "categories-section": {
       "type": "categories-section",
@@ -19,6 +51,44 @@
     "best-sellers": {
       "type": "best-sellers",
       "settings": {}
+    },
+    "herbs-section": {
+      "type": "herbs-section",
+      "blocks": {
+        "herb_1":  { "type": "herb", "settings": { "initials": "AW", "name": "Ashwagandha",     "benefit": "Adaptogen & Energy"   } },
+        "herb_2":  { "type": "herb", "settings": { "initials": "GL", "name": "Giloy",           "benefit": "Immunity Booster"     } },
+        "herb_3":  { "type": "herb", "settings": { "initials": "TU", "name": "Tulsi",           "benefit": "Sacred Healer"        } },
+        "herb_4":  { "type": "herb", "settings": { "initials": "KE", "name": "Saffron (Kesar)", "benefit": "Skin Brightener"      } },
+        "herb_5":  { "type": "herb", "settings": { "initials": "AM", "name": "Amla",            "benefit": "Vitamin C Rich"       } },
+        "herb_6":  { "type": "herb", "settings": { "initials": "NE", "name": "Neem",            "benefit": "Antibacterial"        } },
+        "herb_7":  { "type": "herb", "settings": { "initials": "TR", "name": "Triphala",        "benefit": "Digestive Health"     } },
+        "herb_8":  { "type": "herb", "settings": { "initials": "BR", "name": "Brahmi",          "benefit": "Brain Tonic"          } },
+        "herb_9":  { "type": "herb", "settings": { "initials": "SH", "name": "Shilajit",        "benefit": "Vitality & Strength"  } },
+        "herb_10": { "type": "herb", "settings": { "initials": "AR", "name": "Arjuna",          "benefit": "Heart Health"         } },
+        "herb_11": { "type": "herb", "settings": { "initials": "GU", "name": "Gudmar",          "benefit": "Blood Sugar"          } },
+        "herb_12": { "type": "herb", "settings": { "initials": "MJ", "name": "Manjistha",       "benefit": "Blood Purifier"       } }
+      },
+      "block_order": ["herb_1","herb_2","herb_3","herb_4","herb_5","herb_6","herb_7","herb_8","herb_9","herb_10","herb_11","herb_12"],
+      "settings": {
+        "eyebrow": "NATURE'S PHARMACY",
+        "title": "Powered by Ancient Herbs"
+      }
+    },
+    "process-section": {
+      "type": "process-section",
+      "blocks": {
+        "step_1": { "type": "step", "settings": { "icon": "🌿", "title": "Sourcing Pure Herbs",          "description": "Authentic Ayurvedic herbs sourced from certified organic farms across the Himalayas — ensuring purity from root to bottle." } },
+        "step_2": { "type": "step", "settings": { "icon": "🔥", "title": "Traditional Extraction",       "description": "Following classical Ayurvedic texts, herbs are processed using kwath, arka, and cold-press methods to preserve full potency." } },
+        "step_3": { "type": "step", "settings": { "icon": "🔬", "title": "Scientific Formulation",       "description": "Each formula is crafted in our GMP-certified facility, standardizing key actives for consistent, measurable results every time." } },
+        "step_4": { "type": "step", "settings": { "icon": "✅", "title": "Quality & Safety Testing",     "description": "Every batch undergoes rigorous FSSAI-compliant testing for heavy metals, microbials, and potency before approval." } },
+        "step_5": { "type": "step", "settings": { "icon": "📦", "title": "Care-filled Packaging",        "description": "Packed in premium, airtight containers that protect the integrity and freshness — from our facility to your hands." } }
+      },
+      "block_order": ["step_1","step_2","step_3","step_4","step_5"],
+      "settings": {
+        "eyebrow": "OUR FORMULATION PROCESS",
+        "title": "The Ancient Craft\nBehind Every\nLIVVRA Product",
+        "animate": true
+      }
     },
     "about-brand-home": {
       "type": "about-brand-home",
@@ -56,6 +126,8 @@
     "featured-products",
     "categories-section",
     "best-sellers",
+    "herbs-section",
+    "process-section",
     "about-brand-home",
     "media-coverage",
     "featured-videos",
