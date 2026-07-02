@@ -1,613 +1,884 @@
-<section class="product-page-section" style="padding: 40px 0 80px;">
-  <div class="container">
+<style>
+/* ================================================
+   LIVVRA PRODUCT PAGE — KASUTAM STYLE (COMPLETE)
+   ================================================ */
+.pp-wrap { background: #FDF5DC; padding: 24px 30px 0; }
+.pp-breadcrumb {
+  max-width: 1100px; margin: 0 auto 20px;
+  display: flex; align-items: center; gap: 7px;
+  font-size: 13px; color: #aaa; font-family: 'Poppins', sans-serif;
+}
+.pp-breadcrumb a { color: #aaa; text-decoration: none; transition: .2s; }
+.pp-breadcrumb a:hover { color: #2D5A27; }
+.pp-breadcrumb .bc-current { color: #2D5A27; font-weight: 600; }
 
-    <!-- Breadcrumb -->
-    <nav class="product-breadcrumb" data-animate="fade-up">
-      <a href="/">Home</a>
-      <span>›</span>
-      <a href="/collections/all">Products</a>
-      <span>›</span>
-      <span>{{ product.title }}</span>
-    </nav>
+/* ---- MAIN GRID ---- */
+.pp-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 55px;
+  align-items: start;
+}
 
-    <div class="product-layout">
+/* ======= LEFT: IMAGE GALLERY ======= */
+.pp-gallery { position: sticky; top: 80px; }
 
-      <!-- Left: Image Gallery -->
-      <div class="product-gallery" data-animate="fade-left">
-        <div class="gallery-main" id="galleryMain">
-          {% if product.images.size > 0 %}
-            <img id="mainProductImg" src="{{ product.images.first | img_url: '900x' }}" alt="{{ product.title }}" class="gallery-main-img">
-          {% else %}
-            <img id="mainProductImg" src="https://images.unsplash.com/photo-1609205807107-a9cf2a65b2e3?w=700&q=85" alt="{{ product.title }}" class="gallery-main-img">
-          {% endif %}
-          <div class="gallery-zoom-btn" id="galleryZoomBtn" title="Click to zoom">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-              <circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/>
-            </svg>
-          </div>
-          <!-- Product Badges on Image -->
-          {% if product.compare_at_price > product.price %}
-            <div class="product-img-badge sale-badge">
-              {{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}% OFF
-            </div>
-          {% endif %}
-        </div>
+/* Main Image */
+.pp-main-img-box {
+  border-radius: 16px; overflow: hidden; height: 490px;
+  background: #F5EDD0; position: relative; cursor: crosshair;
+  user-select: none;
+}
+.pp-main-img-box img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .3s ease; pointer-events: none;
+}
+/* Hover zoom */
+.pp-main-img-box:hover img { transform: scale(1.06); }
+/* Click zoom */
+.pp-main-img-box.zoomed img { transform: scale(2.2); transform-origin: var(--ox,50%) var(--oy,50%); transition: none; }
+.pp-main-img-box.zoomed { cursor: zoom-out; }
 
-        <!-- Thumbnail Strip -->
-        {% if product.images.size > 1 %}
-        <div class="gallery-thumbs" id="galleryThumbs">
-          {% for image in product.images %}
-          <button class="gallery-thumb {% if forloop.first %}active{% endif %}" 
-                  onclick="document.getElementById('mainProductImg').src='{{ image | img_url: '900x' }}'; document.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active')">
-            <img src="{{ image | img_url: '150x' }}" alt="{{ image.alt | default: product.title }}">
-          </button>
-          {% endfor %}
-        </div>
+/* Badges on image */
+.pp-img-sale-badge {
+  position: absolute; top: 14px; left: 14px;
+  background: #2D5A27; color: #fff; font-size: 12px; font-weight: 700;
+  padding: 5px 12px; border-radius: 6px; letter-spacing: .5px;
+}
+.pp-img-off-badge {
+  position: absolute; top: 14px; right: 14px;
+  background: #E53E3E; color: #fff; font-size: 13px; font-weight: 700;
+  padding: 6px 12px; border-radius: 6px;
+}
+.pp-zoom-hint {
+  position: absolute; bottom: 14px; right: 14px;
+  background: rgba(255,255,255,0.9); border-radius: 5px; padding: 5px 11px;
+  font-size: 11px; color: #666; font-weight: 500; pointer-events: none;
+}
+.pp-main-img-box.zoomed .pp-zoom-hint { display: none; }
+
+/* Thumbnails */
+.pp-thumbs { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.pp-thumb {
+  width: 76px; height: 76px; border-radius: 10px; overflow: hidden;
+  border: 2px solid transparent; cursor: pointer; transition: .2s;
+  background: #F5EDD0;
+}
+.pp-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pp-thumb.active { border-color: #2D5A27; }
+.pp-thumb:hover:not(.active) { border-color: #B8D4B0; }
+
+/* ======= RIGHT: PRODUCT INFO ======= */
+.pp-info { padding-bottom: 70px; }
+
+.pp-brand-chip {
+  display: inline-block; background: #E8F4E8; color: #2D5A27;
+  font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 12px;
+  letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 10px;
+}
+.pp-title {
+  font-family: 'Playfair Display', serif; font-size: 30px;
+  color: #1E3D1A; line-height: 1.25; margin-bottom: 14px;
+}
+
+/* Rating */
+.pp-rating-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.pp-stars { color: #F5A623; font-size: 17px; }
+.pp-rating-val { font-size: 14px; font-weight: 700; color: #1E3D1A; }
+.pp-reviews-link { color: #2D5A27; font-size: 13px; cursor: pointer; text-decoration: underline; }
+.pp-sold-chip { background: #FFF8E6; color: #D97706; padding: 3px 10px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+
+/* Price */
+.pp-price-wrap { margin-bottom: 20px; }
+.pp-price-now { font-size: 34px; font-weight: 800; color: #1E3D1A; }
+.pp-price-now sup { font-size: 18px; vertical-align: super; font-weight: 600; }
+.pp-price-was { font-size: 16px; color: #bbb; text-decoration: line-through; margin-left: 10px; }
+.pp-price-save {
+  display: inline-block; background: #FFF0F0; color: #E53E3E;
+  padding: 4px 12px; border-radius: 5px; font-size: 13px; font-weight: 700; margin-left: 8px;
+}
+.pp-price-tax { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* Offer Chips */
+.pp-offer-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+.pp-chip { background: #E8F4E8; color: #2D5A27; border: 1px solid #C8E0C0; padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.pp-chip.gold { background: #FFF8E6; color: #B7791F; border-color: #F6E05E; }
+
+/* Variants */
+.pp-variant-group { margin-bottom: 18px; }
+.pp-variant-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #888; display: flex; align-items: center; gap: 6px; margin-bottom: 9px; }
+.pp-variant-label strong { color: #1E3D1A; font-size: 13px; }
+.pp-variant-row { display: flex; gap: 9px; flex-wrap: wrap; }
+.pp-var-btn {
+  padding: 9px 20px; border: 2px solid #E0D5BC; background: #fff;
+  border-radius: 7px; font-size: 13px; font-weight: 500; cursor: pointer;
+  font-family: 'Poppins', sans-serif; color: #333; transition: .2s;
+}
+.pp-var-btn:hover { border-color: #2D5A27; color: #2D5A27; }
+.pp-var-btn.active { border-color: #2D5A27; background: #2D5A27; color: #fff; }
+.pp-var-btn.soldout { opacity: .4; cursor: not-allowed; text-decoration: line-through; }
+
+/* Qty + ATC */
+.pp-qty-cta-row { display: flex; gap: 12px; margin-bottom: 14px; }
+.pp-qty-box { display: flex; align-items: center; border: 2px solid #E0D5BC; border-radius: 8px; overflow: hidden; background: #fff; }
+.pp-qty-btn { background: none; border: none; padding: 12px 15px; font-size: 22px; cursor: pointer; color: #2D5A27; font-weight: 700; transition: .2s; }
+.pp-qty-btn:hover { background: #E8F4E8; }
+.pp-qty-val { padding: 12px 18px; font-size: 16px; font-weight: 700; min-width: 48px; text-align: center; color: #1E3D1A; }
+.pp-atc-btn {
+  flex: 1; padding: 14px; background: #2D5A27; color: #fff;
+  border: none; border-radius: 8px; font-size: 14px; font-weight: 700;
+  letter-spacing: .5px; text-transform: uppercase; cursor: pointer;
+  font-family: 'Poppins', sans-serif; transition: .3s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.pp-atc-btn:hover { background: #1E3D1A; box-shadow: 0 6px 20px rgba(45,90,39,0.4); }
+.pp-atc-btn svg { width: 18px; height: 18px; fill: #fff; flex-shrink: 0; }
+.pp-buy-now-btn {
+  width: 100%; padding: 13px; background: transparent; color: #2D5A27;
+  border: 2px solid #2D5A27; border-radius: 8px; font-size: 14px; font-weight: 700;
+  letter-spacing: .5px; text-transform: uppercase; cursor: pointer;
+  font-family: 'Poppins', sans-serif; transition: .3s; margin-bottom: 20px;
+}
+.pp-buy-now-btn:hover { background: #2D5A27; color: #fff; }
+
+/* Trust Strip */
+.pp-trust-strip {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 10px;
+  padding: 14px; background: #fff; border-radius: 10px; border: 1px solid #E0D5BC; margin-bottom: 22px;
+}
+.pp-trust-item { text-align: center; font-size: 11px; color: #555; font-family: 'Poppins', sans-serif; }
+.pp-trust-item .pp-trust-icon { font-size: 22px; display: block; margin-bottom: 4px; }
+.pp-trust-item strong { display: block; color: #1E3D1A; font-size: 12px; }
+
+/* Pincode Check */
+.pp-pincode-row {
+  display: flex; gap: 10px; margin-bottom: 22px; align-items: flex-end;
+}
+.pp-pincode-label { font-size: 12px; font-weight: 700; color: #888; display: block; margin-bottom: 6px; letter-spacing: .5px; text-transform: uppercase; }
+.pp-pincode-input {
+  flex: 1; padding: 11px 16px; border: 1.5px solid #D0C8A8; border-radius: 7px;
+  font-size: 14px; font-family: 'Poppins', sans-serif; outline: none; background: #fff;
+}
+.pp-pincode-input:focus { border-color: #2D5A27; }
+.pp-pincode-check-btn {
+  padding: 11px 22px; background: #2D5A27; color: #fff;
+  border: none; border-radius: 7px; font-size: 13px; font-weight: 700;
+  cursor: pointer; font-family: 'Poppins', sans-serif; transition: .2s;
+}
+.pp-pincode-check-btn:hover { background: #1E3D1A; }
+.pp-pincode-result { font-size: 13px; margin-top: 6px; font-weight: 600; }
+
+/* ======= PRODUCT TABS ======= */
+.pp-tabs { margin-top: 8px; }
+.pp-tab-bar { display: flex; border-bottom: 2px solid #E0D5BC; margin-bottom: 18px; }
+.pp-tab-btn {
+  padding: 11px 18px; border: none; background: none; cursor: pointer;
+  font-size: 13px; font-weight: 600; color: #999;
+  font-family: 'Poppins', sans-serif;
+  border-bottom: 2px solid transparent; margin-bottom: -2px; transition: .2s;
+}
+.pp-tab-btn.active { color: #2D5A27; border-bottom-color: #2D5A27; }
+.pp-tab-panel { display: none; font-size: 14px; color: #555; line-height: 1.85; }
+.pp-tab-panel.active { display: block; animation: ppTabIn .3s; }
+@keyframes ppTabIn { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+.pp-tab-panel h4 { color: #1E3D1A; font-family: 'Playfair Display', serif; font-size: 17px; margin: 16px 0 8px; }
+.pp-tab-panel ul { padding-left: 20px; margin: 10px 0; }
+.pp-tab-panel ul li { margin-bottom: 8px; }
+.pp-ingredient-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.pp-ing-chip {
+  background: #E8F4E8; color: #2D5A27; padding: 7px 12px;
+  border-radius: 6px; font-size: 12px; font-weight: 600;
+  border: 1px solid #C8E0C0; display: flex; align-items: center; gap: 6px;
+}
+.pp-how-step {
+  display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px;
+}
+.pp-step-num {
+  width: 30px; height: 30px; border-radius: 50%; background: #2D5A27; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; flex-shrink: 0;
+}
+.pp-step-text { font-size: 14px; color: #444; padding-top: 4px; }
+.pp-pro-tip {
+  background: #E8F4E8; border-left: 3px solid #2D5A27; padding: 12px 16px;
+  border-radius: 0 8px 8px 0; font-size: 13px; color: #1E3D1A; margin-top: 14px;
+}
+.pp-shipping-row { display: flex; gap: 14px; margin-bottom: 16px; align-items: flex-start; }
+.pp-shipping-row .ship-icon { font-size: 24px; flex-shrink: 0; }
+.pp-shipping-row h5 { color: #1E3D1A; font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+.pp-shipping-row p { font-size: 13px; color: #666; }
+
+/* ======= STICKY ATC BAR ======= */
+.pp-sticky-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+  background: #1E3D1A; padding: 12px 30px;
+  display: flex; align-items: center; gap: 20px;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+  transform: translateY(100%); transition: transform .4s ease;
+}
+.pp-sticky-bar.show { transform: translateY(0); }
+.pp-sticky-prod { display: flex; align-items: center; gap: 14px; flex: 1; }
+.pp-sticky-img { width: 50px; height: 50px; border-radius: 8px; object-fit: cover; border: 2px solid rgba(255,255,255,0.2); }
+.pp-sticky-name { color: #fff; font-size: 14px; font-weight: 700; }
+.pp-sticky-price { color: #D4A017; font-size: 13px; font-weight: 600; }
+.pp-sticky-add-btn {
+  background: #2D5A27; color: #fff; border: 2px solid rgba(255,255,255,0.25);
+  padding: 11px 30px; border-radius: 8px; font-size: 14px; font-weight: 700;
+  cursor: pointer; font-family: 'Poppins', sans-serif; text-transform: uppercase;
+  letter-spacing: .5px; white-space: nowrap; transition: .2s;
+}
+.pp-sticky-add-btn:hover { background: #4A7A3D; }
+
+/* ======= REVIEWS SECTION ======= */
+.pp-reviews-section { background: #fff; padding: 60px 30px 70px; }
+.pp-reviews-inner { max-width: 1100px; margin: 0 auto; }
+.pp-reviews-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 12px; }
+.pp-reviews-topbar h2 { font-family: 'Playfair Display', serif; font-size: 32px; color: #1E3D1A; }
+.pp-sort-sel { padding: 9px 16px; border: 1.5px solid #D0C8A8; border-radius: 7px; font-size: 13px; font-family: 'Poppins', sans-serif; color: #333; background: #fff; outline: none; cursor: pointer; }
+.pp-reviews-grid { display: grid; grid-template-columns: 280px 1fr; gap: 45px; }
+
+/* Rating Summary */
+.pp-rating-box { background: #FDF5DC; border-radius: 16px; padding: 28px; border: 1px solid #E0D5BC; text-align: center; position: sticky; top: 90px; height: fit-content; }
+.pp-big-rating { font-size: 64px; font-weight: 800; color: #1E3D1A; line-height: 1; }
+.pp-big-stars { font-size: 22px; color: #F5A623; margin: 8px 0; }
+.pp-total-reviews { font-size: 13px; color: #888; margin-bottom: 20px; }
+.pp-bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.pp-bar-lbl { font-size: 12px; color: #666; width: 30px; text-align: right; flex-shrink: 0; }
+.pp-bar-track { flex: 1; height: 8px; background: #E0D5BC; border-radius: 4px; overflow: hidden; }
+.pp-bar-fill { height: 100%; background: #F5A623; border-radius: 4px; }
+.pp-bar-cnt { font-size: 11px; color: #999; width: 26px; text-align: left; }
+.pp-write-review-btn {
+  display: block; width: 100%; margin-top: 20px; padding: 13px;
+  background: #2D5A27; color: #fff; border: none; border-radius: 8px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  font-family: 'Poppins', sans-serif; text-transform: uppercase; letter-spacing: .5px; transition: .3s;
+}
+.pp-write-review-btn:hover { background: #1E3D1A; }
+
+/* Review Cards */
+.pp-review-card { padding: 22px 0; border-bottom: 1px solid #E0D5BC; }
+.pp-review-card:first-child { padding-top: 0; }
+.pp-rc-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+.pp-rc-author-row { display: flex; align-items: center; gap: 12px; }
+.pp-rc-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; color: #2D5A27; flex-shrink: 0;
+  border: 2px solid #E0D5BC; overflow: hidden;
+}
+.pp-rc-name { font-size: 14px; font-weight: 700; color: #1E3D1A; }
+.pp-rc-date { font-size: 12px; color: #aaa; margin-top: 2px; }
+.pp-rc-right { text-align: right; }
+.pp-rc-stars { color: #F5A623; font-size: 16px; }
+.pp-rc-verified { font-size: 11px; color: #25a244; font-weight: 600; }
+.pp-rc-prod-tag { display: inline-block; background: #E8F4E8; color: #2D5A27; font-size: 10px; padding: 2px 9px; border-radius: 10px; border: 1px solid #C8E0C0; margin-bottom: 8px; }
+.pp-rc-title { font-size: 15px; font-weight: 700; color: #1E3D1A; margin-bottom: 6px; }
+.pp-rc-body { font-size: 14px; color: #555; line-height: 1.75; margin-bottom: 12px; }
+.pp-rc-helpful { display: flex; align-items: center; gap: 8px; }
+.pp-rc-helpful span { font-size: 12px; color: #aaa; }
+.pp-helpful-btn { font-size: 12px; color: #888; background: none; border: 1px solid #E0D5BC; padding: 4px 12px; border-radius: 5px; cursor: pointer; font-family: 'Poppins', sans-serif; transition: .2s; }
+.pp-helpful-btn:hover { border-color: #2D5A27; color: #2D5A27; }
+.pp-helpful-btn:disabled { opacity: .6; cursor: default; }
+
+/* Write Review Form */
+.pp-write-form-wrap { display: none; background: #FDF5DC; border-radius: 14px; padding: 28px; border: 1px solid #E0D5BC; margin-bottom: 28px; }
+.pp-write-form-wrap.open { display: block; animation: ppTabIn .4s; }
+.pp-wf-h2 { font-family: 'Playfair Display', serif; font-size: 22px; color: #1E3D1A; margin-bottom: 4px; }
+.pp-wf-sub { font-size: 13px; color: #888; margin-bottom: 22px; }
+.pp-star-picker { display: flex; gap: 6px; margin-bottom: 18px; }
+.pp-star-pick {
+  font-size: 34px; color: #D0C8A8; cursor: pointer; background: none; border: none;
+  padding: 0; line-height: 1; transition: .1s; font-family: 'Poppins', sans-serif;
+}
+.pp-star-pick.lit { color: #F5A623; }
+.pp-wf-field { margin-bottom: 16px; }
+.pp-wf-field label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #888; display: block; margin-bottom: 6px; }
+.pp-wf-field input, .pp-wf-field textarea, .pp-wf-field select {
+  width: 100%; padding: 12px 16px; border: 1.5px solid #D0C8A8; border-radius: 8px;
+  font-size: 14px; font-family: 'Poppins', sans-serif; background: #fff; outline: none; transition: .2s; color: #333;
+}
+.pp-wf-field input:focus, .pp-wf-field textarea:focus { border-color: #2D5A27; }
+.pp-wf-field textarea { height: 120px; resize: vertical; }
+.pp-wf-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pp-wf-actions { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.pp-wf-submit {
+  padding: 13px 36px; background: #2D5A27; color: #fff;
+  border: none; border-radius: 8px; font-size: 14px; font-weight: 700;
+  cursor: pointer; font-family: 'Poppins', sans-serif; text-transform: uppercase; letter-spacing: .5px; transition: .3s;
+}
+.pp-wf-submit:hover { background: #1E3D1A; }
+.pp-wf-cancel { padding: 13px 20px; background: none; color: #888; border: none; font-size: 14px; cursor: pointer; font-family: 'Poppins', sans-serif; }
+
+/* Related Products */
+.pp-related-section { background: #FDF5DC; padding: 55px 30px 70px; }
+.pp-related-inner { max-width: 1100px; margin: 0 auto; }
+.pp-related-head { text-align: center; margin-bottom: 30px; }
+.pp-related-head h2 { font-family: 'Playfair Display', serif; font-size: 32px; color: #1E3D1A; }
+.pp-related-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+.pp-rel-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border: 1px solid #E0D5BC; transition: .3s; }
+.pp-rel-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,0.12); }
+.pp-rel-img { height: 200px; overflow: hidden; background: #F5EDD0; position: relative; }
+.pp-rel-img img { width: 100%; height: 100%; object-fit: cover; transition: .4s; }
+.pp-rel-card:hover .pp-rel-img img { transform: scale(1.05); }
+.pp-rel-sale { position: absolute; top: 10px; left: 10px; background: #2D5A27; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+.pp-rel-body { padding: 14px 14px 15px; }
+.pp-rel-stars { color: #F5A623; font-size: 12px; margin-bottom: 5px; }
+.pp-rel-name { font-size: 12px; font-weight: 700; color: #1E3D1A; text-transform: uppercase; letter-spacing: .3px; margin-bottom: 8px; line-height: 1.3; }
+.pp-rel-price { font-size: 15px; font-weight: 700; color: #1E3D1A; margin-bottom: 10px; }
+.pp-rel-was { font-size: 12px; color: #aaa; text-decoration: line-through; margin-left: 5px; }
+.pp-rel-btn { display: block; width: 100%; padding: 9px; background: #2D5A27; color: #fff; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; text-transform: uppercase; letter-spacing: .5px; transition: .2s; }
+.pp-rel-btn:hover { background: #1E3D1A; }
+
+/* RESPONSIVE */
+@media(max-width:900px) {
+  .pp-grid, .pp-reviews-grid, .pp-related-grid { grid-template-columns: 1fr; }
+  .pp-gallery { position: static; }
+  .pp-related-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+
+<!-- ===== PRODUCT PAGE HTML ===== -->
+<div class="pp-wrap">
+  <div class="pp-breadcrumb">
+    <a href="/">Home</a><span>›</span>
+    <a href="/collections/{{ product.collections.first.handle | default: 'all' }}">{{ product.collections.first.title | default: 'Products' }}</a>
+    <span>›</span>
+    <span class="bc-current">{{ product.title }}</span>
+  </div>
+
+  <div class="pp-grid">
+
+    <!-- ===== LEFT: GALLERY ===== -->
+    <div class="pp-gallery">
+      <div class="pp-main-img-box" id="ppMainImgBox"
+           onclick="ppToggleZoom(this,event)" onmousemove="ppUpdateZoom(this,event)">
+        {% if product.images.size > 0 %}
+          <img id="ppMainImg" src="{{ product.images.first | img_url: '900x' }}" alt="{{ product.title }}">
         {% else %}
-        <div class="gallery-thumbs">
-          <button class="gallery-thumb active">
-            <img src="https://images.unsplash.com/photo-1609205807107-a9cf2a65b2e3?w=150&q=80" alt="Product Image 1">
-          </button>
-          <button class="gallery-thumb" onclick="document.getElementById('mainProductImg').src='https://images.unsplash.com/photo-1612817288484-6f916006741a?w=900&q=85'; document.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active')">
-            <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=150&q=80" alt="Product Image 2">
-          </button>
-          <button class="gallery-thumb" onclick="document.getElementById('mainProductImg').src='https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=900&q=85'; document.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active')">
-            <img src="https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=150&q=80" alt="Product Image 3">
-          </button>
-        </div>
+          <img id="ppMainImg" src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=900&q=90" alt="{{ product.title }}">
         {% endif %}
+        {% if product.compare_at_price > product.price %}
+          <div class="pp-img-sale-badge">SALE</div>
+          <div class="pp-img-off-badge">-{{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}% OFF</div>
+        {% endif %}
+        <div class="pp-zoom-hint">🔍 Click to zoom</div>
+      </div>
 
-        <!-- Trust Mini Badges -->
-        <div class="product-trust-mini">
-          <span>✓ FSSAI Certified</span>
-          <span>✓ GMP Made</span>
-          <span>✓ 100% Natural</span>
-          <span>✓ Lab Tested</span>
+      <div class="pp-thumbs" id="ppThumbs">
+        {% if product.images.size > 1 %}
+          {% for img in product.images %}
+            <div class="pp-thumb {% if forloop.first %}active{% endif %}"
+                 onclick="ppSwitchImg('{{ img | img_url: '900x' }}',this)">
+              <img src="{{ img | img_url: '160x' }}" alt="{{ product.title }}">
+            </div>
+          {% endfor %}
+        {% else %}
+          {% assign demo_imgs = "photo-1608248543803-ba4f8c70ae0b,photo-1556228578-8c89e6adf883,photo-1515879218367-8466d910aaa4,photo-1547592166-23ac45744acd" | split: "," %}
+          {% for d_img in demo_imgs %}
+            <div class="pp-thumb {% if forloop.first %}active{% endif %}"
+                 onclick="ppSwitchImg('https://images.unsplash.com/{{ d_img }}?w=900&q=90',this)">
+              <img src="https://images.unsplash.com/{{ d_img }}?w=160&q=75" alt="{{ product.title }}">
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- ===== RIGHT: INFO ===== -->
+    <div class="pp-info" id="ppInfoPanel">
+      <div class="pp-brand-chip">LIVVRA Ayurvedic</div>
+      <h1 class="pp-title">{{ product.title }}</h1>
+
+      <div class="pp-rating-row">
+        <span class="pp-stars">★★★★★</span>
+        <span class="pp-rating-val">4.9</span>
+        <span class="pp-reviews-link" onclick="ppScrollToReviews()">
+          ({{ product.metafields.reviews.rating_count | default: '127' }} reviews)
+        </span>
+        <span class="pp-sold-chip">🔥 500+ Sold</span>
+      </div>
+
+      <!-- Price -->
+      <div class="pp-price-wrap">
+        <span class="pp-price-now" id="ppPriceNow">
+          <sup>₹</sup>{{ product.price | money_without_currency }}
+        </span>
+        {% if product.compare_at_price > product.price %}
+          <span class="pp-price-was">₹{{ product.compare_at_price | money_without_currency }}</span>
+          <span class="pp-price-save">Save ₹{{ product.compare_at_price | minus: product.price | money_without_currency }}</span>
+        {% endif %}
+        <div class="pp-price-tax">Inclusive of all taxes · Free shipping above ₹799</div>
+      </div>
+
+      <!-- Offer Chips -->
+      <div class="pp-offer-chips">
+        <div class="pp-chip">🚚 Free Shipping ₹799+</div>
+        <div class="pp-chip gold">💰 LIVVRA10 = 10% Off</div>
+        <div class="pp-chip">↩ 7-Day Returns</div>
+        <div class="pp-chip">💳 COD Available</div>
+      </div>
+
+      <!-- Variant Selectors -->
+      {% unless product.has_only_default_variant %}
+        {% for option in product.options_with_values %}
+        <div class="pp-variant-group">
+          <div class="pp-variant-label">
+            {{ option.name }}: <strong id="ppSelOpt{{ forloop.index }}">{{ option.values.first }}</strong>
+          </div>
+          <div class="pp-variant-row">
+            {% for val in option.values %}
+              <button class="pp-var-btn {% if forloop.first %}active{% endif %}"
+                      onclick="ppSelectVariant(this,'{{ option.name }}',{{ forloop.index }})">
+                {{ val }}
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      {% endunless %}
+
+      <!-- Qty + ATC -->
+      <div class="pp-qty-cta-row">
+        <div class="pp-qty-box">
+          <button class="pp-qty-btn" onclick="ppChangeQty(-1)">−</button>
+          <div class="pp-qty-val" id="ppQtyVal">1</div>
+          <button class="pp-qty-btn" onclick="ppChangeQty(1)">+</button>
+        </div>
+        <button class="pp-atc-btn" id="ppAtcBtn" onclick="ppAddToCart()">
+          <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          Add to Cart
+        </button>
+      </div>
+      <button class="pp-buy-now-btn" onclick="ppBuyNow()">⚡ Buy Now — Instant Checkout</button>
+
+      <!-- Trust Strip -->
+      <div class="pp-trust-strip">
+        <div class="pp-trust-item"><span class="pp-trust-icon">🌿</span><strong>100% Natural</strong><span>Pure Herbs</span></div>
+        <div class="pp-trust-item"><span class="pp-trust-icon">✅</span><strong>AYUSH Certified</strong><span>Govt. Approved</span></div>
+        <div class="pp-trust-item"><span class="pp-trust-icon">🧪</span><strong>Lab Tested</strong><span>Every Batch</span></div>
+        <div class="pp-trust-item"><span class="pp-trust-icon">🚚</span><strong>Fast Delivery</strong><span>3–7 Days Pan India</span></div>
+      </div>
+
+      <!-- Pincode Check -->
+      <div>
+        <label class="pp-pincode-label">Check Delivery to Your Pincode</label>
+        <div class="pp-pincode-row">
+          <input class="pp-pincode-input" id="ppPinInput" type="text" maxlength="6" placeholder="Enter 6-digit pincode">
+          <button class="pp-pincode-check-btn" onclick="ppCheckPin()">Check</button>
+        </div>
+        <div id="ppPinResult" class="pp-pincode-result"></div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="pp-tabs">
+        <div class="pp-tab-bar">
+          <button class="pp-tab-btn active" onclick="ppSwitchTab('desc',this)">Description</button>
+          <button class="pp-tab-btn" onclick="ppSwitchTab('ing',this)">Ingredients</button>
+          <button class="pp-tab-btn" onclick="ppSwitchTab('use',this)">How to Use</button>
+          <button class="pp-tab-btn" onclick="ppSwitchTab('ship',this)">Shipping</button>
+        </div>
+
+        <div class="pp-tab-panel active" id="pptab-desc">
+          {{ product.description | default: '<p>LIVVRA brings you the finest Ayurvedic products crafted from premium natural ingredients, following time-tested traditional formulas. Every ingredient is ethically sourced, rigorously tested for purity and potency. AYUSH certified and GMP manufactured — safe, effective, genuinely natural.</p>' }}
+        </div>
+
+        <div class="pp-tab-panel" id="pptab-ing">
+          <h4>Key Ingredients</h4>
+          <div class="pp-ingredient-grid">
+            <div class="pp-ing-chip">🌸 Kumkuma (Saffron)</div>
+            <div class="pp-ing-chip">🌿 Chandan (Sandalwood)</div>
+            <div class="pp-ing-chip">🌺 Lodhra Extract</div>
+            <div class="pp-ing-chip">🍃 Manjistha Root</div>
+            <div class="pp-ing-chip">💧 Cold-Press Sesame Oil</div>
+            <div class="pp-ing-chip">🌱 Yashtimadhu</div>
+            <div class="pp-ing-chip">🌼 Turmeric Extract</div>
+            <div class="pp-ing-chip">🍵 Neem Leaf</div>
+          </div>
+          <p style="font-size:12px;color:#999;margin-top:12px;">⚠️ Full ingredient list on packaging. Patch test recommended for sensitive skin.</p>
+        </div>
+
+        <div class="pp-tab-panel" id="pptab-use">
+          <div class="pp-how-step"><div class="pp-step-num">1</div><div class="pp-step-text"><strong>Cleanse</strong> your skin thoroughly with a mild cleanser</div></div>
+          <div class="pp-how-step"><div class="pp-step-num">2</div><div class="pp-step-text">Take <strong>3–5 drops</strong> on your fingertips and warm between palms</div></div>
+          <div class="pp-how-step"><div class="pp-step-num">3</div><div class="pp-step-text"><strong>Massage gently</strong> in upward circular motions for 2–3 minutes</div></div>
+          <div class="pp-how-step"><div class="pp-step-num">4</div><div class="pp-step-text">Apply <strong>every night before sleeping</strong> for maximum results</div></div>
+          <div class="pp-how-step"><div class="pp-step-num">5</div><div class="pp-step-text">Use <strong>consistently for 30 days</strong> for visible skin transformation</div></div>
+          <div class="pp-pro-tip">💡 <strong>Pro Tip:</strong> Apply on slightly damp skin for deeper penetration and better absorption.</div>
+        </div>
+
+        <div class="pp-tab-panel" id="pptab-ship">
+          <div class="pp-shipping-row"><span class="ship-icon">🚚</span><div><h5>Standard Delivery (Free ₹799+)</h5><p>3–7 business days across all India. ₹49 below ₹799.</p></div></div>
+          <div class="pp-shipping-row"><span class="ship-icon">⚡</span><div><h5>Express Delivery</h5><p>1–3 days in major cities. ₹149 additional.</p></div></div>
+          <div class="pp-shipping-row"><span class="ship-icon">📦</span><div><h5>Safe Packaging</h5><p>Tamper-proof, eco-friendly box with QR authentication seal.</p></div></div>
+          <div class="pp-shipping-row"><span class="ship-icon">↩</span><div><h5>7-Day Easy Returns</h5><p>Damaged or wrong product? Contact us within 7 days. Full refund processed in 5–7 days.</p></div></div>
         </div>
       </div>
 
-      <!-- Right: Product Info -->
-      <div class="product-info" data-animate="fade-right">
+    </div>
+  </div>
+</div>
 
-        <!-- Product Category -->
-        <div class="product-category-tag">
-          {{ product.type | default: 'Ayurvedic Wellness' }}
+<!-- ========== STICKY ATC BAR ========== -->
+<div class="pp-sticky-bar" id="ppStickyBar">
+  <div class="pp-sticky-prod">
+    {% if product.images.first %}
+      <img class="pp-sticky-img" src="{{ product.images.first | img_url: '100x' }}" alt="{{ product.title }}">
+    {% else %}
+      <img class="pp-sticky-img" src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=100&q=80" alt="{{ product.title }}">
+    {% endif %}
+    <div>
+      <div class="pp-sticky-name">{{ product.title }}</div>
+      <div class="pp-sticky-price">₹{{ product.price | money_without_currency }}/-</div>
+    </div>
+  </div>
+  <button class="pp-sticky-add-btn" onclick="ppAddToCart()">🛒 Add to Cart</button>
+</div>
+
+<!-- ========== REVIEWS SECTION ========== -->
+<section class="pp-reviews-section" id="ppReviewsSection">
+  <div class="pp-reviews-inner">
+    <div class="pp-reviews-topbar">
+      <h2>Customer Reviews</h2>
+      <select class="pp-sort-sel">
+        <option>Most Recent</option>
+        <option>Highest Rated</option>
+        <option>Lowest Rated</option>
+        <option>Most Helpful</option>
+      </select>
+    </div>
+
+    <div class="pp-reviews-grid">
+      <!-- Rating Summary -->
+      <div>
+        <div class="pp-rating-box">
+          <div class="pp-big-rating">4.9</div>
+          <div class="pp-big-stars">★★★★★</div>
+          <div class="pp-total-reviews">Based on 127 reviews</div>
+          <div class="pp-bar-row"><span class="pp-bar-lbl">5★</span><div class="pp-bar-track"><div class="pp-bar-fill" style="width:87%"></div></div><span class="pp-bar-cnt">111</span></div>
+          <div class="pp-bar-row"><span class="pp-bar-lbl">4★</span><div class="pp-bar-track"><div class="pp-bar-fill" style="width:10%"></div></div><span class="pp-bar-cnt">13</span></div>
+          <div class="pp-bar-row"><span class="pp-bar-lbl">3★</span><div class="pp-bar-track"><div class="pp-bar-fill" style="width:2%"></div></div><span class="pp-bar-cnt">2</span></div>
+          <div class="pp-bar-row"><span class="pp-bar-lbl">2★</span><div class="pp-bar-track"><div class="pp-bar-fill" style="width:1%"></div></div><span class="pp-bar-cnt">1</span></div>
+          <div class="pp-bar-row"><span class="pp-bar-lbl">1★</span><div class="pp-bar-track"><div class="pp-bar-fill" style="width:0%"></div></div><span class="pp-bar-cnt">0</span></div>
+          <button class="pp-write-review-btn" onclick="ppToggleReviewForm()">✍ Write a Review</button>
         </div>
+      </div>
 
-        <!-- Title -->
-        <h1 class="product-title">{{ product.title }}</h1>
-
-        <!-- Rating -->
-        <div class="product-rating">
-          <span class="stars" style="font-size: 16px;">★★★★★</span>
-          <span class="rating-num">4.9</span>
-          <span class="rating-count">(1,200+ reviews)</span>
-          <a href="#reviews" class="rating-link">Read all reviews</a>
-        </div>
-
-        <!-- Price -->
-        <div class="product-price-block">
-          {% if product.compare_at_price > product.price %}
-            <span class="prod-price-current">{{ product.price | money }}</span>
-            <span class="prod-price-original">{{ product.compare_at_price | money }}</span>
-            <span class="prod-price-savings badge badge-sale">
-              Save {{ product.compare_at_price | minus: product.price | money }}
-            </span>
-          {% else %}
-            <span class="prod-price-current">{{ product.price | money }}</span>
-          {% endif %}
-          <div class="prod-tax-note">Inclusive of all taxes • Free shipping above ₹599</div>
-        </div>
-
-        <!-- Short Description -->
-        <div class="product-short-desc">
-          <p>{{ product.description | strip_html | truncate: 200 }}</p>
-        </div>
-
-        <!-- Variants (if any) -->
-        {% if product.variants.size > 1 %}
-        <div class="product-variants">
-          {% for option in product.options_with_values %}
-          <div class="variant-group">
-            <label class="variant-label">{{ option.name }}: <strong id="selected-{{ option.name | handleize }}">{{ option.selected_value }}</strong></label>
-            <div class="variant-options">
-              {% for value in option.values %}
-              <button class="variant-btn {% if value == option.selected_value %}active{% endif %}" 
-                      onclick="document.getElementById('selected-{{ option.name | handleize }}').textContent='{{ value }}'; document.querySelectorAll('.variant-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active')">
-                {{ value }}
-              </button>
-              {% endfor %}
+      <!-- Reviews List + Form -->
+      <div>
+        <!-- WRITE A REVIEW FORM -->
+        <div class="pp-write-form-wrap" id="ppWriteForm">
+          <h3 class="pp-wf-h2">Write a Review</h3>
+          <p class="pp-wf-sub">Share your experience with {{ product.title }}</p>
+          <div class="pp-wf-field">
+            <label>Your Rating <span style="color:#E53E3E">*</span></label>
+            <div class="pp-star-picker" id="ppStarPicker">
+              <button class="pp-star-pick lit" onclick="ppSetRating(1)">★</button>
+              <button class="pp-star-pick lit" onclick="ppSetRating(2)">★</button>
+              <button class="pp-star-pick lit" onclick="ppSetRating(3)">★</button>
+              <button class="pp-star-pick lit" onclick="ppSetRating(4)">★</button>
+              <button class="pp-star-pick lit" onclick="ppSetRating(5)">★</button>
             </div>
           </div>
-          {% endfor %}
-        </div>
-        {% endif %}
-
-        <!-- Quantity -->
-        <div class="product-quantity-wrap">
-          <label class="qty-label">Quantity:</label>
-          <div class="qty-control">
-            <button class="qty-btn" id="qtyMinus" onclick="let q=document.getElementById('qty'); if(q.value>1) q.value--">−</button>
-            <input type="number" id="qty" value="1" min="1" max="10" class="qty-input">
-            <button class="qty-btn" id="qtyPlus" onclick="document.getElementById('qty').value=parseInt(document.getElementById('qty').value)+1">+</button>
-          </div>
-        </div>
-
-        <!-- Add to Cart -->
-        <form action="/cart/add" method="post" enctype="multipart/form-data" id="productForm">
-          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-          <input type="hidden" name="quantity" id="formQty" value="1">
-
-          <div class="product-add-buttons">
-            <button type="submit" class="btn btn-primary btn-lg product-add-cart ripple-effect" style="flex:1;" onclick="document.getElementById('formQty').value=document.getElementById('qty').value">
-              🛒 Add to Cart
-            </button>
-            <a href="/cart" class="btn btn-gold btn-lg product-buy-now" style="flex:1;">
-              ⚡ Buy Now
-            </a>
-          </div>
-        </form>
-
-        <!-- EMI Note -->
-        <div class="emi-note">
-          💳 EMI available from ₹{{ product.price | divided_by: 300 | round }}/month via credit card
-        </div>
-
-        <!-- Key Benefits -->
-        <div class="product-key-benefits">
-          <h4>Key Benefits</h4>
-          <div class="benefits-grid-mini">
-            {% assign benefits = product.description | strip_html | split: '<li>' %}
-            {% if product.handle == 'kumkumadi-beauty-oil' %}
-              <div class="benefit-chip">✨ Brightens Skin</div>
-              <div class="benefit-chip">🌙 Overnight Nourishment</div>
-              <div class="benefit-chip">🌸 Reduces Dark Spots</div>
-              <div class="benefit-chip">💧 Deep Hydration</div>
-            {% elsif product.handle == 'livvra-gold-shilajit-resin' %}
-              <div class="benefit-chip">⚡ Boosts Energy</div>
-              <div class="benefit-chip">💪 Muscle Strength</div>
-              <div class="benefit-chip">🧠 Mental Clarity</div>
-              <div class="benefit-chip">❤️ Vitality Support</div>
-            {% elsif product.handle contains 'yeast-protein' %}
-              <div class="benefit-chip">🥛 25g Protein</div>
-              <div class="benefit-chip">🌱 Dairy-Free</div>
-              <div class="benefit-chip">🍃 0g Added Sugar</div>
-              <div class="benefit-chip">💊 With Probiotics</div>
-            {% elsif product.handle contains 'dy-b-fuel' %}
-              <div class="benefit-chip">🍃 Blood Sugar Balance</div>
-              <div class="benefit-chip">🌿 18 Herbs</div>
-              <div class="benefit-chip">⚡ Fast Absorption</div>
-              <div class="benefit-chip">✅ GMP Certified</div>
-            {% elsif product.handle contains 'nabhyam' %}
-              <div class="benefit-chip">😴 Better Sleep</div>
-              <div class="benefit-chip">🌿 Navel Therapy</div>
-              <div class="benefit-chip">🧘 Deep Relaxation</div>
-              <div class="benefit-chip">💧 Deep Hydration</div>
-            {% else %}
-              <div class="benefit-chip">🌿 100% Natural</div>
-              <div class="benefit-chip">✅ FSSAI Certified</div>
-              <div class="benefit-chip">🔬 GMP Made</div>
-              <div class="benefit-chip">❤️ Trusted by 50K+</div>
-            {% endif %}
-          </div>
-        </div>
-
-        <!-- Product Details Tabs -->
-        <div class="product-tabs">
-          <div class="tab-list">
-            <button class="tab-btn active" data-tab="description">Description</button>
-            <button class="tab-btn" data-tab="ingredients">Ingredients</button>
-            <button class="tab-btn" data-tab="how-to-use">How to Use</button>
-            <button class="tab-btn" data-tab="shipping">Shipping</button>
-          </div>
-
-          <div class="tab-content active" id="tab-description">
-            <div class="product-description-content">
-              {{ product.description }}
+          <div class="pp-wf-2col">
+            <div class="pp-wf-field">
+              <label>Your Name <span style="color:#E53E3E">*</span></label>
+              <input type="text" id="ppRevName" placeholder="e.g. Priya Sharma">
+            </div>
+            <div class="pp-wf-field">
+              <label>Email <span style="color:#E53E3E">*</span></label>
+              <input type="email" id="ppRevEmail" placeholder="yourname@email.com">
             </div>
           </div>
-
-          <div class="tab-content" id="tab-ingredients">
-            <div class="ingredients-content">
-              {% if product.handle == 'kumkumadi-beauty-oil' %}
-                <p><strong>Key Ingredients:</strong></p>
-                <ul>
-                  <li>🌸 <strong>Kumkumadi (Saffron/Kesar)</strong> — Brightens complexion, reduces dark spots</li>
-                  <li>🐐 <strong>Goat Milk</strong> — Deep nourishment, skin softening</li>
-                  <li>🌿 <strong>Sesame Oil Base</strong> — Rich in antioxidants, penetrates deep</li>
-                  <li>🌺 <strong>Rare Ayurvedic Herbs</strong> — 25+ herbs in traditional formulation</li>
-                </ul>
-              {% elsif product.handle == 'livvra-gold-shilajit-resin' %}
-                <p><strong>Key Ingredients:</strong></p>
-                <ul>
-                  <li>⚡ <strong>Shilajit Resin</strong> — 75% Fulvic Acid standardized</li>
-                  <li>✨ <strong>Swarn Bhasma (Gold Bhasma)</strong> — Premium gold preparation</li>
-                  <li>🌿 <strong>Ashwagandha Extract</strong> — Adaptogenic support</li>
-                  <li>💪 <strong>Mucuna Pruriens</strong> — Natural testosterone support</li>
-                </ul>
-              {% elsif product.handle contains 'yeast-protein' %}
-                <p><strong>Key Ingredients per serving:</strong></p>
-                <ul>
-                  <li>💪 <strong>Fermented Yeast Protein</strong> — 25g complete protein</li>
-                  <li>🌿 <strong>Panax Ginseng</strong> — 285.8mg adaptogenic support</li>
-                  <li>🍄 <strong>Mucuna Pruriens</strong> — 285.8mg energy support</li>
-                  <li>🦠 <strong>Probiotics</strong> — 25 Billion CFU gut health</li>
-                  <li>🔬 <strong>Digestive Enzymes</strong> — Enhanced protein absorption</li>
-                </ul>
-              {% else %}
-                <p>All LIVVRA products are formulated with 100% natural, FSSAI-certified ingredients. Detailed ingredient list available on product packaging.</p>
-              {% endif %}
-              <div class="ingredient-disclaimer">
-                <small>⚠️ If you have known allergies, please check the full ingredient list on the packaging before use.</small>
-              </div>
+          <div class="pp-wf-field">
+            <label>Review Title <span style="color:#E53E3E">*</span></label>
+            <input type="text" id="ppRevTitle" placeholder="Summarize your experience in one line">
+          </div>
+          <div class="pp-wf-field">
+            <label>Your Review <span style="color:#E53E3E">*</span></label>
+            <textarea id="ppRevBody" placeholder="Tell others about your experience with this product — results, texture, smell, how you used it..."></textarea>
+          </div>
+          <div class="pp-wf-2col">
+            <div class="pp-wf-field">
+              <label>Your City</label>
+              <input type="text" id="ppRevCity" placeholder="Mumbai, Delhi, Pune...">
+            </div>
+            <div class="pp-wf-field">
+              <label>Skin / Body Type</label>
+              <select id="ppRevSkin">
+                <option value="">Select (optional)</option>
+                <option>Dry Skin</option>
+                <option>Oily Skin</option>
+                <option>Combination Skin</option>
+                <option>Normal Skin</option>
+                <option>Sensitive Skin</option>
+              </select>
             </div>
           </div>
-
-          <div class="tab-content" id="tab-how-to-use">
-            <div class="how-to-content">
-              {% if product.handle == 'kumkumadi-beauty-oil' %}
-                <ol class="how-to-steps">
-                  <li><strong>Cleanse</strong> your face thoroughly before application</li>
-                  <li>Take <strong>2-3 drops</strong> of Kumkumadi Oil on your fingertips</li>
-                  <li><strong>Gently massage</strong> in circular motions for 2-3 minutes</li>
-                  <li>Apply at <strong>night before sleeping</strong> for best results</li>
-                  <li>Use <strong>consistently for 30 days</strong> for visible results</li>
-                </ol>
-                <div class="pro-tip">💡 <strong>Pro Tip:</strong> Apply after steaming for deeper penetration</div>
-              {% elsif product.handle == 'livvra-gold-shilajit-resin' %}
-                <ol class="how-to-steps">
-                  <li>Take a <strong>pea-sized amount</strong> (300-500mg) of Shilajit resin</li>
-                  <li>Dissolve in <strong>warm water, milk, or honey</strong> (not boiling)</li>
-                  <li>Consume <strong>once or twice daily</strong>, preferably on empty stomach</li>
-                  <li>Continue for <strong>minimum 90 days</strong> for full benefits</li>
-                </ol>
-                <div class="pro-tip">💡 <strong>Pro Tip:</strong> Take in the morning for all-day energy</div>
-              {% elsif product.handle contains 'yeast-protein' %}
-                <ol class="how-to-steps">
-                  <li>Add <strong>1 scoop (30g)</strong> to 200-250ml of water or milk</li>
-                  <li><strong>Shake or blend</strong> until well mixed</li>
-                  <li>Consume <strong>post-workout</strong> or as a meal supplement</li>
-                  <li>Can be taken <strong>1-2 times daily</strong> based on protein goals</li>
-                </ol>
-              {% else %}
-                <p>Please follow the usage instructions on the product label. For personalized guidance, consult our wellness experts via WhatsApp.</p>
-              {% endif %}
-            </div>
-          </div>
-
-          <div class="tab-content" id="tab-shipping">
-            <div class="shipping-info">
-              <div class="shipping-item">
-                <span>🚚</span>
-                <div>
-                  <h4>Standard Delivery</h4>
-                  <p>3-5 business days • Free above ₹599 • ₹49 below ₹599</p>
-                </div>
-              </div>
-              <div class="shipping-item">
-                <span>⚡</span>
-                <div>
-                  <h4>Express Delivery</h4>
-                  <p>1-2 business days • ₹149 additional charge</p>
-                </div>
-              </div>
-              <div class="shipping-item">
-                <span>📦</span>
-                <div>
-                  <h4>Packaging</h4>
-                  <p>Tamper-proof, eco-friendly packaging with QR code authentication</p>
-                </div>
-              </div>
-              <div class="shipping-item">
-                <span>↩️</span>
-                <div>
-                  <h4>Returns</h4>
-                  <p>7-day return policy for damaged or incorrect items. Share unboxing video for instant resolution.</p>
-                </div>
-              </div>
-            </div>
+          <div class="pp-wf-actions">
+            <button class="pp-wf-submit" onclick="ppSubmitReview()">Submit Review →</button>
+            <button class="pp-wf-cancel" onclick="ppToggleReviewForm()">Cancel</button>
           </div>
         </div>
 
-        <!-- Pincode Check -->
-        <div class="pincode-check">
-          <h4>Check Delivery</h4>
-          <div class="pincode-input-wrap">
-            <input type="text" id="pincodeInput" placeholder="Enter your pincode" maxlength="6" pattern="[0-9]{6}">
-            <button onclick="checkPincode()" class="btn btn-primary btn-sm">Check</button>
-          </div>
-          <div id="pincodeResult" class="pincode-result"></div>
-        </div>
+        <!-- Existing Reviews -->
+        <div id="ppReviewsList">
 
+          <div class="pp-review-card">
+            <div class="pp-rc-header">
+              <div class="pp-rc-author-row">
+                <div class="pp-rc-avatar" style="background:#E8F4E8;">P</div>
+                <div><div class="pp-rc-name">Priya Sharma</div><div class="pp-rc-date">June 28, 2026 · Mumbai</div></div>
+              </div>
+              <div class="pp-rc-right"><div class="pp-rc-stars">★★★★★</div><div class="pp-rc-verified">✓ Verified Purchase</div></div>
+            </div>
+            <div class="pp-rc-prod-tag">{{ product.title }}</div>
+            <div class="pp-rc-title">Absolutely transforms your skin in 3 weeks!</div>
+            <div class="pp-rc-body">I was very skeptical at first because I've tried so many oils before. But this is genuinely different — my dark spots have faded noticeably, skin feels so soft and hydrated. The texture is light and non-greasy. Goes on smooth and absorbs quickly. I've already recommended it to 4 friends. Would 100% buy again!</div>
+            <div class="pp-rc-helpful"><span>Helpful?</span><button class="pp-helpful-btn" onclick="ppHelpful(this,42)">👍 Yes (42)</button><button class="pp-helpful-btn" onclick="ppHelpful(this,3)">👎 No (3)</button></div>
+          </div>
+
+          <div class="pp-review-card">
+            <div class="pp-rc-header">
+              <div class="pp-rc-author-row">
+                <div class="pp-rc-avatar" style="background:#E8F0FF;">R</div>
+                <div><div class="pp-rc-name">Rahul Verma</div><div class="pp-rc-date">June 20, 2026 · Delhi NCR</div></div>
+              </div>
+              <div class="pp-rc-right"><div class="pp-rc-stars">★★★★★</div><div class="pp-rc-verified">✓ Verified Purchase</div></div>
+            </div>
+            <div class="pp-rc-prod-tag">{{ product.title }}</div>
+            <div class="pp-rc-title">Best Ayurvedic product I have ever used</div>
+            <div class="pp-rc-body">Quality is top-notch. You can tell by the aroma and texture that it's completely natural. Fast delivery, excellent packaging. The product works wonders. I gifted it to my mother too and she loves it. Very trustworthy brand — rare to find genuine Ayurvedic products like this.</div>
+            <div class="pp-rc-helpful"><span>Helpful?</span><button class="pp-helpful-btn" onclick="ppHelpful(this,28)">👍 Yes (28)</button><button class="pp-helpful-btn" onclick="ppHelpful(this,1)">👎 No (1)</button></div>
+          </div>
+
+          <div class="pp-review-card">
+            <div class="pp-rc-header">
+              <div class="pp-rc-author-row">
+                <div class="pp-rc-avatar" style="background:#FFF0E8;">A</div>
+                <div><div class="pp-rc-name">Anjali Patel</div><div class="pp-rc-date">June 15, 2026 · Ahmedabad</div></div>
+              </div>
+              <div class="pp-rc-right"><div class="pp-rc-stars">★★★★★</div><div class="pp-rc-verified">✓ Verified Purchase</div></div>
+            </div>
+            <div class="pp-rc-prod-tag">{{ product.title }}</div>
+            <div class="pp-rc-title">Genuine Ayurvedic formula — no marketing gimmicks</div>
+            <div class="pp-rc-body">Finally found a real Ayurvedic product that actually works! So many brands put "herbal" on the label but have chemicals inside. LIVVRA is different — you can feel the purity. My skin has never looked better at 35. Worth every rupee. Will definitely repurchase.</div>
+            <div class="pp-rc-helpful"><span>Helpful?</span><button class="pp-helpful-btn" onclick="ppHelpful(this,19)">👍 Yes (19)</button><button class="pp-helpful-btn" onclick="ppHelpful(this,0)">👎 No (0)</button></div>
+          </div>
+
+          <div class="pp-review-card">
+            <div class="pp-rc-header">
+              <div class="pp-rc-author-row">
+                <div class="pp-rc-avatar" style="background:#F0E8FF;">S</div>
+                <div><div class="pp-rc-name">Suresh Kumar</div><div class="pp-rc-date">June 10, 2026 · Bangalore</div></div>
+              </div>
+              <div class="pp-rc-right"><div class="pp-rc-stars">★★★★☆</div><div class="pp-rc-verified">✓ Verified Purchase</div></div>
+            </div>
+            <div class="pp-rc-prod-tag">{{ product.title }}</div>
+            <div class="pp-rc-title">Good product, takes time to show results</div>
+            <div class="pp-rc-body">Overall good quality. I was expecting faster results but my wife says my skin looks cleaner now. Been using for 6 weeks. The packaging is premium and the bottle feels luxurious. Customer support was very helpful when I had a question. Would recommend to be patient and consistent.</div>
+            <div class="pp-rc-helpful"><span>Helpful?</span><button class="pp-helpful-btn" onclick="ppHelpful(this,11)">👍 Yes (11)</button><button class="pp-helpful-btn" onclick="ppHelpful(this,2)">👎 No (2)</button></div>
+          </div>
+
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<style>
-.product-breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--text-light);
-  margin-bottom: 32px;
-  font-family: 'Poppins', sans-serif;
-}
-.product-breadcrumb a { color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
-.product-breadcrumb a:hover { color: var(--green-dark); }
-.product-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  align-items: flex-start;
-}
-.gallery-main {
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  background: #f8f8f8;
-  aspect-ratio: 1/1;
-  cursor: zoom-in;
-}
-.gallery-main-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transition: transform 0.3s;
-}
-.gallery-main:hover .gallery-main-img { transform: scale(1.03); }
-.gallery-zoom-btn {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  background: rgba(255,255,255,0.9);
-  border: none;
-  border-radius: 8px;
-  padding: 8px;
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-}
-.product-img-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  background: #e63946;
-  color: #fff;
-  font-family: 'Poppins', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 6px 14px;
-  border-radius: 8px;
-}
-.gallery-thumbs {
-  display: flex;
-  gap: 10px;
-  margin-top: 14px;
-  flex-wrap: wrap;
-}
-.gallery-thumb {
-  width: 72px;
-  height: 72px;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 2px solid var(--border);
-  cursor: pointer;
-  transition: border-color 0.2s;
-  padding: 0;
-  background: none;
-}
-.gallery-thumb.active { border-color: var(--green-dark); }
-.gallery-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.gallery-thumb:hover { border-color: var(--gold); }
-.product-trust-mini {
-  display: flex;
-  gap: 10px;
-  margin-top: 16px;
-  flex-wrap: wrap;
-}
-.product-trust-mini span {
-  font-size: 11px;
-  font-family: 'Poppins', sans-serif;
-  color: var(--green-dark);
-  font-weight: 600;
-  background: var(--green-light);
-  padding: 4px 10px;
-  border-radius: 20px;
-}
-.product-category-tag {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  margin-bottom: 10px;
-  font-family: 'Poppins', sans-serif;
-}
-.product-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(26px, 3vw, 38px);
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1.15;
-  margin: 0 0 16px;
-}
-.product-rating {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-.rating-num { font-weight: 700; color: var(--green-dark); font-family: 'Poppins', sans-serif; font-size: 15px; }
-.rating-count { font-size: 12.5px; color: var(--text-light); font-family: 'Poppins', sans-serif; }
-.rating-link { font-size: 12.5px; color: var(--green-dark); text-decoration: underline; font-family: 'Poppins', sans-serif; }
-.product-price-block { margin-bottom: 20px; }
-.prod-price-current {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 44px;
-  font-weight: 700;
-  color: var(--green-dark);
-  line-height: 1;
-}
-.prod-price-original {
-  font-size: 18px;
-  color: var(--text-light);
-  text-decoration: line-through;
-  margin-left: 10px;
-}
-.prod-price-savings { margin-left: 10px; font-size: 13px; vertical-align: middle; }
-.prod-tax-note { font-size: 12px; color: var(--text-light); margin-top: 6px; font-family: 'Poppins', sans-serif; }
-.product-short-desc { margin-bottom: 20px; }
-.product-short-desc p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; font-family: 'Poppins', sans-serif; }
-.product-variants { margin-bottom: 20px; }
-.variant-group { margin-bottom: 16px; }
-.variant-label { font-family: 'Poppins', sans-serif; font-size: 13.5px; font-weight: 600; color: var(--text-primary); display: block; margin-bottom: 10px; }
-.variant-options { display: flex; gap: 8px; flex-wrap: wrap; }
-.variant-btn {
-  padding: 8px 18px;
-  border: 2px solid var(--border);
-  border-radius: 8px;
-  background: #fff;
-  font-family: 'Poppins', sans-serif;
-  font-size: 13.5px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.variant-btn:hover, .variant-btn.active {
-  border-color: var(--green-dark);
-  background: var(--green-light);
-  color: var(--green-dark);
-}
-.product-quantity-wrap {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-.qty-label { font-family: 'Poppins', sans-serif; font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
-.qty-control {
-  display: flex;
-  align-items: center;
-  border: 2px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-}
-.qty-btn {
-  width: 40px; height: 40px;
-  background: #f5f5f5;
-  border: none;
-  font-size: 18px;
-  cursor: pointer;
-  transition: background 0.2s;
-  font-family: 'Poppins', sans-serif;
-}
-.qty-btn:hover { background: var(--green-light); }
-.qty-input {
-  width: 50px; height: 40px;
-  border: none;
-  outline: none;
-  text-align: center;
-  font-family: 'Poppins', sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-.product-add-buttons { display: flex; gap: 12px; margin-bottom: 14px; }
-.emi-note { font-size: 12px; color: var(--text-secondary); font-family: 'Poppins', sans-serif; margin-bottom: 24px; }
-.product-key-benefits { margin-bottom: 24px; }
-.product-key-benefits h4 { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; color: var(--text-primary); margin: 0 0 12px; }
-.benefits-grid-mini { display: flex; gap: 8px; flex-wrap: wrap; }
-.benefit-chip {
-  background: var(--green-light);
-  border: 1px solid #c3dece;
-  color: var(--green-dark);
-  padding: 7px 14px;
-  border-radius: 50px;
-  font-size: 12.5px;
-  font-weight: 600;
-  font-family: 'Poppins', sans-serif;
-}
-.product-tabs { margin-top: 0; }
-.tab-list {
-  display: flex;
-  gap: 0;
-  border-bottom: 2px solid var(--border);
-  margin-bottom: 20px;
-}
-.tab-btn {
-  padding: 12px 20px;
-  border: none;
-  background: none;
-  font-family: 'Poppins', sans-serif;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  cursor: pointer;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -2px;
-  transition: all 0.2s;
-}
-.tab-btn.active {
-  color: var(--green-dark);
-  border-bottom-color: var(--green-dark);
-}
-.tab-content { display: none; }
-.tab-content.active { display: block; }
-.product-description-content { font-size: 14px; color: var(--text-secondary); line-height: 1.8; font-family: 'Poppins', sans-serif; }
-.product-description-content h2 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--green-dark); margin: 16px 0 10px; }
-.product-description-content ul { padding-left: 20px; }
-.product-description-content ul li { margin-bottom: 6px; }
-.ingredients-content ul { padding-left: 0; list-style: none; }
-.ingredients-content ul li { font-size: 13.5px; color: var(--text-secondary); padding: 8px 0; border-bottom: 1px solid #f5f5f5; font-family: 'Poppins', sans-serif; }
-.ingredient-disclaimer { margin-top: 16px; padding: 10px; background: #fffbf0; border-radius: 8px; border-left: 3px solid var(--gold); }
-.how-to-steps { padding-left: 20px; }
-.how-to-steps li { font-size: 13.5px; color: var(--text-secondary); padding: 8px 0; font-family: 'Poppins', sans-serif; line-height: 1.6; }
-.pro-tip { background: var(--green-light); border-radius: 8px; padding: 12px 16px; font-size: 13px; color: var(--green-dark); font-family: 'Poppins', sans-serif; margin-top: 16px; }
-.shipping-info { display: flex; flex-direction: column; gap: 16px; }
-.shipping-item { display: flex; gap: 14px; font-size: 32px; }
-.shipping-item div h4 { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; margin: 0 0 4px; }
-.shipping-item div p { font-size: 13px; color: var(--text-secondary); margin: 0; font-family: 'Poppins', sans-serif; }
-.pincode-check { margin-top: 24px; padding: 20px; background: #f9f9f9; border-radius: 12px; }
-.pincode-check h4 { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; margin: 0 0 12px; color: var(--text-primary); }
-.pincode-input-wrap { display: flex; gap: 10px; }
-.pincode-input-wrap input {
-  flex: 1;
-  border: 2px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
-  outline: none;
-  transition: border-color 0.2s;
-}
-.pincode-input-wrap input:focus { border-color: var(--green-dark); }
-.pincode-result { margin-top: 10px; font-size: 13px; font-family: 'Poppins', sans-serif; }
-@media (max-width: 900px) {
-  .product-layout { grid-template-columns: 1fr; gap: 32px; }
-  .product-add-buttons { flex-direction: column; }
-}
-</style>
+<!-- ========== RELATED PRODUCTS ========== -->
+<section class="pp-related-section">
+  <div class="pp-related-inner">
+    <div class="pp-related-head"><h2>You May Also Like</h2></div>
+    <div class="pp-related-grid">
+      {% assign related_all = collections.all.products %}
+      {% assign shown = 0 %}
+      {% for rp in related_all %}
+        {% unless rp.id == product.id %}
+          {% if shown < 4 %}
+            <div class="pp-rel-card">
+              <div class="pp-rel-img">
+                {% if rp.compare_at_price > rp.price %}<div class="pp-rel-sale">SALE</div>{% endif %}
+                {% if rp.images.first %}
+                  <img src="{{ rp.images.first | img_url: '500x' }}" alt="{{ rp.title }}">
+                {% else %}
+                  <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500&q=80" alt="{{ rp.title }}">
+                {% endif %}
+              </div>
+              <div class="pp-rel-body">
+                <div class="pp-rel-stars">★★★★★</div>
+                <div class="pp-rel-name">{{ rp.title }}</div>
+                <div>
+                  <span class="pp-rel-price">₹{{ rp.price | money_without_currency }}/-</span>
+                  {% if rp.compare_at_price > rp.price %}<span class="pp-rel-was">₹{{ rp.compare_at_price | money_without_currency }}</span>{% endif %}
+                </div>
+                <button class="pp-rel-btn" style="margin-top:10px" onclick="window.location='/products/{{ rp.handle }}'">View Product</button>
+              </div>
+            </div>
+            {% assign shown = shown | plus: 1 %}
+          {% endif %}
+        {% endunless %}
+      {% else %}
+        {% assign demo_rel = "Kumkumadi Beauty Oil|1299|1799,Gold Shilajit Resin|2199|2999,Nabhyam Amrit Oil|999|1299,Yeast Protein Mango|1799|2299" | split: "," %}
+        {% for dr in demo_rel %}
+          {% assign drd = dr | split: "|" %}
+          <div class="pp-rel-card">
+            <div class="pp-rel-img"><div class="pp-rel-sale">SALE</div><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500&q=80" alt="{{ drd[0] }}"></div>
+            <div class="pp-rel-body">
+              <div class="pp-rel-stars">★★★★★</div>
+              <div class="pp-rel-name">{{ drd[0] }}</div>
+              <div><span class="pp-rel-price">₹{{ drd[1] }}/-</span><span class="pp-rel-was">₹{{ drd[2] }}</span></div>
+              <button class="pp-rel-btn" style="margin-top:10px">View Product</button>
+            </div>
+          </div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
 
+<!-- ========== JAVASCRIPT ========== -->
 <script>
-// Tab switching
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', function() {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-    this.classList.add('active');
-    document.getElementById('tab-' + this.dataset.tab).classList.add('active');
-  });
-});
+// Image Switch
+function ppSwitchImg(src, thumb) {
+  document.getElementById('ppMainImg').src = src;
+  document.querySelectorAll('.pp-thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+  document.getElementById('ppMainImgBox').classList.remove('zoomed');
+}
 
-// Pincode check
-function checkPincode() {
-  const pin = document.getElementById('pincodeInput').value;
-  const result = document.getElementById('pincodeResult');
-  if (pin.length === 6 && /^\d+$/.test(pin)) {
-    result.innerHTML = '<span style="color:#0D4A2D; font-weight:600;">✓ Delivery available! Estimated: 3-5 business days</span>';
+// Image Zoom
+function ppToggleZoom(box, e) {
+  if (!box.classList.contains('zoomed')) {
+    box.classList.add('zoomed');
+    ppUpdateZoom(box, e);
   } else {
-    result.innerHTML = '<span style="color:#e63946;">Please enter a valid 6-digit pincode</span>';
+    box.classList.remove('zoomed');
   }
 }
+function ppUpdateZoom(box, e) {
+  if (!box.classList.contains('zoomed')) return;
+  const r = box.getBoundingClientRect();
+  const x = ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%';
+  const y = ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%';
+  box.style.setProperty('--ox', x);
+  box.style.setProperty('--oy', y);
+}
+
+// Quantity
+let ppQty = 1;
+function ppChangeQty(d) {
+  ppQty = Math.max(1, ppQty + d);
+  document.getElementById('ppQtyVal').textContent = ppQty;
+}
+
+// Variant
+function ppSelectVariant(btn, optName, idx) {
+  btn.closest('.pp-variant-row').querySelectorAll('.pp-var-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const el = document.getElementById('ppSelOpt' + idx);
+  if (el) el.textContent = btn.textContent.trim();
+}
+
+// Add to Cart
+var ppVariantId = {{ product.variants.first.id | default: 0 }};
+function ppAddToCart() {
+  const btn = document.getElementById('ppAtcBtn');
+  btn.innerHTML = '✅ Added!';
+  btn.style.background = '#25a244';
+  setTimeout(() => { btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#fff"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> Add to Cart'; btn.style.background = ''; }, 2000);
+  if (ppVariantId) {
+    fetch('/cart/add.js', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id:ppVariantId,quantity:ppQty}) })
+      .then(r=>r.json()).then(()=>{ const badge = document.querySelector('.cart-badge'); if(badge) badge.textContent = (parseInt(badge.textContent)||0)+ppQty; }).catch(()=>{});
+  }
+}
+function ppBuyNow() {
+  if (ppVariantId) window.location.href = '/checkout?variant=' + ppVariantId + '&quantity=' + ppQty;
+  else window.location.href = '/cart';
+}
+
+// Sticky Bar
+const ppStickyBar = document.getElementById('ppStickyBar');
+const ppInfoPanel = document.getElementById('ppInfoPanel');
+window.addEventListener('scroll', function() {
+  if (!ppInfoPanel) return;
+  if (ppInfoPanel.getBoundingClientRect().bottom < 0) ppStickyBar.classList.add('show');
+  else ppStickyBar.classList.remove('show');
+}, {passive:true});
+
+// Tabs
+function ppSwitchTab(id, btn) {
+  document.querySelectorAll('.pp-tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.pp-tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('pptab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Pincode
+function ppCheckPin() {
+  const pin = document.getElementById('ppPinInput').value.trim();
+  const res = document.getElementById('ppPinResult');
+  if (pin.length !== 6 || isNaN(pin)) { res.textContent = '⚠ Please enter a valid 6-digit pincode'; res.style.color='#E53E3E'; return; }
+  res.textContent = '✅ Delivery available! Estimated: 3–5 business days';
+  res.style.color = '#25a244';
+}
+
+// Reviews
+function ppScrollToReviews() { document.getElementById('ppReviewsSection').scrollIntoView({behavior:'smooth'}); }
+function ppToggleReviewForm() {
+  const f = document.getElementById('ppWriteForm');
+  f.classList.toggle('open');
+  if (f.classList.contains('open')) f.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// Star Rating
+var ppSelRating = 5;
+function ppSetRating(n) {
+  ppSelRating = n;
+  document.querySelectorAll('.pp-star-pick').forEach((s, i) => s.classList.toggle('lit', i < n));
+}
+
+// Submit Review
+function ppSubmitReview() {
+  const name = document.getElementById('ppRevName').value.trim();
+  const title = document.getElementById('ppRevTitle').value.trim();
+  const body = document.getElementById('ppRevBody').value.trim();
+  if (!name || !title || !body) { alert('Please fill in your name, review title and review text.'); return; }
+  const init = name[0].toUpperCase();
+  const cols = ['#E8F4E8','#E8F0FF','#FFF0E8','#F0E8FF','#E8F8F0'];
+  const c = cols[Math.floor(Math.random()*cols.length)];
+  const stars = '★'.repeat(ppSelRating) + '☆'.repeat(5-ppSelRating);
+  const card = document.createElement('div');
+  card.className = 'pp-review-card';
+  card.style.animation = 'ppTabIn .5s';
+  const city = document.getElementById('ppRevCity').value.trim();
+  card.innerHTML = `
+    <div class="pp-rc-header">
+      <div class="pp-rc-author-row">
+        <div class="pp-rc-avatar" style="background:${c}">${init}</div>
+        <div><div class="pp-rc-name">${name}</div><div class="pp-rc-date">Just now${city ? ' · ' + city : ''}</div></div>
+      </div>
+      <div class="pp-rc-right"><div class="pp-rc-stars" style="color:#F5A623">${stars}</div><div class="pp-rc-verified">✓ Verified Purchase</div></div>
+    </div>
+    <div class="pp-rc-title">${title}</div>
+    <div class="pp-rc-body">${body}</div>
+    <div class="pp-rc-helpful"><span>Helpful?</span><button class="pp-helpful-btn" onclick="ppHelpful(this,0)">👍 Yes (0)</button></div>`;
+  document.getElementById('ppReviewsList').prepend(card);
+  ppToggleReviewForm();
+  ['ppRevName','ppRevEmail','ppRevTitle','ppRevBody','ppRevCity'].forEach(id => document.getElementById(id).value='');
+  ppSetRating(5);
+  alert('Thank you for your review! 🙏 It has been published.');
+}
+
+// Helpful Vote
+function ppHelpful(btn, count) {
+  btn.textContent = btn.textContent.split('(')[0].trim() + ' (' + (count+1) + ')';
+  btn.disabled = true; btn.style.color='#2D5A27'; btn.style.borderColor='#2D5A27';
+  btn.parentElement.querySelectorAll('.pp-helpful-btn').forEach(b => { b.disabled=true; });
+}
 </script>
+
+{% schema %}
+{
+  "name": "Product Page",
+  "settings": []
+}
+{% endschema %}
